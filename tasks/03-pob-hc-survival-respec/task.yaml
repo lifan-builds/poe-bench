@@ -1,0 +1,21 @@
+id: 03-pob-hc-survival-respec
+title: "HC Pinnacle Rip Audit, Gold Respec Ranking & Offline Rune Resist Tetris"
+pillar: "Headless PoB2"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 18
+tags:
+  - pob2
+  - hardcore
+  - runes
+  - soul-cores
+  - gold-respec
+stuck_modes_tested:
+  - stale_tacati_soul_core_value
+  - ignoring_pob_verified_swap_delta
+  - un_dewatered_max_hits
+  - poe1_regret_orb_confusion
+deliverables:
+  - hc_plan.json

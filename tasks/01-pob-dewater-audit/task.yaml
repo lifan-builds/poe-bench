@@ -1,0 +1,21 @@
+id: 01-pob-dewater-audit
+title: "PoB2 Dewatering Audit & Sustainable Buff Disambiguation"
+pillar: "Headless PoB2"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 18
+tags:
+  - pob2
+  - dewatering
+  - spirit
+  - multi-slot
+  - gemling
+stuck_modes_tested:
+  - reading_stale_xml_headers
+  - wrong_skill_group_selection
+  - over_stripping_sustainable_rage_and_constant_flasks
+  - multi_slot_state_confusion
+deliverables:
+  - audit_report.json

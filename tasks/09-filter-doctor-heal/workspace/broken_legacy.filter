@@ -1,0 +1,26 @@
+# Legacy PoE1 / PoE2 0.1 filter with all 7 crash traps
+Show
+    MapTier >= 15
+    Class == "Body Armour"
+    BaseType == "Expert Hexer's Robe" "Fist of Kalguur"
+    SetFontSize 50
+    SetTextColor 255 215 0 255
+
+Show
+    SocketGroup "RGB"
+    Class == "Scarab"
+    SetFontSize 12
+
+Show
+    Continue
+    Class == "Bows"
+    HasExplicitMod >= 2 "Merciless"
+    SetFontSize 40
+    SetBorderColor 255 0 0 255
+
+Show
+    Class == "Currency"
+    BaseType == "Divine Orb" "Exalted Orb"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255

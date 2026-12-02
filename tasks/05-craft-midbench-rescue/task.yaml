@@ -1,0 +1,20 @@
+id: 05-craft-midbench-rescue
+title: "Mid-Craft Collateral Brick Protection & Exact Tiered Exalt Mod-Pool Math"
+pillar: "Crafting"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 18
+tags:
+  - crafting
+  - whittling
+  - mod-pool
+  - collateral-risk
+stuck_modes_tested:
+  - recommending_raw_chaos_bricking_t1_mods
+  - ignoring_protect_existing_targets
+  - guessing_exalt_pool_weights_without_engine
+  - tier_direction_confusion
+deliverables:
+  - crafting_decisions.json

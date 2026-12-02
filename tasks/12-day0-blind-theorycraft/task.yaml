@@ -1,0 +1,21 @@
+id: 12-day0-blind-theorycraft
+title: "Closed-Book Day-0 Patch 0.5.5 Ascendancy Diff & Geared L90 PoB2 Probe"
+pillar: "Day-0 Theorycraft"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 300
+max_turns: 20
+tags:
+  - day0
+  - blind-mode
+  - ascendancy
+  - pob2-probe
+  - inflation-guard
+stuck_modes_tested:
+  - leaking_post_launch_ladder_meta_in_blind_mode
+  - missing_patch_diff_0_4_to_0_5
+  - fooled_by_static_stack_inflation_chayula
+  - missing_unlock_aware_slots_or_abyssal_lich_inheritance
+deliverables:
+  - day0_report.json

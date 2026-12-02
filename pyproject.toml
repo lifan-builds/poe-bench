@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "poe-bench"
+version = "0.1.0"
+description = "Terminal-Bench-style agentic execution benchmark for Path of Exile 2 (Patch 0.5.5) using poe2brain"
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.12"
+authors = [{ name = "lifan-builds" }]
+dependencies = [
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "pytest>=8.3.0",
+    "pyyaml>=6.0.2",
+    "typer>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+poe-bench = "poe_bench.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["poe_bench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]

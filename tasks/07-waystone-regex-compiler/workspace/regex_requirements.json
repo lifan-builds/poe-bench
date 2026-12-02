@@ -1,0 +1,14 @@
+{
+  "es_ci_archetype": "es_ci",
+  "juicing": {
+    "min_waystone_drop_pct": 120,
+    "min_pack_size_pct": 20
+  },
+  "revive_mod_counts": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "max_chars": 50
+}

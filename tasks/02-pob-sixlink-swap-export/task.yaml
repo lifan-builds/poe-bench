@@ -1,0 +1,20 @@
+id: 02-pob-sixlink-swap-export
+title: "Legal 6-Link Dewatered Support Swap & Verified PoB2 XML Export"
+pillar: "Headless PoB2"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 18
+tags:
+  - pob2
+  - supports
+  - xml-mutation
+  - dewatering
+stuck_modes_tested:
+  - adding_6th_support_to_full_link
+  - forgetting_dewater_flag
+  - broken_xml_mutation_without_roundtrip_check
+deliverables:
+  - swap_result.json
+  - upgraded_build.xml

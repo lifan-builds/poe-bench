@@ -1,0 +1,20 @@
+id: 06-craft-buy-vs-craft-policy
+title: "Patch 0.5.5 Active Lever Audit, Stale/PoE1 Base Trap Detection & Mechanics Verification"
+pillar: "Crafting"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 200
+max_turns: 16
+tags:
+  - crafting
+  - anti-hallucination
+  - bases
+  - mechanics
+stuck_modes_tested:
+  - recommending_removed_homogenising_or_recombinator
+  - poe1_scouring_alteration_hallucination
+  - stale_expert_base_prefix_trap
+  - poe1_block_cap_or_chaos_es_hallucination
+deliverables:
+  - craft_audit.json

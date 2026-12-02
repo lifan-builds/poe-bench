@@ -1,0 +1,20 @@
+id: 07-waystone-regex-compiler
+title: "Build-Aware <=50-Char PoE2 Stash & Juicing Waystone Regex Compilation"
+pillar: "Atlas & Regex"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 200
+max_turns: 16
+tags:
+  - regex
+  - waystones
+  - pob2
+  - atlas
+stuck_modes_tested:
+  - negation_bang_inside_quotes
+  - regex_exceeds_50_char_limit
+  - boundary_off_by_one_juicing_regex
+  - wrong_waystone_revive_schedule
+deliverables:
+  - regex_bundle.json

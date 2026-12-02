@@ -1,0 +1,62 @@
+<PathOfBuilding2>
+<Build level="95" targetVersion="0_1" mainSocketGroup="1"/>
+<Config activeConfigSet="1"><ConfigSet id="1">
+  <Input name="multiplierRage" number="30"/>
+</ConfigSet></Config>
+<Skills activeSkillSet="1"><SkillSet id="1">
+  <Skill enabled="true" mainActiveSkill="2" mainActiveSkillCalcs="2">
+    <Gem gemId="Metadata/Items/Gems/SkillGemSpellTotem" nameSpec="Spell Totem"
+         skillId="SummonMetaTotemSpellTotemPlayer" variantId="MetaSpellTotem"
+         level="20" quality="20" enabled="true"/>
+    <Gem gemId="Metadata/Items/Gems/SkillGemArc" nameSpec="Arc"
+         skillId="ArcPlayer" variantId="Arc" level="20" quality="20" enabled="true"/>
+    <Gem gemId="Metadata/Items/Gem/SupportGemAncestralUrgencyThree"
+         nameSpec="Urgent Totems III" skillId="SupportUrgentTotemsPlayerThree"
+         variantId="UrgentTotemsSupportThree" level="1" quality="0" enabled="true"/>
+    <Gem gemId="Metadata/Items/Gems/SupportGemExecuteThree"
+         nameSpec="Execute III" skillId="SupportExecutePlayerThree"
+         variantId="ExecuteSupportThree" level="1" quality="0" enabled="true"/>
+  </Skill>
+  <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+    <Gem gemId="Metadata/Items/Gems/SkillGemEternalRage" nameSpec="Eternal Rage"
+         skillId="EternalRagePlayer" variantId="EternalRage" level="18" quality="0" enabled="true"/>
+  </Skill>
+  <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+    <Gem gemId="Metadata/Items/Gems/SkillGemFrostWall" nameSpec="Frost Wall"
+         skillId="FrostWallPlayer" variantId="FrostWall" level="20" quality="20" enabled="true"/>
+    <Gem gemId="Metadata/Items/Gem/SupportGemGlacier" nameSpec="Glacier"
+         skillId="SupportGlacierPlayer" variantId="GlacierSupport"
+         level="1" quality="0" enabled="true"/>
+  </Skill>
+  <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+    <Gem gemId="Metadata/Items/Gems/SkillGemFrostbolt" nameSpec="Frostbolt"
+         skillId="FrostboltPlayer" variantId="FrostBolt" level="20" quality="20" enabled="true"/>
+    <Gem gemId="Metadata/Items/Gem/SupportGemVerglas" nameSpec="Verglas"
+         skillId="SupportVerglasPlayer" variantId="VerglasSupport"
+         level="1" quality="0" enabled="true"/>
+  </Skill>
+</SkillSet></Skills>
+<Items activeItemSet="1">
+  <Item id="1">Rarity: RARE
+Mind Wand
+Attuned Wand
+Implicits: 0
++200 to Intelligence
++200 to Spirit
++500 to maximum Mana</Item>
+  <Item id="2">Rarity: UNIQUE
+Lavianga's Spirits
+Gargantuan Mana Flask
+Implicits: 0
+This Flask cannot be Used but applies its Effect constantly
+70% reduced Amount Recovered</Item>
+  <ItemSet id="1">
+    <Slot name="Weapon 1" itemId="1"/>
+    <Slot name="Flask 2" itemId="2" active="true"/>
+  </ItemSet>
+</Items>
+<Tree activeSpec="1">
+  <Spec treeVersion="0_5" classInternalId="9" ascendancyInternalId="Mercenary3"
+        nodes="55536,1442,53108,34882,11641,45248,14429"/>
+</Tree>
+</PathOfBuilding2>

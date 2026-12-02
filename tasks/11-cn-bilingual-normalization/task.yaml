@@ -1,0 +1,19 @@
+id: 11-cn-bilingual-normalization
+title: "Tencent CN Spaced Clipboard Parsing & Tri-Locale Entity Resolution"
+pillar: "Roster & Localization"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 200
+max_turns: 16
+tags:
+  - zh-CN
+  - localization
+  - tencent-cn
+  - clipboard-parser
+stuck_modes_tested:
+  - failing_on_tencent_spaced_headers
+  - hallucinating_chinese_translations_instead_of_gamedata
+  - failing_to_resolve_cn_nicknames_and_gem_tiers
+deliverables:
+  - cn_resolution.json

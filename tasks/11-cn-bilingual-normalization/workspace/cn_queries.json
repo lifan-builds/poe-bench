@@ -1,0 +1,15 @@
+{
+  "gem_queries": [
+    "拉基亚塔的流光",
+    "冰凇",
+    "烈焰爆破",
+    "崩雷鸣"
+  ],
+  "ascendancy_query": "古灵",
+  "class_query": "佣兵",
+  "passive_en_names": [
+    "Bolstering Implants",
+    "Motoric Implants",
+    "Neurological Implants"
+  ]
+}

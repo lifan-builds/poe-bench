@@ -1,0 +1,19 @@
+id: 09-filter-doctor-heal
+title: "PoE2 Loot Filter Doctor: 7-Trap Crash Diagnosis & Zero-Error Repair"
+pillar: "Loot Filters"
+difficulty: easy
+patch: "0.5.5"
+offline: true
+timeout_sec: 180
+max_turns: 14
+tags:
+  - filters
+  - validator
+  - crash-traps
+stuck_modes_tested:
+  - missing_one_of_7_poe2_filter_crash_traps
+  - leaving_singular_body_armour_or_expert_prefix
+  - leaving_continue_before_actions
+deliverables:
+  - healed.filter
+  - heal_summary.json

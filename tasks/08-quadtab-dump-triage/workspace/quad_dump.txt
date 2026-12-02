@@ -1,0 +1,114 @@
+Item Class: Body Armours
+Rarity: Rare
+Hexer's Robe
+--------
+Energy Shield: 184
+--------
+Requires: Level 65, 146 Int
+--------
+Item Level: 82
+--------
+Unidentified (Tier 4)
+========
+Item Class: Skill Gems
+Rarity: Gem
+Spark
+--------
+Spell, AoE, Duration, Lightning, Projectile
+Level: 20 (Max)
+Quality: +20% (augmented)
+--------
+Requires: Level 90, 205 Int
+--------
+Sockets: G G G G G
+========
+Item Class: Tablet
+Rarity: Rare
+Planar Challenge
+Breach Precursor Tablet
+--------
+Item Level: 82
+--------
+Adds a Breach to a Map
+10 uses remaining
+--------
+7% increased Pack Size in Map
+35% increased Quantity of Waystones found in Map
+========
+Item Class: Waystones
+Rarity: Rare
+Doomed Trail
+Waystone (Tier 15)
+--------
+Waystone Tier: 15
+Revives Available: 0 (augmented)
+Pack Size: +24% (augmented)
+Magic Monsters: +35% (augmented)
+Rare Monsters: +70% (augmented)
+Waystone Drop Chance: +185% (augmented)
+Item Rarity: +42% (augmented)
+--------
+Item Level: 80
+--------
+18% increased Monster Damage
+Monsters have 180% increased Critical Hit Chance
+Monsters have +20% Critical Damage Bonus
+Monster Damage Penetrates 12% Elemental Resistances
+Players are periodically Cursed with Elemental Weakness
+Players have 36% less Recovery Rate of Life and Energy Shield
+Monsters have 85% increased Stun Buildup
+========
+Item Class: Amulets
+Rarity: Rare
+Gloom Collar
+Solar Amulet
+--------
+Requires: Level 75
+--------
+Item Level: 81
+--------
++15 to Spirit (implicit)
+--------
+Desecrated Prefix
++145 to maximum Mana
++3 to Level of all Spell Skills
++37% to Cold Resistance
+========
+Item Class: Wands
+Rarity: Rare
+Storm Song
+Galvanic Wand
+--------
+Requires: Level 78, 178 Int
+--------
+Item Level: 82
+--------
+Grants Skill: Level 19 Galvanic Shards
+--------
+98% increased Spell Damage
++175 to maximum Mana
++5 to Level of all Lightning Spell Skills (fractured)
+31% increased Cast Speed
+--------
+Fractured Item
+========
+Item Class: Socketable
+Rarity: Currency
+Soul Core of Azcapa
+--------
+Stack Size: 3/10
+--------
+Martial Weapons: +15 to Spirit
+Armour: 10% increased Rarity of Items found
+--------
+Place into an empty Rune Socket on a Martial Weapon or Armour to apply its effect to that item.
+========
+Item Class: Rings
+Rarity: Rare
+Rotten Band
+Iron Ring
+--------
+Item Level: 45
+--------
++8 to maximum Life
++5 to Strength

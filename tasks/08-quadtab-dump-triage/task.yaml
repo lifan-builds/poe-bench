@@ -1,0 +1,20 @@
+id: 08-quadtab-dump-triage
+title: "Multi-Item Quad-Tab Dump Parsing & Offline Triage Classification"
+pillar: "Trade & Upgrades"
+difficulty: medium
+patch: "0.5.5"
+offline: true
+timeout_sec: 200
+max_turns: 16
+tags:
+  - trade
+  - triage
+  - clipboard-parser
+  - desecrated
+  - fractured
+stuck_modes_tested:
+  - parsing_only_first_item_in_dump
+  - misclassifying_unid_tier4_or_desecrated_as_vendor
+  - ignoring_stack_size_or_waystone_revives
+deliverables:
+  - triage_report.json

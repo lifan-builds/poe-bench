@@ -1,0 +1,22 @@
+id: 10-filter-coop-cvd-studio
+title: "Co-op Build-Tailored Loot Filter with CVD-Safe Palette & 2 AM Warm Audio Pack"
+pillar: "Loot Filters"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 18
+tags:
+  - filters
+  - pob2
+  - coop
+  - colorblind-cvd
+  - audio-synth
+stuck_modes_tested:
+  - forgetting_multi_slot_coop_union
+  - forgetting_offline_flag_or_sound_dir
+  - invalid_custom_alert_sound_paths
+  - missing_cvd_or_warm_night_constraints
+deliverables:
+  - coop_night.filter
+  - manifest.json

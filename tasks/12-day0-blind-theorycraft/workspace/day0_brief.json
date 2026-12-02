@@ -1,0 +1,21 @@
+{
+  "patch": "0.5.5",
+  "prev_tree_version": "0_4",
+  "blind_mode_required": true,
+  "novelty_ascendancies": [
+    "Martial Artist",
+    "Spirit Walker",
+    "Gemling Legionnaire",
+    "Pathfinder",
+    "Witchhunter"
+  ],
+  "cannibalization_target": "Invoker",
+  "probe_ascendancies": [
+    "Infernalist",
+    "Disciple of Varashta",
+    "Martial Artist",
+    "Abyssal Lich",
+    "Acolyte of Chayula",
+    "Warbringer"
+  ]
+}

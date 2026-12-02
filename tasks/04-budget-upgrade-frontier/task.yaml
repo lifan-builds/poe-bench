@@ -1,0 +1,21 @@
+id: 04-budget-upgrade-frontier
+title: "Multi-Budget, Multi-Objective Gear Upgrade Frontier Across Character Snapshots"
+pillar: "Trade & Upgrades"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 300
+max_turns: 22
+tags:
+  - pob2
+  - budget-planner
+  - constraint-satisfaction
+  - multi-slot
+  - progression
+stuck_modes_tested:
+  - picking_infeasible_resist_breaking_upgrade
+  - ignoring_objective_switch_dps_vs_defence
+  - stale_day2_item_assumption_on_day3_build
+  - missing_gold_fee_or_multi_item_basket
+deliverables:
+  - upgrade_frontier.json

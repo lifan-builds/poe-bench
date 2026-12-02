@@ -1,0 +1,10 @@
+{
+  "base": "Warmonger Bow",
+  "ilvl": 82,
+  "target_mod": "% Physical Damage",
+  "target_tier": 1,
+  "compare_levers": [
+    "Greater Exalted Orb",
+    "Perfect Exalted Orb"
+  ]
+}

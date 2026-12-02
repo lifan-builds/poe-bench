@@ -1,0 +1,26 @@
+{
+  "base": "Warmonger Bow",
+  "ilvl": 82,
+  "stale_base_to_check": "Expert Hexer's Robe",
+  "poe1_base_to_check": "Vaal Regalia",
+  "candidate_levers": [
+    "Greater Exalted Orb",
+    "Perfect Exalted Orb",
+    "Omen of Whittling",
+    "Omen of Homogenising Exaltation",
+    "Omen of Recombination",
+    "Orb of Scouring",
+    "Orb of Alteration",
+    "Architect's Orb"
+  ],
+  "plan_spec": {
+    "base": "Solar Amulet",
+    "ilvl": 82,
+    "targets": [
+      "+3 to Level of all Spell Skills",
+      "Spirit"
+    ],
+    "buy_price_exalted": 120.0,
+    "player_bankroll_exalted": 250.0
+  }
+}
