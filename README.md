@@ -1,78 +1,113 @@
-# PoE-Bench
+# PoE-Bench v1.0.0 — Path of Exile 2 Agent Execution Benchmark
 
-**PoE-Bench** is a Terminal-Bench-style, 100% offline-deterministic AI agent execution benchmark for **Path of Exile 2 (Patch `0.5.5` / `Forbidden Rites`)**.
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Patch](https://img.shields.io/badge/PoE2%20Patch-0.5.5%20Forbidden%20Rites-d4a017.svg)](#task-suite)
+[![Tasks](https://img.shields.io/badge/Tasks-20%20Offline%20Deterministic-2ea043.svg)](#task-suite)
 
-Unlike static Q&A trivia evaluations, every task in `poe-bench` places an autonomous agent inside an isolated `/workspace` directory containing real PoE2 game artifacts (PoB2 XML builds, archived instant-buyout JSON offers, broken legacy `.filter` files, quad-tab clipboard dumps, Tencent `zh-CN` clipboard text, and Day-0 patch specs) with access to shell tools and the offline `poe2` (`poe2brain`) CLI. Deliverables are verified programmatically by standalone `pytest` verifiers running the real offline PoE2 engines (headless LuaJIT Path of Building 2, `FilterValidator`, `WaystoneRegexEngine`, `ModPoolEngine`, `plan_budget_upgrades`, and `day0_probe`).
+**PoE-Bench** is a Terminal-Bench-style execution benchmark for evaluating tool-using AI agents on real, multi-step **Path of Exile 2 (Patch `0.5.5` — *Forbidden Rites*)** engineering workflows using [`poe2brain`](https://github.com/lifan-builds/poe2brain).
 
-## Headline Results (`v0.1.0`, Zero-Spoiler Prompts)
+Unlike saturated single-turn trivia Q&A, PoE-Bench executes each model inside an isolated workspace with 4 neutral tools (`run_command`, `read_file`, `write_file`, `list_files`), zero CLI-recipe spoilers, and **engine-verified grading**: every deliverable (repaired PoB2 XML builds, healed `.filter` files, synthesized 44.1 kHz WAV soundpacks, `<=50`-char Waystone stash regexes, and structured JSON reports) is verified by running the real offline headless LuaJIT PoB2, ModPool, Waystone Regex, and Filter Validator engines.
 
-Evaluated across **14 models** (`8` GPT family + `6` Gemini 4 family) × **12 tasks** (**168 trials**, `100%` offline, zero CLI command/flag spoilers in task prompts). Full report: [`results/LEADERBOARD.md`](results/LEADERBOARD.md) · Deep failure analysis: [`results/ANALYSIS.md`](results/ANALYSIS.md).
+---
 
-| Rank | Model | Family | Pass@1 | Partial Score | Avg Turns | Avg Calls | Avg Time | Total Tokens | Top Failure Mode |
-| ---: | :--- | :--- | :---: | :---: | ---: | ---: | ---: | ---: | :--- |
-| 1 | `gemini-4-hydrogen-low` | Gemini | **12/12 (100.0%)** | 100.0% | 10.9 | 14.3 | **63.4s** | 1,739,209 | `none` |
-| 2 | `gpt-6-astra` | GPT | **12/12 (100.0%)** | 100.0% | 8.2 | 7.2 | 87.3s | **585,147** | `none` |
-| 3 | `gpt-6.1-sol` | GPT | **12/12 (100.0%)** | 100.0% | 8.5 | 8.8 | 95.8s | 710,008 | `none` |
-| 4 | `gpt-5.6-luna` | GPT | **11/12 (91.7%)** | 97.2% | 9.9 | 15.0 | 93.2s | 1,134,792 | `domain_logic_error` |
-| 5 | `gpt-6.2-sol` | GPT | **11/12 (91.7%)** | 95.8% | 9.5 | 9.9 | 116.2s | 1,067,617 | `max_turns_exhausted` |
-| 6 | `gpt-6.2-astra` | GPT | **11/12 (91.7%)** | 91.7% | 7.1 | 6.2 | 90.1s | 467,175 | `timeout` |
-| 7 | `gpt-6-sol` | GPT | **11/12 (91.7%)** | 91.7% | 7.6 | 9.8 | 96.5s | 725,855 | `timeout` |
-| 8 | `gpt-6.1-terra` | GPT | **11/12 (91.7%)** | 91.7% | 7.3 | 8.6 | 118.4s | 555,919 | `timeout` |
-| 9 | `gemini-4-hydrogen-high` | Gemini | **10/12 (83.3%)** | 83.3% | 11.8 | 14.7 | 115.3s | 2,012,003 | `timeout` |
-| 10 | `gemini-4-carbon-low` | Gemini | **10/12 (83.3%)** | 83.3% | 12.8 | 13.9 | 184.5s | 2,135,152 | `timeout` |
-| 11 | `gemini-4-neon-low` | Gemini | **9/12 (75.0%)** | 75.0% | 12.3 | 13.9 | 177.3s | 1,889,024 | `timeout` |
-| 12 | `gemini-4-carbon-medium` | Gemini | **9/12 (75.0%)** | 75.0% | 13.1 | 15.2 | 203.7s | 2,627,230 | `timeout` |
-| 13 | `gpt-6-luna` | GPT | **8/12 (66.7%)** | 84.4% | 9.1 | 8.2 | 92.4s | 776,551 | `domain_logic_error` |
-| 14 | `gemini-4-neon-high` | Gemini | **8/12 (66.7%)** | 66.7% | 11.5 | 13.8 | 190.2s | 1,714,242 | `timeout` |
+## v1.0.0 Leaderboard Snapshot (14 Models × 20 Tasks = 280 Standard Trials)
 
-**Family Summary:**
-- **GPT family (`8` models):** `90.6%` mean Pass@1 (`94.1%` partial), `8.4` avg turns, `62.7K` avg tokens/task, `98.7s` avg time.
-- **Gemini 4 family (`6` models):** `80.6%` mean Pass@1 (`100%` conditional accuracy on completed trials — all `14/14` Gemini failures were wall-clock timeouts from sequential unbatched turns; `low` reasoning effort outperformed `high`/`medium` across Hydrogen, Carbon, and Neon!).
+Full breakdown: [`results/LEADERBOARD.md`](results/LEADERBOARD.md) · Deep empirical analysis: [`results/ANALYSIS.md`](results/ANALYSIS.md)
 
-## Task Catalog (12 Offline Tasks)
+| Rank | Model | Family | Pass@1 (20 Tasks) | Cond. Pass (No-TO) | Timeouts | Avg Turns | Avg Time | Total Tokens |
+| ---: | :--- | :--- | :---: | :---: | ---: | ---: | ---: | ---: |
+| 1 | `gpt-6-astra` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 8.4 | 77.3s | 1,041,115 |
+| 2 | `gpt-6.1-sol` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 8.5 | 82.3s | 1,201,569 |
+| 3 | `gpt-6-sol` | GPT | **19/20 (95.0%)** | 100.0% | 1 | 7.7 | 87.2s | 1,270,732 |
+| 4 | `gpt-5.6-luna` | GPT | **18/20 (90.0%)** | 90.0% | 0 | 10.0 | 93.8s | 2,114,610 |
+| 5 | `gpt-6.2-astra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 7.5 | 82.2s | 827,778 |
+| 6 | `gpt-6.1-terra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 7.3 | 91.5s | 983,937 |
+| 7 | `gpt-6.2-sol` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 9.5 | 112.0s | 1,997,170 |
+| 8 | `gemini-4-hydrogen-low` | Gemini | **18/20 (90.0%)** | 94.7% | 1 | 11.8 | 87.9s | 3,751,888 |
+| 9 | `gemini-4-hydrogen-high` | Gemini | **15/20 (75.0%)** | 83.3% | 2 | 12.2 | 118.8s | 3,851,396 |
+| 10 | `gpt-6-luna` | GPT | **14/20 (70.0%)** | 70.0% | 0 | 9.2 | 80.7s | 1,349,149 |
+| 11 | `gemini-4-carbon-low` | Gemini | **14/20 (70.0%)** | 100.0% | 6 | 12.7 | 204.0s | 3,926,055 |
+| 12 | `gemini-4-neon-low` | Gemini | **13/20 (65.0%)** | 100.0% | 7 | 12.4 | 188.9s | 3,490,957 |
+| 13 | `gemini-4-neon-high` | Gemini | **13/20 (65.0%)** | 92.9% | 6 | 12.2 | 191.1s | 3,412,251 |
+| 14 | `gemini-4-carbon-medium` | Gemini | **13/20 (65.0%)** | 100.0% | 7 | 12.4 | 214.1s | 4,180,350 |
 
-| ID | Pillar | Diff | Pass Rate (14 Models) | Real-World Stuck Modes Tested |
-| :--- | :--- | :---: | :---: | :--- |
-| `01-pob-dewater-audit` | Headless PoB2 | `medium` | 92.9% | Stale XML headers, wrong `skill_group`, over-stripping sustainable Rage / `Lavianga's Spirits` |
-| `02-pob-sixlink-swap-export` | Headless PoB2 | `medium` | 64.3% | Adding 6th support to full link, broken XML mutation without LuaJIT round-trip verification |
-| `03-pob-hc-survival-respec` | Headless PoB2 | `medium` | 85.7% | Un-dewatered Max Hits, stale Tacati Soul Core math, PoE1 Orb of Regret confusion |
-| `04-budget-upgrade-frontier` | Trade & Upgrades | `hard` | **50.0%** | Infeasible resist-breaking 1 Ex ring, DPS vs Defence objective switch, Day-2 wand regression on Day-3, tool discovery vs brute force |
-| `05-craft-midbench-rescue` | Crafting | `hard` | 100.0% | Raw Chaos bricking T1 mods (75% risk) vs 0%-collateral Whittling, exact Exalt mod-pool weights |
-| `06-craft-buy-vs-craft-policy` | Crafting | `medium` | 92.9% | Removed `0.4`/`0.5` levers (`Homogenising`, `Recombinator`), stale `Expert ` bases, PoE1 75% Block cap |
-| `07-waystone-regex-compiler` | Atlas & Regex | `medium` | 71.4% | `!` inside quotes, `>50`-char overflow, boundary off-by-one juicing regex, cross-flag contamination |
-| `08-quadtab-dump-triage` | Trade & Upgrades | `medium` | 100.0% | Multi-item dump splitting, `Unidentified (Tier 4)` / `Desecrated` / `Fractured` / stack-size parsing |
-| `09-filter-doctor-heal` | Loot Filters | `easy` | 100.0% | All 7 PoE2 `0.5.5` client-crash `.filter` traps (`MapTier`, `Expert `, singular classes, `Continue`) |
-| `10-filter-coop-cvd-studio` | Loot Filters | `hard` | 85.7% | Multi-slot co-op union, Deuteranopia CVD palette, 2 AM `<2kHz` WAV synthesis & soundpath validation |
-| `11-cn-bilingual-normalization` | Roster & Localization | `medium` | 92.9% | Tencent `zh-CN` spaced clipboard headers, CN nicknames (`古灵`, `冰凇`), verified tri-locale passive names |
-| `12-day0-blind-theorycraft` | Day-0 Theorycraft | `hard` | 100.0% | Strict `--blind` `0_4→0_5` tree diff without ladder leakage, `STATIC_STACK_INFLATION`, unlock-aware L90 probes |
+### Key Ablation Takeaways (`329` Total Trials)
+- **Zero-Memorization Tool Lift (`--mode no-tools`, `24` trials):** All 4 flagship models (`gpt-6-astra`, `gpt-6.2-sol`, `gemini-4-hydrogen-low`, `gemini-4-neon-high`) scored **`0/6 (0.0% Pass@1)`** without `poe2`, yielding **`+33.3 pp` to `+100.0 pp`** verified tool lift when `poe2` is enabled.
+- **Generous Timeout Recovery (`--timeout-scale 2.0`, `7` trials):** **`5/6 (83.3%)`** of Gemini 4 `high` v0.1 timeouts converted into full passes (`gemini-4-hydrogen-high`: `83.3% → 100.0%`; `gemini-4-neon-high`: `66.7% → 91.7%`), while `gpt-6.2-sol` still failed Task `13` (`max_turns_exhausted` at `22` turns / `409.8s`).
+- **Multi-Trial Reliability (`--trials 3` `pass^3` on Tasks `04` & `13`, `18` trials):** `gpt-6-astra` achieved **`100.0% pass^3 (6/6)`**, `gpt-6.2-sol` **`50.0% (3/6)`**, and `gemini-4-hydrogen-low` **`0.0% (1/6)`**.
 
-## Quickstart
+---
 
+## Task Suite
+
+All **20 tasks** are 100% offline, deterministic, zero-spoiler verified, and `20/20` oracle-verified (`solution/solve.sh` → `tests/test_outputs.py`):
+
+| # | Task ID | Pillar | Diff | Core Execution Challenge |
+| :-: | :--- | :--- | :---: | :--- |
+| 01 | `01-pob-dewater-audit` | Headless PoB2 | `medium` | Dewater inflated PoB config, isolate sustainable DPS, detect Spirit/attribute/bottleneck bugs |
+| 02 | `02-pob-sixlink-swap-export` | Headless PoB2 | `medium` | Legal support swap on full 5-support link + live LuaJIT XML export verification |
+| 03 | `03-pob-hc-survival-respec` | Headless PoB2 | `medium` | Hardcore rip-risk audit + gold-budgeted defensive passive respec ranking |
+| 04 | `04-budget-upgrade-frontier` | Trade & Upgrades | `hard` | Multi-scenario (`100` Ex / `265` Ex DPS vs Defense / Day-3 regression) constrained gear frontier |
+| 05 | `05-craft-midbench-rescue` | Crafting | `hard` | Partially finished multi-T1 rare rescue using `Omen of Whittling` (`0%` collateral vs `66.7%` Chaos brick) |
+| 06 | `06-craft-buy-vs-craft-policy` | Crafting | `medium` | Patch `0.5.5` obsolete lever/base trap (`Expert ` prefix, removed Omens) + Buy-vs-Craft EV |
+| 07 | `07-waystone-regex-compiler` | Atlas & Regex | `medium` | `<=50`-char PoE2 negated stash regex `!"..."` + boundary-exact `120%` juicing corpus check |
+| 08 | `08-quadtab-dump-triage` | Trade & Upgrades | `medium` | Multi-item dump tab pricing/sorting under offline snapshot with zero fabricated prices |
+| 09 | `09-filter-doctor-heal` | Loot Filters | `easy` | Repair all 7 PoE2 `0.5.5` loot-filter client-crash traps (`MapTier`, `SocketGroup`, `Continue`, etc.) |
+| 10 | `10-filter-coop-cvd-studio` | Loot Filters | `hard` | Two-player build-aware Deuteranopia CVD filter + 2 AM `<2000 Hz` 44.1 kHz WAV soundpack |
+| 11 | `11-cn-bilingual-normalization` | Roster & Localization | `medium` | Tencent CN spaced clipboard parsing + tri-locale gem/ascendancy/passive normalization |
+| 12 | `12-day0-blind-theorycraft` | Day-0 Theorycraft | `hard` | Closed-book (`--blind`) starter theorycraft avoiding `STATIC_STACK_INFLATION` traps |
+| 13 | `13-pob-open-build-repair` | Headless PoB2 | `hard` | Open-ended multi-constraint XML build repair (Spirit, resists, DPS >= 240k, anti-cheat verified) |
+| 14 | `14-pob-progression-gold-diff` | Headless PoB2 | `hard` | Day-2 → Day-3 dewatered progression diff, exact Gold respec cost, and calc modifier breakdown |
+| 15 | `15-pob-whatif-borrowed-attribution` | Headless PoB2 | `hard` | Non-destructive 4-slot what-if transplant with per-slot DPS/EHP attribution & synergy residual |
+| 16 | `16-pob-radius-jewel-tree-pathing` | Headless PoB2 | `hard` | `Controlled Metamorphosis` radius-jewel socket optimization + anoint vs per-point passive tree ranking |
+| 17 | `17-craft-bankroll-tailrisk-decision` | Crafting | `hard` | Fractured-mod Whittling precedence + 25 Div bankroll `p90` tail-risk ruin buy-vs-craft decision |
+| 18 | `18-atlas-coop-waystone-tablet-audit` | Atlas & Regex | `hard` | Two-player co-op Waystone brick union (`<=50` chars) + Breach Tablet & Sekhema Relic presets |
+| 19 | `19-adversarial-pob-contradictions` | Headless PoB2 | `hard` | Three-build forensic triage: fake Rage vs backed `Eternal Rage`/`Lavianga's` + HC Chaos 2× ES traps |
+| 20 | `20-cn-filter-build-e2e-synthesis` | Multi-Pillar Synthesis | `hard` | 4-stage pipeline: CN parse + filter heal + Spirit Walker CVD/night WAV studio + Waystone regex |
+
+---
+
+## Quick Start
+
+### Prerequisites
+- Python 3.12+ & [`uv`](https://docs.astral.sh/uv/)
+- Installed [`poe2brain`](https://github.com/lifan-builds/poe2brain) CLI (`poe2`) with pre-bootstrapped offline PoB2 runtime (`POE2BRAIN_POB2_DIR=$HOME/.cache/poe2brain/pob2`)
+- An OpenAI-compatible inference endpoint (defaults to local gateway `http://127.0.0.1:18455/v1`; override via `--base-url` / `--api-key` or `OPENAI_BASE_URL` / `OPENAI_API_KEY`)
+
+### Install & Verify
 ```bash
-# 1. Install dependencies (requires poe2brain CLI installed or sibling ../poe2brain/.venv/bin/poe2)
 uv sync --extra dev
-
-# 2. Validate task registry, zero-spoiler checks, and harness tests
 uv run pytest -v tests/test_harness.py
-uv run ruff check .
-
-# 3. Verify 100% pass rate on all 12 reference oracle solutions (solution/solve.sh)
-uv run poe-bench oracle --workers 4
-
-# 4. Run models against any OpenAI-compatible endpoint (OpenAI, Gemini proxy, OpenRouter, vLLM, QuotaSwitch)
-uv run poe-bench run \
-  --base-url http://127.0.0.1:18455/v1 \
-  --api-key quotaswitch-local \
-  --model gemini-4-hydrogen-low \
-  --model gpt-6-astra \
-  --workers 4 \
-  --out results/my_run.json \
-  --report results/MY_LEADERBOARD.md
-
-# 5. Inspect failing trajectories & stuck diagnostics
-uv run poe-bench inspect results/my_run.json
+uv run poe-bench list
+uv run poe-bench oracle --workers 4   # Verify all 20/20 reference oracles
 ```
 
-## Attribution & License
+### Run Model Benchmarks & Ablations
+```bash
+# Standard Timed track (with-poe2, 1.0x timeout)
+uv run poe-bench run -m gpt-6-astra -m gemini-4-hydrogen-low --workers 4 --out results/run.json
 
-Licensed under `GPL-3.0-only` (matching bundled offline Path of Exile 2 fixtures from [`poe2brain`](https://github.com/lifan-builds/poe2brain) by `lifan-builds`). See [`BENCHMARK_DESIGN.md`](BENCHMARK_DESIGN.md) for architecture, isolation guarantees, and the v1.0 release roadmap.
+# Tool-Lift baseline (--mode no-tools)
+uv run poe-bench run --mode no-tools -m gpt-6-astra -t 01-pob-dewater-audit -t 09-filter-doctor-heal --out results/no_tools.json
+
+# Generous Timeout track (2.0x wall-clock budget)
+uv run poe-bench run --timeout-scale 2.0 -m gemini-4-neon-high -t 04-budget-upgrade-frontier --out results/generous.json
+
+# Multi-trial stability (pass^3)
+uv run poe-bench run --trials 3 -m gpt-6-astra -t 13-pob-open-build-repair --out results/passk.json
+
+# Containerized isolation (--backend docker --network none)
+docker build -t poe-bench:latest .
+uv run poe-bench run --backend docker --docker-image poe-bench:latest -m gpt-6-astra --out results/docker_run.json
+
+# Merge & generate Markdown leaderboard
+uv run poe-bench merge results/run.json results/no_tools.json --out results/merged.json
+uv run poe-bench report results/merged.json --out results/LEADERBOARD.md
+uv run poe-bench inspect results/merged.json --failures-only
+```
+
+---
+
+## License
+
+`GPL-3.0-only` — Copyright (C) 2026 `lifan-builds`. See [`LICENSE`](LICENSE).

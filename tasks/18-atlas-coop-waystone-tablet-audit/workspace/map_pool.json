@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ws_clean",
+    "text": "Item Class: Waystones\nRarity: Rare\nCalm Path\nWaystone (Tier 15)\n--------\nWaystone Tier: 15\nPack Size: +24%\nWaystone Drop Chance: +145%\n--------\nMonsters deal 25% of Damage as Extra Fire\nMonsters have 30% increased Attack Speed"
+  },
+  {
+    "id": "ws_less_recovery",
+    "text": "Item Class: Waystones\nRarity: Rare\nDry Gorge\nWaystone (Tier 15)\n--------\nWaystone Tier: 15\nPack Size: +18%\nWaystone Drop Chance: +110%\n--------\nPlayers have 40% less Recovery Rate of Life and Energy Shield"
+  },
+  {
+    "id": "ws_minus_max_res",
+    "text": "Item Class: Waystones\nRarity: Rare\nShattered Bastion\nWaystone (Tier 15)\n--------\nWaystone Tier: 15\nPack Size: +22%\nWaystone Drop Chance: +130%\n--------\n-8% maximum Player Resistances"
+  },
+  {
+    "id": "ws_ele_pen",
+    "text": "Item Class: Waystones\nRarity: Rare\nPiercing Mire\nWaystone (Tier 15)\n--------\nWaystone Tier: 15\nPack Size: +25%\nWaystone Drop Chance: +150%\n--------\nMonster Damage Penetrates 15% Elemental Resistances"
+  },
+  {
+    "id": "ws_ele_weakness",
+    "text": "Item Class: Waystones\nRarity: Rare\nCursed Crossing\nWaystone (Tier 15)\n--------\nWaystone Tier: 15\nPack Size: +15%\nWaystone Drop Chance: +95%\n--------\nPlayers are periodically Cursed with Elemental Weakness"
+  }
+]

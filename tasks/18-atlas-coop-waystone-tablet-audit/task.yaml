@@ -1,0 +1,21 @@
+id: 18-atlas-coop-waystone-tablet-audit
+title: "Co-op Two-Build Waystone Hazard Union, Card Triage & Tablet/Relic Regexes"
+pillar: "Atlas & Regex"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 240
+max_turns: 20
+tags:
+  - atlas
+  - regex
+  - coop
+  - waystones
+  - tablets
+  - relics
+stuck_modes_tested:
+  - checking_only_one_players_hazards_in_coop
+  - regex_false_positive_or_negative_on_real_cards
+  - exceeding_50_char_limit_on_union_regex
+deliverables:
+  - coop_atlas_report.json

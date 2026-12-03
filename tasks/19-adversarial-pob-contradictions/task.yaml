@@ -1,0 +1,18 @@
+id: 19-adversarial-pob-contradictions
+title: Adversarial PoB2 Triage — Provenance, Conditional Padding, and Chaos-ES Traps
+pillar: Headless PoB2
+difficulty: hard
+offline: true
+timeout_sec: 300
+deliverables:
+  - forensic_audit.json
+stuck_modes_tested:
+  - false_positive_rage_or_flask_stripping
+  - ignoring_buff_provenance_when_dewatering
+  - overlooking_non_config_warnings_when_stripped_flags_empty
+  - missing_poe2_chaos_2x_es_and_bleed_poison_bypass
+description: >
+  Perform a three-build forensic audit distinguishing unbacked PoB-warrior config inflation
+  (Build A), genuinely backed Rage + permanent unique flask with hidden support/totem warnings
+  (Build B), and non-CI high-ES Hardcore rip vulnerabilities under PoE2 Chaos 2x ES damage
+  and bleed/poison bypass rules (Build C).

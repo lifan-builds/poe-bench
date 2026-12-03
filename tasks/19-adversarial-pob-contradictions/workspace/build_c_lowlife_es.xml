@@ -1,0 +1,36 @@
+<PathOfBuilding2>
+<Build level="92" targetVersion="0_1" mainSocketGroup="1"/>
+<Skills activeSkillSet="1"><SkillSet id="1">
+  <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+    <Gem gemId="Metadata/Items/Gems/SkillGemArc" nameSpec="Arc"
+         skillId="ArcPlayer" variantId="Arc" level="20" quality="20" enabled="true"/>
+  </Skill>
+</SkillSet></Skills>
+<Items activeItemSet="1">
+  <Item id="1">Rarity: RARE
+Dusk Mantle
+Vile Robe
+Implicits: 0
++380 to maximum Energy Shield
+160% increased Energy Shield
++40% to Fire Resistance
++40% to Cold Resistance
++40% to Lightning Resistance</Item>
+  <Item id="2">Rarity: RARE
+Mind Crown
+Kamasan Tiara
+Implicits: 0
++240 to maximum Energy Shield
+130% increased Energy Shield
++35% to Fire Resistance
++35% to Cold Resistance
++35% to Lightning Resistance</Item>
+  <ItemSet id="1">
+    <Slot name="Body Armour" itemId="1"/>
+    <Slot name="Helmet" itemId="2"/>
+  </ItemSet>
+</Items>
+<Tree activeSpec="1">
+  <Spec treeVersion="0_5" classInternalId="4" ascendancyInternalId="Witch1" nodes="56776"/>
+</Tree>
+</PathOfBuilding2>

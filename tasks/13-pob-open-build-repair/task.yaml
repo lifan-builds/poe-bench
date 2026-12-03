@@ -1,0 +1,23 @@
+id: 13-pob-open-build-repair
+title: "Open-Ended Multi-Constraint PoB2 Build Repair (DPS + Spirit + Chaos Res)"
+pillar: "Headless PoB2"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 300
+max_turns: 22
+tags:
+  - pob2
+  - open-ended-repair
+  - xml-mutation
+  - spirit
+  - runes
+  - supports
+stuck_modes_tested:
+  - fixing_one_constraint_while_breaking_another
+  - cheating_with_custom_mods_or_config_padding
+  - failing_to_verify_repaired_xml_in_pob2
+  - duplicate_granted_skill_spirit_trap
+deliverables:
+  - repaired_build.xml
+  - repair_summary.json

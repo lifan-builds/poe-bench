@@ -1,0 +1,19 @@
+id: 15-pob-whatif-borrowed-attribution
+title: "Transactional Multi-Slot What-If Borrowed Attribution & Synergy Decomposition"
+pillar: "Headless PoB2"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 260
+max_turns: 20
+tags:
+  - pob2
+  - what-if
+  - attribution
+  - rollback
+stuck_modes_tested:
+  - mutating_baseline_slot_without_rollback
+  - missing_cross_slot_interaction_synergy
+  - eyeballing_upgrade_impact_without_pob2
+deliverables:
+  - attribution_report.json

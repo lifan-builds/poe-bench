@@ -1,0 +1,20 @@
+id: 17-craft-bankroll-tailrisk-decision
+title: "Fractured Whittling Precedence, Tail-Risk Buy-vs-Craft & Omen Policy"
+pillar: "Crafting"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 220
+max_turns: 18
+tags:
+  - crafting
+  - whittling
+  - fractured
+  - buy-vs-craft
+  - bankroll
+stuck_modes_tested:
+  - whittling_targeting_fractured_lowest_ilvl_mod
+  - recommending_craft_when_buy_beats_expected_cost
+  - confusing_sinistral_vs_dextral_sides
+deliverables:
+  - craft_policy_report.json

@@ -1,0 +1,21 @@
+id: 20-cn-filter-build-e2e-synthesis
+title: End-to-End Multi-Pillar Synthesis — CN Trade Parse, Filter Repair, Night Studio & Waystone Regex
+pillar: Multi-Pillar Synthesis
+difficulty: hard
+offline: true
+timeout_sec: 300
+deliverables:
+  - repaired_friend.filter
+  - spirit_walker_night.filter
+  - sounds
+  - e2e_summary.json
+stuck_modes_tested:
+  - multi_tool_pipeline_context_loss
+  - tencent_cn_spaced_header_parse_failure
+  - legacy_filter_crash_syntax_left_unhealed
+  - cvd_and_lowpass_audio_mismatch
+  - waystone_regex_exceeds_50_chars_or_drops_build_hazards
+description: >
+  Execute a four-stage end-to-end PoE2 workflow combining Tencent CN clipboard parsing,
+  legacy filter healing, build-aware Deuteranopia CVD + 2 AM low-pass filter & soundpack
+  generation for a Spirit Walker XML, and build-tailored safe Waystone regex compilation.

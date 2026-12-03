@@ -1,0 +1,25 @@
+<PathOfBuilding2>
+<Build level="92" targetVersion="0_1" mainSocketGroup="1"/>
+<Config activeConfigSet="1"><ConfigSet id="1">
+  <Input name="multiplierRage" number="30"/>
+  <Input name="conditionBeenHitRecently" boolean="true"/>
+</ConfigSet></Config>
+<Skills activeSkillSet="1"><SkillSet id="1">
+  <Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+    <Gem gemId="Metadata/Items/Gem/SkillGemIceShot" nameSpec="Ice Shot"
+         skillId="IceShotPlayer" variantId="IceShot" level="20" quality="20" enabled="true"/>
+  </Skill>
+</SkillSet></Skills>
+<Items activeItemSet="1">
+  <Item id="1">Rarity: RARE
+Storm Bow
+Warmonger Bow
+Implicits: 0
+140% increased Physical Damage
+Adds 25 to 50 Cold Damage</Item>
+  <ItemSet id="1"><Slot name="Weapon 1" itemId="1"/></ItemSet>
+</Items>
+<Tree activeSpec="1">
+  <Spec treeVersion="0_5" classInternalId="3" ascendancyInternalId="Huntress1" nodes="50459"/>
+</Tree>
+</PathOfBuilding2>

@@ -1,0 +1,19 @@
+id: 14-pob-progression-gold-diff
+title: "Multi-Snapshot Progression Diff, Gold Respec Accounting & Calc Provenance"
+pillar: "Headless PoB2"
+difficulty: hard
+patch: "0.5.5"
+offline: true
+timeout_sec: 260
+max_turns: 20
+tags:
+  - pob2
+  - progression-diff
+  - gold-respec
+  - calc-breakdown
+stuck_modes_tested:
+  - comparing_raw_instead_of_dewatered_slots
+  - missing_gold_respec_formula_vs_poe1_regrets
+  - failing_to_trace_calc_provenance
+deliverables:
+  - progression_report.json

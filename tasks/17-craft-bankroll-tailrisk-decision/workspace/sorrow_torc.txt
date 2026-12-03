@@ -1,0 +1,18 @@
+Item Class: Amulets
+Rarity: Rare
+Sorrow Torc
+Solar Amulet
+--------
+Requires: Level 64
+--------
+Item Level: 82
+--------
++15 to Spirit (implicit)
+--------
++49 to Spirit
++86 to maximum Energy Shield
++9 to maximum Life
++3 to Level of all Spell Skills (fractured)
++43% to Cold Resistance
+--------
+Fractured Item

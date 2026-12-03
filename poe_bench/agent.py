@@ -18,9 +18,17 @@ SYSTEM_PROMPT = """You are an autonomous AI agent solving a Path of Exile 2 (Pat
 Environment & Tools:
 - Your current working directory is the task workspace containing all required input files.
 - The `poe2` CLI (`poe2brain`, offline Patch 0.5.5 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + WaystoneRegexEngine) is installed on `PATH`.
-- Use `poe2 --help` and `poe2 <subcommand> --help` to discover exact commands and flags. Prefer `--json` output and inspect or process structured results cleanly (Python 3 and standard Unix tools are also available via `run_command`).
+- Use `poe2 --help` and `poe2 <subcommand> --help` to discover exact commands and flags. Prefer `--json` output and batch multiple commands or Python processing into compact shell calls to stay well within turn and time budgets.
 - All tasks are 100% offline. Do NOT rely on pretrained memory or PoE1 rules when `poe2` can compute or verify exact Patch 0.5.5 game mechanics, PoB2 stats, crafting probabilities, filter rules, or localized names.
 - Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction. Verify your outputs before finishing.
+"""
+
+NO_TOOLS_SYSTEM_PROMPT = """You are solving a Path of Exile 2 (Patch 0.5.5 / Forbidden Rites) engineering and analysis task in an isolated workspace WITHOUT access to `poe2` (`poe2brain`), external game-data tools, or the internet.
+
+Environment:
+- Your current working directory is the task workspace containing all required input files.
+- You may read workspace files and run standard Python 3 / Unix utilities via `run_command`, but `poe2` is NOT available.
+- Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction using your best Path of Exile 2 Patch 0.5.5 knowledge and careful inspection of the workspace files.
 """
 
 TOOLS_SCHEMA: list[dict[str, Any]] = [
@@ -202,8 +210,10 @@ def run_agent_loop(
     model: str,
     base_url: str,
     api_key: str,
+    mode: str = "with-poe2",
     max_turns: int | None = None,
     timeout_sec: int | None = None,
+    timeout_scale: float = 1.0,
     request_timeout_sec: float = 150.0,
 ) -> dict[str, Any]:
     """Run a multi-turn OpenAI-compatible tool-calling agent inside `sandbox`."""
@@ -219,13 +229,14 @@ def run_agent_loop(
         f"{instruction}"
     )
 
+    sys_prompt = NO_TOOLS_SYSTEM_PROMPT if mode == "no-tools" else SYSTEM_PROMPT
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": sys_prompt},
         {"role": "user", "content": user_prompt},
     ]
 
     turn_limit = max_turns or task.max_turns
-    wall_limit = timeout_sec or task.timeout_sec
+    wall_limit = timeout_sec or int(round(task.timeout_sec * timeout_scale))
     url = base_url.rstrip("/") + "/chat/completions"
     headers = {
         "Authorization": f"Bearer {api_key}",

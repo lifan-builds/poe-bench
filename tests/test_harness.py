@@ -13,11 +13,11 @@ from poe_bench.runner import classify_model_family, diagnose_trial
 from poe_bench.sandbox import TrialSandbox
 
 
-def test_all_12_tasks_valid_and_offline() -> None:
+def test_all_20_tasks_valid_and_offline() -> None:
     tasks = discover_tasks()
-    assert len(tasks) == 12
+    assert len(tasks) == 20
     ids = [t.id for t in tasks]
-    assert len(set(ids)) == 12
+    assert len(set(ids)) == 20
     for t in tasks:
         assert t.offline is True
         assert t.deliverables, f"{t.id} must declare deliverables"
@@ -30,15 +30,32 @@ def test_all_12_tasks_valid_and_offline() -> None:
         assert " --" not in instr, f"{t.id} instruction.md leaks CLI flag spoiler"
 
 
-def test_sandbox_workspace_confinement() -> None:
+def test_sandbox_workspace_confinement_and_isolation_guards() -> None:
     task = discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
-    with TrialSandbox(task) as sb:
+    with TrialSandbox(task, strict_isolation=True) as sb:
         assert (sb.workspace_dir / "broken_legacy.filter").is_file()
         assert sb.resolve_workspace_path("broken_legacy.filter").is_file()
         with pytest.raises(PermissionError):
             sb.resolve_workspace_path("../poe2_cache/secret")
         with pytest.raises(PermissionError):
             sb.resolve_workspace_path("/etc/passwd")
+
+        # Strict isolation blocks host-source peeking into poe2brain or poe-bench tests/solution.
+        code, _out, err = sb.run_shell("which poe2")
+        assert code == 126 and "isolation policy" in err
+
+        code, _out, err = sb.run_shell("cat /Users/lfan/Project/poe2/poe2brain/src/poe2brain/__init__.py")
+        assert code == 126 and "isolation policy" in err
+
+        code, _out, err = sb.run_shell("python3 -c 'import poe2brain'")
+        assert code == 126 and "isolation policy" in err
+
+
+def test_sandbox_no_tools_mode_hides_poe2() -> None:
+    task = discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
+    with TrialSandbox(task, enable_poe2=False) as sb:
+        code, _out, err = sb.run_shell("poe2 --help")
+        assert code == 126 and "no-tools" in err
 
 
 def test_model_family_classification() -> None:
@@ -77,7 +94,7 @@ def test_stuck_diagnostics_catches_loops_and_missing_files() -> None:
         assert "healed.filter" in diag.missing_deliverables
 
 
-def test_render_leaderboard_markdown() -> None:
+def test_render_leaderboard_markdown_with_pass_k_and_tool_lift() -> None:
     run = BenchmarkRun(
         created_at="2026-12-02T00:00:00Z",
         models=["gpt-6.2-astra", "gemini-4-neon-high"],
@@ -89,6 +106,8 @@ def test_render_leaderboard_markdown() -> None:
                 difficulty="medium",
                 model="gpt-6.2-astra",
                 family="GPT",
+                mode="with-poe2",
+                trial_index=0,
                 status="completed",
                 passed=True,
                 tests_passed=5,
@@ -104,23 +123,46 @@ def test_render_leaderboard_markdown() -> None:
                 task_id="01-pob-dewater-audit",
                 pillar="Headless PoB2",
                 difficulty="medium",
-                model="gemini-4-neon-high",
-                family="Gemini",
+                model="gpt-6.2-astra",
+                family="GPT",
+                mode="no-tools",
+                trial_index=0,
                 status="completed",
                 passed=False,
-                tests_passed=3,
+                tests_passed=1,
                 tests_total=5,
-                partial_score=0.6,
+                partial_score=0.2,
+                turns=3,
+                tool_calls=3,
+                elapsed_sec=8.0,
+                total_tokens=2100,
+                diagnostics=StuckDiagnostics(primary_failure="domain_logic_error", poe2_calls=0),
+            ),
+            TrialResult(
+                task_id="01-pob-dewater-audit",
+                pillar="Headless PoB2",
+                difficulty="medium",
+                model="gemini-4-neon-high",
+                family="Gemini",
+                mode="with-poe2",
+                trial_index=0,
+                status="timeout",
+                passed=False,
+                tests_passed=0,
+                tests_total=5,
+                partial_score=0.0,
                 turns=6,
                 tool_calls=9,
-                elapsed_sec=18.2,
+                elapsed_sec=180.0,
                 total_tokens=5100,
-                diagnostics=StuckDiagnostics(primary_failure="domain_logic_error", poe2_calls=2),
+                diagnostics=StuckDiagnostics(primary_failure="timeout", poe2_calls=2),
             ),
         ],
     )
     md = render_leaderboard_markdown(run)
     assert "Overall Model Leaderboard" in md
+    assert "Tool-Lift Ablation" in md
+    assert "Cond. Pass (No-TO)" in md
     assert "gpt-6.2-astra" in md
     assert "gemini-4-neon-high" in md
     assert "Stuck-Mode & Failure Taxonomy" in md

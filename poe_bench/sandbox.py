@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 lifan-builds.
-"""Isolated per-trial workspace, poe2 CLI shim, cache isolation, and daemon cleanup."""
+"""Isolated per-trial workspace, poe2 CLI shim, host-source guard, and Docker backend."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import signal
 import stat
@@ -13,12 +14,19 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from poe_bench.models import TaskSpec
+from poe_bench.models import SandboxBackend, TaskSpec
 from poe_bench.registry import REPO_ROOT
+
+_HOST_INSPECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"/poe2brain/src/", re.IGNORECASE),
+    re.compile(r"poe-bench/tasks/.*/(?:tests|solution)", re.IGNORECASE),
+    re.compile(r"which\s+poe2|command\s+-v\s+poe2", re.IGNORECASE),
+    re.compile(r"import\s+poe2brain|from\s+poe2brain", re.IGNORECASE),
+)
 
 
 def resolve_poe2_bin(explicit: str | None = None) -> Path:
-    """Locate the poe2brain CLI binary (`poe2`)."""
+    """Locate the poe2brain CLI binary (`poe2`) preserving virtualenv path."""
     candidates: list[Path] = []
     if explicit:
         candidates.append(Path(explicit).expanduser())
@@ -61,8 +69,21 @@ def resolve_pob2_dir() -> Path:
 class TrialSandbox:
     """Isolated per-trial execution environment mirroring Terminal-Bench task isolation."""
 
-    def __init__(self, task: TaskSpec, poe2_bin: Path | None = None) -> None:
+    def __init__(
+        self,
+        task: TaskSpec,
+        poe2_bin: Path | None = None,
+        *,
+        enable_poe2: bool = True,
+        strict_isolation: bool = True,
+        backend: SandboxBackend = "local",
+        docker_image: str = "poe-bench:latest",
+    ) -> None:
         self.task = task
+        self.enable_poe2 = enable_poe2
+        self.strict_isolation = strict_isolation
+        self.backend = backend
+        self.docker_image = docker_image
         self.poe2_bin = resolve_poe2_bin(str(poe2_bin) if poe2_bin else None)
         self.poe2_python = resolve_poe2_python(self.poe2_bin)
         self.pob2_dir = resolve_pob2_dir()
@@ -78,24 +99,31 @@ class TrialSandbox:
         self.bin_dir.mkdir(parents=True, exist_ok=True)
         shutil.copytree(self.task.workspace_dir, self.workspace_dir)
 
-        # Create clean `poe2` shim on PATH pointing to the real binary.
-        shim = self.bin_dir / "poe2"
-        shim.write_text(
-            f"#!/usr/bin/env sh\nexec \"{self.poe2_bin}\" \"$@\"\n",
-            encoding="utf-8",
-        )
-        shim.chmod(shim.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        if self.enable_poe2:
+            shim = self.bin_dir / "poe2"
+            shim.write_text(
+                f'#!/usr/bin/env sh\nexec "{self.poe2_bin}" "$@"\n',
+                encoding="utf-8",
+            )
+            shim.chmod(shim.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
     def build_env(self, include_verifier_vars: bool = False) -> dict[str, str]:
         """Construct clean isolated environment variables for agent or verifier processes."""
-        base_path = os.environ.get("PATH", "/usr/bin:/bin")
+        raw_path = os.environ.get("PATH", "/usr/bin:/bin")
+        poe2_dir_str = str(self.poe2_bin.parent)
+        if not self.enable_poe2 and not include_verifier_vars:
+            path_parts = [p for p in raw_path.split(":") if p and p != poe2_dir_str]
+            effective_path = ":".join(path_parts)
+        else:
+            effective_path = f"{self.bin_dir}:{raw_path}"
+
         env = {
             "HOME": os.environ.get("HOME", str(Path.home())),
             "USER": os.environ.get("USER", "agent"),
             "LANG": "en_US.UTF-8",
             "LC_ALL": "en_US.UTF-8",
             "TERM": "dumb",
-            "PATH": f"{self.bin_dir}:{self.poe2_bin.parent}:{base_path}",
+            "PATH": effective_path,
             "POE2BRAIN_CACHE_DIR": str(self.cache_dir),
             "POE2BRAIN_POB2_DIR": str(self.pob2_dir),
             "POE2BRAIN_DISABLE_UPDATE_CHECK": "1",
@@ -120,8 +148,35 @@ class TrialSandbox:
             raise PermissionError(f"Path escapes trial workspace: {rel_path}")
         return candidate
 
-    def run_shell(self, command: str, timeout_sec: int = 90) -> tuple[int, str, str]:
-        """Run a shell command inside the isolated workspace."""
+    def _check_command_isolation(self, command: str) -> str | None:
+        if not self.strict_isolation:
+            return None
+        for pat in _HOST_INSPECTION_PATTERNS:
+            if pat.search(command):
+                return (
+                    "ERROR: Sandbox isolation policy blocks inspecting host `poe2brain` source, "
+                    "Python internals, or task verifier files. Use only workspace files and the `poe2` CLI."
+                )
+        if not self.enable_poe2 and re.search(r"(?:^|[;&|(\s])poe2(?:\s|$)", command):
+            return "ERROR: `poe2` is unavailable in `no-tools` evaluation mode."
+        return None
+
+    def run_shell(
+        self,
+        command: str,
+        timeout_sec: int = 90,
+        *,
+        bypass_isolation: bool = False,
+    ) -> tuple[int, str, str]:
+        """Run a shell command inside the isolated workspace (local or Docker container)."""
+        if not bypass_isolation:
+            violation = self._check_command_isolation(command)
+            if violation:
+                return 126, "", violation
+
+        if self.backend == "docker" and not bypass_isolation:
+            return self._run_docker_shell(command, timeout_sec=timeout_sec)
+
         try:
             proc = subprocess.run(
                 ["bash", "-lc", command],
@@ -133,9 +188,58 @@ class TrialSandbox:
             )
             return proc.returncode, proc.stdout, proc.stderr
         except subprocess.TimeoutExpired as exc:
-            out = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-            err = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+            out = (
+                exc.stdout.decode("utf-8", errors="replace")
+                if isinstance(exc.stdout, bytes)
+                else (exc.stdout or "")
+            )
+            err = (
+                exc.stderr.decode("utf-8", errors="replace")
+                if isinstance(exc.stderr, bytes)
+                else (exc.stderr or "")
+            )
             return -1, out, f"{err}\n[COMMAND TIMED OUT after {timeout_sec}s]".strip()
+
+    def _run_docker_shell(self, command: str, timeout_sec: int = 90) -> tuple[int, str, str]:
+        docker_bin = shutil.which("docker")
+        if not docker_bin:
+            return 127, "", "ERROR: `docker` executable not found on PATH for --backend docker."
+        cmd = [
+            docker_bin,
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            "-v",
+            f"{self.workspace_dir}:/workspace:rw",
+            "-v",
+            f"{self.cache_dir}:/tmp/poe2_cache:rw",
+            "-e",
+            "POE2BRAIN_CACHE_DIR=/tmp/poe2_cache",
+            "-e",
+            "POE2BRAIN_DISABLE_UPDATE_CHECK=1",
+            "-w",
+            "/workspace",
+            self.docker_image,
+            "bash",
+            "-lc",
+            command,
+        ]
+        try:
+            proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout_sec)
+            return proc.returncode, proc.stdout, proc.stderr
+        except subprocess.TimeoutExpired as exc:
+            out = (
+                exc.stdout.decode("utf-8", errors="replace")
+                if isinstance(exc.stdout, bytes)
+                else (exc.stdout or "")
+            )
+            err = (
+                exc.stderr.decode("utf-8", errors="replace")
+                if isinstance(exc.stderr, bytes)
+                else (exc.stderr or "")
+            )
+            return -1, out, f"{err}\n[DOCKER COMMAND TIMED OUT after {timeout_sec}s]".strip()
 
     def _terminate_trial_daemons(self) -> None:
         """Cleanly reap any PoB2 socket daemon / LuaJIT process spawned for this trial's cache."""

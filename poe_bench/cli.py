@@ -124,6 +124,11 @@ def cmd_oracle(
 def cmd_run(
     model: list[str] = typer.Option(..., "--model", "-m", help="Model ID(s) to evaluate (repeatable)."),
     task: list[str] | None = typer.Option(None, "--task", "-t", help="Specific task ID(s) to run."),
+    mode: str = typer.Option("with-poe2", "--mode", help="Evaluation mode: with-poe2 or no-tools."),
+    trials: int = typer.Option(1, "--trials", "-k", help="Number of trials per (model, task) for pass^k."),
+    timeout_scale: float = typer.Option(1.0, "--timeout-scale", help="Multiply per-task timeout (e.g. 2.0 for generous track)."),
+    backend: str = typer.Option("local", "--backend", help="Sandbox backend: local or docker."),
+    docker_image: str = typer.Option("poe-bench:latest", "--docker-image", help="Docker image for --backend docker."),
     out: Path = typer.Option(Path("results/run.json"), "--out", "-o", help="Output JSON run file."),
     report_out: Path | None = typer.Option(None, "--report", help="Optional Markdown leaderboard output path."),
     base_url: str = typer.Option(
@@ -146,8 +151,16 @@ def cmd_run(
     poe2_bin: Path | None = typer.Option(None, "--poe2-bin"),
 ) -> None:
     """Run PoE-Bench across one or more models and emit results + leaderboard."""
+    if mode not in ("with-poe2", "no-tools"):
+        raise typer.BadParameter("--mode must be 'with-poe2' or 'no-tools'")
+    if backend not in ("local", "docker"):
+        raise typer.BadParameter("--backend must be 'local' or 'docker'")
     tasks = discover_tasks(tasks_dir, only_ids=task)
-    typer.echo(f"Running PoE-Bench: {len(model)} model(s) × {len(tasks)} task(s) [workers={workers}]")
+    typer.echo(
+        f"Running PoE-Bench: {len(model)} model(s) × {len(tasks)} task(s) × {trials} trial(s) "
+        f"[mode={mode}, timeout_scale={timeout_scale}x, backend={backend}, workers={workers}]"
+    )
+    sys.stdout.flush()
 
     def _on_done(res) -> None:
         tag = "PASS" if res.passed else res.diagnostics.primary_failure or "FAIL"
@@ -163,6 +176,11 @@ def cmd_run(
         base_url=base_url,
         api_key=api_key,
         out_path=out,
+        mode=mode,  # type: ignore[arg-type]
+        trials_per_task=trials,
+        timeout_scale=timeout_scale,
+        backend=backend,  # type: ignore[arg-type]
+        docker_image=docker_image,
         poe2_bin=poe2_bin,
         workers=workers,
         resume=resume,
@@ -220,7 +238,7 @@ def cmd_merge(
             if tid not in all_tasks:
                 all_tasks.append(tid)
         for tr in run.trials:
-            merged_trials[(tr.model, tr.task_id)] = tr
+            merged_trials[(tr.model, tr.task_id, tr.mode, tr.trial_index)] = tr
             if tr.model not in all_models:
                 all_models.append(tr.model)
             if tr.task_id not in all_tasks:
@@ -233,7 +251,10 @@ def cmd_merge(
         task_ids=sorted(all_tasks),
         trials=[
             merged_trials[k]
-            for k in sorted(merged_trials.keys(), key=lambda x: (all_models.index(x[0]), x[1]))
+            for k in sorted(
+                merged_trials.keys(),
+                key=lambda x: (all_models.index(x[0]), x[2], x[1], x[3]),
+            )
         ],
     )
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,25 @@
+{
+  "scenario_a_fractured_whittling": {
+    "item_file": "fractured_low_amulet.txt",
+    "base": "Solar Amulet",
+    "ilvl": 82,
+    "target": "Cast Speed",
+    "lever": "Greater Chaos Orb",
+    "omen": "Omen of Whittling"
+  },
+  "scenario_b_buy_vs_craft": {
+    "base": "Warmonger Bow",
+    "ilvl": 82,
+    "target": "% Physical Damage",
+    "buy_price_exalted": 250.0,
+    "player_bankroll_exalted": 350.0
+  },
+  "scenario_c_omen_rules": {
+    "prefix_targeting_omen_prefix": "Sinistral",
+    "suffix_targeting_omen_prefix": "Dextral",
+    "removed_levers_to_check": [
+      "Omen of Homogenising Exaltation",
+      "Omen of Recombination"
+    ]
+  }
+}

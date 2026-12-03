@@ -1,0 +1,16 @@
+Item Class: Amulets
+Rarity: Rare
+Grim Choker
+Solar Amulet
+--------
+Requires: Level 64
+--------
+Item Level: 82
+--------
++15 to Spirit (implicit)
+--------
++12 to maximum Life (fractured)
++1 to Level of all Spell Skills
++85 to maximum Energy Shield
+--------
+Fractured Item

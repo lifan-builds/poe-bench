@@ -10,6 +10,8 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 Difficulty = Literal["easy", "medium", "hard"]
+EvalMode = Literal["with-poe2", "no-tools"]
+SandboxBackend = Literal["local", "docker"]
 
 
 class TaskSpec(BaseModel):
@@ -88,6 +90,10 @@ class TrialResult(BaseModel):
     difficulty: Difficulty
     model: str
     family: str
+    mode: EvalMode = "with-poe2"
+    trial_index: int = 1
+    timeout_scale: float = 1.0
+    backend: SandboxBackend = "local"
     status: Literal["completed", "max_turns", "timeout", "api_error", "oracle"]
     passed: bool
     tests_passed: int
@@ -110,7 +116,7 @@ class BenchmarkRun(BaseModel):
     """Full persisted output of a multi-model benchmark run."""
 
     benchmark: str = "PoE-Bench"
-    version: str = "0.1.0"
+    version: str = "1.0.0"
     patch: str = "0.5.5"
     created_at: str
     base_url: str = ""
