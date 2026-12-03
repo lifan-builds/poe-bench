@@ -5,7 +5,7 @@ trap 'rm -rf "$TMPD"' EXIT
 export TMPD
 
 poe2 pob load player1_amazon.xml --slot p1 --json >/dev/null
-poe2 wiki regex --slot p1 --archetype es_ci --tablet-preset breach_juicing --relic-preset honour_speed --json > "$TMPD/duo.json"
+poe2 wiki regex --slot p1 --archetype ci --tablet-preset breach_juice --relic-preset sekhema_speed_carry --json > "$TMPD/duo.json"
 
 python3 - <<'PY'
 import json, os, re

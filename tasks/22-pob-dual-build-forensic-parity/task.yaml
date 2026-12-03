@@ -1,0 +1,19 @@
+id: 22-pob-dual-build-forensic-parity
+title: Dual-Build Forensic Audit — Pinnacle Dewatering, HC Rip Risks & Respec Synthesis
+pillar: Headless PoB2
+difficulty: hard
+offline: true
+timeout_sec: 540
+max_turns: 32
+deliverables:
+  - dual_forensic_report.json
+stuck_modes_tested:
+  - trusting_raw_dps_over_dewatered_pinnacle_stats
+  - assuming_lower_inflation_implies_fewer_hc_rip_risks
+  - missing_spirit_reservation_deficit_audit
+  - skipping_calc_breakdown_and_hc_defensive_respec_ranking
+description: >
+  Conduct a head-to-head forensic audit of two endgame PoB2 builds (build_alpha.xml vs
+  build_beta.xml) across dewatered Pinnacle DPS, inflation %, Hardcore rip risks,
+  Spirit reservation health, Energy Shield calc modifier count, and top gold-costed
+  defensive passive respec options.

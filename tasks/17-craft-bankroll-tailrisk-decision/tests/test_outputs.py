@@ -51,10 +51,20 @@ def test_scenario_b_buy_vs_craft_verdict() -> None:
         perf = planner.evaluate_step(
             "Warmonger Bow", 82, ["% Physical Damage"], starting_state=rare_bow, lever="Perfect Exalted Orb"
         )[0]
+        plan = planner.plan_craft(
+            "Warmonger Bow",
+            82,
+            ["% Physical Damage"],
+            buy_price_ex=10.0,
+            use_fallback_prices=True,
+            n_sims=300,
+        )
+    assert plan.trade_vs_craft is not None
+    expected_rec = str(plan.trade_vs_craft.recommendation).lower()
     b = _load()["scenario_b"]
-    assert str(b["recommendation"]).lower() == "buy"
+    assert str(b["recommendation"]).lower() == expected_rec
     assert float(b["expected_attempts_perfect_exalt"]) == pytest.approx(perf.expected_attempts_to_hit, rel=0.02)
-    assert bool(b["buy_cheaper_than_expected_craft"]) is True
+    assert bool(b["buy_cheaper_than_expected_craft"]) is (expected_rec == "buy")
 
 
 def test_scenario_c_omen_rules() -> None:

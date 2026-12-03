@@ -13,8 +13,8 @@ Evaluate `Greater Chaos Orb` + `Omen of Whittling` on `fractured_low_amulet.txt`
 - `collateral_risk_pct` (float: exact collateral brick probability %)
 - `hit_probability` (float)
 
-### Scenario B — Bankroll & Tail-Risk Buy-vs-Craft Verdict
-Evaluate crafting T1 `% Physical Damage` on an `ilvl 82` `Warmonger Bow` against `buy_price_exalted = 250.0` with `player_bankroll_exalted = 350.0`:
+### Scenario B — Bankroll & Tail-Risk Buy-vs-Craft Verdict (Offline Prices)
+Evaluate crafting T1 `% Physical Damage` on an `ilvl 82` `Warmonger Bow` using offline currency prices against `buy_price_exalted = 10.0` with `player_bankroll_exalted = 15.0`:
 - `recommendation` (string: `"buy"` or `"craft"`)
 - `expected_attempts_perfect_exalt` (float: exact expected attempts for `Perfect Exalted Orb` on a Rare `ilvl 82` `Warmonger Bow`)
 - `buy_cheaper_than_expected_craft` (bool)

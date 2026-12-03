@@ -4,8 +4,8 @@ pillar: "Crafting"
 difficulty: medium
 patch: "0.5.5"
 offline: true
-timeout_sec: 200
-max_turns: 16
+timeout_sec: 420
+max_turns: 26
 tags:
   - crafting
   - anti-hallucination

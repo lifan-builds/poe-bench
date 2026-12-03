@@ -54,7 +54,7 @@ def test_duo_safe_regex_and_card_classification() -> None:
 
 def test_tablet_and_relic_presets_valid_under_50_chars() -> None:
     d = _load()
-    plan = build_waystone_regex_plan(tablet_preset="breach_juicing", relic_preset="honour_speed")
+    plan = build_waystone_regex_plan(tablet_preset="breach_juice", relic_preset="sekhema_speed_carry")
     tab = str(d["tablet_breach_regex"])
     rel = str(d["relic_honour_speed_regex"])
     assert 0 < len(tab) <= 50

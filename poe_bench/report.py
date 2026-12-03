@@ -70,10 +70,12 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
             else 0.0
         )
         timeouts = sum(1 for t in trials if t.status == "timeout" and not t.passed)
+        wrong_ans = sum(1 for t in trials if not t.passed and t.status == "completed")
         partial_pct = _avg([t.partial_score for t in trials]) * 100.0
         avg_turns = _avg([float(t.turns) for t in trials])
         avg_tools = _avg([float(t.tool_calls) for t in trials])
         avg_sec = _avg([t.elapsed_sec for t in trials])
+        avg_tool_sec = _avg([t.tool_exec_sec for t in trials])
         tot_tok = sum(t.total_tokens for t in trials)
         k_val, pass_k_pct = _compute_pass_k(trials)
         fail_counts = Counter(
@@ -90,6 +92,7 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
                 "passed": passed,
                 "pass_pct": pass_pct,
                 "cond_pct": cond_pct,
+                "wrong_ans": wrong_ans,
                 "timeouts": timeouts,
                 "k_val": k_val,
                 "pass_k_pct": pass_k_pct,
@@ -97,6 +100,7 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
                 "avg_turns": avg_turns,
                 "avg_tools": avg_tools,
                 "avg_sec": avg_sec,
+                "avg_tool_sec": avg_tool_sec,
                 "tot_tok": tot_tok,
                 "top_fail": top_fail,
             }
@@ -118,8 +122,8 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
     if has_multi_trial:
         lines.extend(
             [
-                "| Rank | Model | Family | Pass@1 | Pass^k | Cond. Pass (No-TO) | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
-                "| ---: | :--- | :--- | :---: | :---: | :---: | ---: | :---: | ---: | ---: | ---: | :--- |",
+                "| Rank | Model | Family | Pass@1 | Pass^k | Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
+                "| ---: | :--- | :--- | :---: | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |",
             ]
         )
         for idx, r in enumerate(model_rows, start=1):
@@ -127,22 +131,22 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
             lines.append(
                 f"| {idx} | `{r['model']}` | {r['family']} | "
                 f"**{r['passed']}/{r['n']} ({r['pass_pct']:.1f}%)** | {pk_str} | "
-                f"{r['cond_pct']:.1f}% | {r['timeouts']} | {r['partial_pct']:.1f}% | "
+                f"{r['cond_pct']:.1f}% | {r['wrong_ans']} | {r['timeouts']} | {r['partial_pct']:.1f}% | "
                 f"{r['avg_turns']:.1f} | {r['avg_sec']:.1f}s | {r['tot_tok']:,} | `{r['top_fail']}` |"
             )
     else:
         lines.extend(
             [
-                "| Rank | Model | Family | Pass@1 | Cond. Pass (No-TO) | Timeouts | Partial | Avg Turns | Avg Calls | Avg Time | Total Tokens | Top Failure |",
-                "| ---: | :--- | :--- | :---: | :---: | ---: | :---: | ---: | ---: | ---: | ---: | :--- |",
+                "| Rank | Model | Family | Pass@1 | Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
+                "| ---: | :--- | :--- | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |",
             ]
         )
         for idx, r in enumerate(model_rows, start=1):
             lines.append(
                 f"| {idx} | `{r['model']}` | {r['family']} | "
                 f"**{r['passed']}/{r['n']} ({r['pass_pct']:.1f}%)** | "
-                f"{r['cond_pct']:.1f}% | {r['timeouts']} | {r['partial_pct']:.1f}% | "
-                f"{r['avg_turns']:.1f} | {r['avg_tools']:.1f} | {r['avg_sec']:.1f}s | "
+                f"{r['cond_pct']:.1f}% | {r['wrong_ans']} | {r['timeouts']} | {r['partial_pct']:.1f}% | "
+                f"{r['avg_turns']:.1f} | {r['avg_sec']:.1f}s | "
                 f"{r['tot_tok']:,} | `{r['top_fail']}` |"
             )
 

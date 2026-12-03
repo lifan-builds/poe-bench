@@ -13,11 +13,11 @@ from poe_bench.runner import classify_model_family, diagnose_trial
 from poe_bench.sandbox import TrialSandbox
 
 
-def test_all_20_tasks_valid_and_offline() -> None:
+def test_all_22_tasks_valid_and_offline() -> None:
     tasks = discover_tasks()
-    assert len(tasks) == 20
+    assert len(tasks) == 22
     ids = [t.id for t in tasks]
-    assert len(set(ids)) == 20
+    assert len(set(ids)) == 22
     for t in tasks:
         assert t.offline is True
         assert t.deliverables, f"{t.id} must declare deliverables"

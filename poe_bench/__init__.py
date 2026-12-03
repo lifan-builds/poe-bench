@@ -2,4 +2,4 @@
 # Copyright (C) 2026 lifan-builds.
 """PoE-Bench: Terminal-Bench-style agentic execution benchmark for Path of Exile 2."""
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

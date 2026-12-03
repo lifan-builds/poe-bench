@@ -19,6 +19,7 @@ Environment & Tools:
 - Your current working directory is the task workspace containing all required input files.
 - The `poe2` CLI (`poe2brain`, offline Patch 0.5.5 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + WaystoneRegexEngine) is installed on `PATH`.
 - Use `poe2 --help` and `poe2 <subcommand> --help` to discover exact commands and flags. Prefer `--json` output and batch multiple commands or Python processing into compact shell calls to stay well within turn and time budgets.
+- Keep context lean by redirecting verbose `--json` outputs to temp files and slicing with Python rather than dumping huge payloads to stdout; once all required constraints and deliverables are verified, finish promptly.
 - All tasks are 100% offline. Do NOT rely on pretrained memory or PoE1 rules when `poe2` can compute or verify exact Patch 0.5.5 game mechanics, PoB2 stats, crafting probabilities, filter rules, or localized names.
 - Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction. Verify your outputs before finishing.
 """
@@ -244,6 +245,8 @@ def run_agent_loop(
     }
 
     t0 = time.monotonic()
+    llm_wait_sec = 0.0
+    tool_exec_sec = 0.0
     events: list[ToolEvent] = []
     prompt_tokens = 0
     completion_tokens = 0
@@ -267,7 +270,9 @@ def run_agent_loop(
                 "tools": TOOLS_SCHEMA,
                 "tool_choice": "auto",
             }
+            llm_t0 = time.monotonic()
             resp_data = _post_with_retry(client, url, headers, payload)
+            llm_wait_sec += time.monotonic() - llm_t0
             if isinstance(resp_data, str):
                 status = "api_error"
                 error_msg = resp_data
@@ -301,7 +306,7 @@ def run_agent_loop(
                 status = "completed"
                 break
 
-            for tc in tool_calls:
+            for idx_tc, tc in enumerate(tool_calls):
                 if time.monotonic() - t0 >= wall_limit:
                     status = "timeout"
                     error_msg = f"Wall-clock timeout exceeded ({wall_limit}s)"
@@ -325,6 +330,7 @@ def run_agent_loop(
                     tc_t0 = time.monotonic()
                     tool_out, rc, is_err = _execute_tool(sandbox, fn_name, parsed_args)
                     dt_call = round(time.monotonic() - tc_t0, 2)
+                    tool_exec_sec += dt_call
 
                 events.append(
                     ToolEvent(
@@ -337,11 +343,21 @@ def run_agent_loop(
                         is_error=is_err,
                     )
                 )
+                content_out = tool_out
+                if idx_tc == len(tool_calls) - 1:
+                    turns_left = turn_limit - turn
+                    sec_left = max(0.0, wall_limit - (time.monotonic() - t0))
+                    if turns_left <= 5 or sec_left <= 75.0:
+                        content_out = (
+                            f"{tool_out}\n"
+                            f"[Budget Notice: {turns_left} turn(s) and ~{int(sec_left)}s remaining — "
+                            f"finalize and write all required deliverables now.]"
+                        )
                 messages.append(
                     {
                         "role": "tool",
                         "tool_call_id": tc_id,
-                        "content": tool_out,
+                        "content": content_out,
                     }
                 )
             if status == "timeout":
@@ -355,6 +371,8 @@ def run_agent_loop(
         "turns": turns_used,
         "tool_calls": len(events),
         "elapsed_sec": round(time.monotonic() - t0, 2),
+        "llm_wait_sec": round(llm_wait_sec, 2),
+        "tool_exec_sec": round(tool_exec_sec, 2),
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "total_tokens": total_tokens,

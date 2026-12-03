@@ -1,0 +1,19 @@
+id: 21-pob-multi-slot-pareto-optimizer
+title: Multi-Slot PoB2 Pareto Optimizer — Cross-Slot Resist Rescue & Dual Constraints
+pillar: Trade & Upgrades
+difficulty: hard
+offline: true
+timeout_sec: 540
+max_turns: 32
+deliverables:
+  - pareto_plan.json
+stuck_modes_tested:
+  - eyeballing_item_mods_instead_of_live_pob2_eval
+  - greedy_single_slot_misses_cross_slot_resist_rescue
+  - ignoring_resist_or_attribute_invariants_for_raw_dps
+  - failing_to_evaluate_full_combinatorial_frontier
+description: >
+  Evaluate all budget-feasible multi-slot gear combinations from upgrade_catalog.json
+  on oracle_day2.xml via headless PoB2 to solve dual constrained optimization objectives
+  (Max DPS under EHP>=9000 and Max EHP under DPS>=22000) while catching resist-breaking
+  and prestige-wand traps.

@@ -255,6 +255,8 @@ def run_model_task(
             turns=run_info["turns"],
             tool_calls=run_info["tool_calls"],
             elapsed_sec=run_info["elapsed_sec"],
+            llm_wait_sec=run_info.get("llm_wait_sec", 0.0),
+            tool_exec_sec=run_info.get("tool_exec_sec", 0.0),
             prompt_tokens=run_info["prompt_tokens"],
             completion_tokens=run_info["completion_tokens"],
             total_tokens=run_info["total_tokens"],

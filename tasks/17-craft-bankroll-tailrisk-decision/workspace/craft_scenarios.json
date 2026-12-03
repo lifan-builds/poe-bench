@@ -11,8 +11,8 @@
     "base": "Warmonger Bow",
     "ilvl": 82,
     "target": "% Physical Damage",
-    "buy_price_exalted": 250.0,
-    "player_bankroll_exalted": 350.0
+    "buy_price_exalted": 10.0,
+    "player_bankroll_exalted": 15.0
   },
   "scenario_c_omen_rules": {
     "prefix_targeting_omen_prefix": "Sinistral",

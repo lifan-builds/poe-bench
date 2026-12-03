@@ -3,7 +3,8 @@ title: End-to-End Multi-Pillar Synthesis — CN Trade Parse, Filter Repair, Nigh
 pillar: Multi-Pillar Synthesis
 difficulty: hard
 offline: true
-timeout_sec: 300
+timeout_sec: 540
+max_turns: 32
 deliverables:
   - repaired_friend.filter
   - spirit_walker_night.filter

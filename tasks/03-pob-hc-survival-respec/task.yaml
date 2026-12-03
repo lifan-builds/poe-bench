@@ -4,8 +4,8 @@ pillar: "Headless PoB2"
 difficulty: medium
 patch: "0.5.5"
 offline: true
-timeout_sec: 240
-max_turns: 18
+timeout_sec: 420
+max_turns: 26
 tags:
   - pob2
   - hardcore

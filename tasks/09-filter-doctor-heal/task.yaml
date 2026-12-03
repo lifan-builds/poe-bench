@@ -4,8 +4,8 @@ pillar: "Loot Filters"
 difficulty: easy
 patch: "0.5.5"
 offline: true
-timeout_sec: 180
-max_turns: 14
+timeout_sec: 300
+max_turns: 20
 tags:
   - filters
   - validator

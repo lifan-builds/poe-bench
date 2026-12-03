@@ -102,6 +102,8 @@ class TrialResult(BaseModel):
     turns: int
     tool_calls: int
     elapsed_sec: float
+    llm_wait_sec: float = 0.0
+    tool_exec_sec: float = 0.0
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
@@ -116,7 +118,7 @@ class BenchmarkRun(BaseModel):
     """Full persisted output of a multi-model benchmark run."""
 
     benchmark: str = "PoE-Bench"
-    version: str = "1.0.0"
+    version: str = "1.1.0"
     patch: str = "0.5.5"
     created_at: str
     base_url: str = ""

@@ -1,0 +1,43 @@
+{
+  "budget_ex": 260,
+  "ehp_floor": 9000.0,
+  "dps_floor": 22000.0,
+  "candidates": [
+    {
+      "id": "w_glass",
+      "slot": "Weapon 1",
+      "price_ex": 210,
+      "item_text": "Rarity: RARE\nVoid Spire\nWithered Wand\nItem Level: 82\nImplicits: 0\n+5 to Level of all Spell Skills\nGain 32% of Damage as Extra Cold Damage\n75% increased Critical Hit Chance for Spells\n95% increased Spell Damage\n28% increased Cast Speed"
+    },
+    {
+      "id": "w_sol",
+      "slot": "Weapon 1",
+      "price_ex": 165,
+      "item_text": "Rarity: RARE\nSol Chant\nWithered Wand\nUnique ID: 0188ed093511463721d19950116c7d3481c8cc4d687b2d4fa13f70b9d0a468c4\nItem Level: 82\nQuality: 0\nSockets: S\nRune: Hedgewitch Assandra's Rune of Wisdom\nLevelReq: 50\nImplicits: 3\n{enchant}{rune}+1 to Level of all Spell Skills\n{enchant}{rune}Bonded: Archon recovery period expires 30% faster\nGrants Skill: Level 18 Chaos Bolt\n+4 to Level of all Spell Skills\nGain 25% of Damage as Extra Cold Damage\n59% increased Critical Hit Chance for Spells\n+181 to maximum Mana\n+1 to Level of all Spell Skills\n26% increased Cast Speed\nGain 8% of Elemental Damage as Extra Cold Damage\n82% increased Elemental Damage"
+    },
+    {
+      "id": "h_miracle",
+      "slot": "Helmet",
+      "price_ex": 95,
+      "item_text": "Rarity: RARE\nMiracle Veil\nAncestral Tiara\nEnergy Shield: 445\nUnique ID: ece25b1a52a0c440ee8165b794a036e6c0080d105c3da7acbd01888eb0ba93f2\nItem Level: 81\nQuality: 20\nSockets: S\nRune: Greater Iron Rune\nLevelReq: 80\nImplicits: 3\n{enchant}{rune}18% increased Armour, Evasion and Energy Shield\n{enchant}{rune}Bonded: +20 to maximum Life\n{enchant}{rune}Bonded: +20 to maximum Mana\n+70 to maximum Energy Shield\n89% increased Energy Shield\n+39 to maximum Life\n18% increased Rarity of Items found\n+38% to Cold Resistance\n+23% to Lightning Resistance\nCorrupted"
+    },
+    {
+      "id": "h_glass",
+      "slot": "Helmet",
+      "price_ex": 50,
+      "item_text": "Rarity: RARE\nMind Piercer\nAncestral Tiara\nItem Level: 80\nImplicits: 0\n+18 to maximum Energy Shield\n35% increased Critical Hit Chance\n+42% to Cold Resistance\n+35% to Lightning Resistance\n+90 to maximum Mana"
+    },
+    {
+      "id": "g_phoenix",
+      "slot": "Gloves",
+      "price_ex": 80,
+      "item_text": "Rarity: RARE\nPhoenix Caress\nSirenscale Gloves\nEnergy Shield: 278\nUnique ID: bfbb9623f6bf2d09b43d360c4fdd767062ea001a409b56ad35513fd80de38a8b\nItem Level: 80\nQuality: 20\nSockets: S S\nRune: Greater Iron Rune\nRune: Greater Iron Rune\nLevelReq: 80\nImplicits: 3\n{enchant}{rune}36% increased Armour, Evasion and Energy Shield\n{enchant}{rune}Bonded: +40 to maximum Life\n{enchant}{rune}Bonded: +40 to maximum Mana\n+59 to maximum Energy Shield\n28% increased Critical Damage Bonus\n+31% to Cold Resistance\nLeech 8.59% of Physical Attack Damage as Mana\n69% increased Energy Shield\n+73 to maximum Mana\nCorrupted"
+    },
+    {
+      "id": "g_dps",
+      "slot": "Gloves",
+      "price_ex": 90,
+      "item_text": "Rarity: RARE\nStorm Grip\nSirenscale Gloves\nItem Level: 80\nImplicits: 0\n+25 to maximum Energy Shield\n16% increased Cast Speed\n38% increased Critical Damage Bonus\n+32% to Cold Resistance"
+    }
+  ]
+}

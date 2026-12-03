@@ -22,7 +22,7 @@ perf_b = rj([
 ])
 plan_b = rj([
     "craft", "plan", "--base", "Warmonger Bow", "--ilvl", "82",
-    "--target", "% Physical Damage", "--buy-exalted", "250", "--sims", "300",
+    "--target", "% Physical Damage", "--buy-exalted", "10", "--offline-prices", "--sims", "300",
 ])
 
 min_ilvl = int(re.search(r"min_ilvl=(\d+)", ev_a["notes"]).group(1))

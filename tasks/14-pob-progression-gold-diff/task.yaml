@@ -4,8 +4,8 @@ pillar: "Headless PoB2"
 difficulty: hard
 patch: "0.5.5"
 offline: true
-timeout_sec: 260
-max_turns: 20
+timeout_sec: 540
+max_turns: 32
 tags:
   - pob2
   - progression-diff

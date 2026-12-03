@@ -3,7 +3,8 @@ title: Adversarial PoB2 Triage — Provenance, Conditional Padding, and Chaos-ES
 pillar: Headless PoB2
 difficulty: hard
 offline: true
-timeout_sec: 300
+timeout_sec: 540
+max_turns: 32
 deliverables:
   - forensic_audit.json
 stuck_modes_tested:

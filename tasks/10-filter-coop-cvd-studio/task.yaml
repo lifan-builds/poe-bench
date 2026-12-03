@@ -4,8 +4,8 @@ pillar: "Loot Filters"
 difficulty: hard
 patch: "0.5.5"
 offline: true
-timeout_sec: 240
-max_turns: 18
+timeout_sec: 540
+max_turns: 32
 tags:
   - filters
   - pob2
