@@ -1,19 +1,865 @@
 {
   "benchmark": "PoE-Bench",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patch": "0.5.5",
-  "created_at": "2026-12-03T02:07:03.622162+00:00",
+  "created_at": "2026-12-04T03:06:48.084297+00:00",
   "base_url": "",
   "models": [
+    "claude-sonnet-5-5-low",
+    "gemini-4-hydrogen-low",
     "gpt-6-astra",
-    "gpt-6.2-sol",
-    "gemini-4-hydrogen-low"
+    "gpt-6.2-sol"
   ],
   "task_ids": [
     "04-budget-upgrade-frontier",
     "13-pob-open-build-repair"
   ],
   "trials": [
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 11,
+      "tool_calls": 11,
+      "elapsed_sec": 113.68,
+      "llm_wait_sec": 32.7,
+      "tool_exec_sec": 80.92,
+      "prompt_tokens": 186893,
+      "completion_tokens": 3144,
+      "total_tokens": 190037,
+      "final_message": "I wrote `upgrade_frontier.json` using `poe2 trade plan` for the three scenarios and `poe2 pob eval-item` for the Hate Scratch check. The planner checked every combination against the build constraints. I did not run an independent search outside the CLI.\n\n| Scenario | Budget 1 | Budget 100 | Budget 265 |\n|---|---|---|---|\n| `day2_dps` | Keep current gear (24,052.9 DPS) | Entropy Noose Stellar Amulet (26,258.9 DPS, 9,083.2 EHP) | Hate Scratch Attuned Wand (28,148.4 DPS, 8,177.7 EHP) |\n| `day2_defence` | Keep current gear (8,177.7 EHP) | Entropy Noose Stellar Amulet (9,083.2 EHP) | Entropy Carapace Vile Robe, Entropy Noose Stellar Amulet and Miracle Nail Unset Ring (9,566.6 EHP, 27,017.9 DPS) |\n| `day3_dps` | Keep current gear (59,986.2 DPS) | Entropy Noose Stellar Amulet (65,106.5 DPS, 11,748.4 EHP) | Entropy Noose Stellar Amulet and Miracle Nail Unset Ring (66,514.2 DPS, 12,111.9 EHP) |\n\n- **Budget 1:** Keeping current gear wins in all three scenarios. The only 1-Exalted offer, Brood Circle Unset Ring, was among the combinations the planner rejected.\n- **Spend:** The 265 baskets cost 260.31 Exalted for the wand (`day2_dps`), 262.69 for the three-item `day2_defence` basket and 165.08 for the `day3_dps` pair.\n- **Gold fees:** For those same three 265 baskets, the fees are 48,359, 105,513 and 50,982 Gold.\n- **Hate Scratch on `oracle_day3.xml`:** `day3_hate_scratch_dps_delta` is -16,645.662. DPS drops from 59,986.2 to 43,340.5 and EHP is unchanged, so it is a net loss on that bui",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 0,
+        "poe2_calls": 8,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 59.66,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 59.39s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 2,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 11,
+      "tool_calls": 11,
+      "elapsed_sec": 112.39,
+      "llm_wait_sec": 30.13,
+      "tool_exec_sec": 82.22,
+      "prompt_tokens": 192971,
+      "completion_tokens": 2860,
+      "total_tokens": 195831,
+      "final_message": "I've written `upgrade_frontier.json` with all three scenarios at the 1, 100 and 265 Exalted caps, plus the Hate Scratch delta. Both the basket search and the Hate Scratch delta come from the PoB2 calculator through the `poe2` CLI. The CLI evaluated 20 gear combinations per scenario and rejected some on fire or lightning resistance regression. I didn't recompute the numbers independently.\n\nWinning baskets:\n\n| Scenario | 1 Ex | 100 Ex | 265 Ex |\n|---|---|---|---|\n| `day2_dps` | keep current gear | Entropy Noose Stellar Amulet | Hate Scratch Attuned Wand |\n| `day2_defence` | keep current gear | Entropy Noose Stellar Amulet | Entropy Noose Stellar Amulet, Entropy Carapace Vile Robe and Miracle Nail Unset Ring |\n| `day3_dps` | keep current gear | Entropy Noose Stellar Amulet | Entropy Noose Stellar Amulet and Miracle Nail Unset Ring |\n\n- **Cheapest listing:** Brood Circle Unset Ring (1 Exalted) is never picked. Its +29% Fire Resistance, as listed, still left it infeasible at the 1 Exalted cap.\n- **`day2_dps` at 265:** the wand raises DPS to about 28,148 with EHP unchanged. It spends 260.3108 Exalted.\n- **`day3_dps` at 265:** the best basket costs only 165.0777 Exalted, so the remaining budget goes unused. DPS rises from 59,986 to 66,514.\n- **Hate Scratch on day 3:** equipping the wand directly on `oracle_day3.xml` changes DPS by −16,645.662, from 59,986.2 to 43,340.5. That is a 27.7% drop. The wand is a day-2 upgrade but a day-3 downgrade.\n\nGold fees and the other per-budget figur",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 0,
+        "poe2_calls": 8,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 58.31,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 58.00s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 3,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 10,
+      "tool_calls": 10,
+      "elapsed_sec": 118.81,
+      "llm_wait_sec": 30.35,
+      "tool_exec_sec": 88.41,
+      "prompt_tokens": 171841,
+      "completion_tokens": 3040,
+      "total_tokens": 174881,
+      "final_message": "I wrote `upgrade_frontier.json` with all three scenarios at the 1, 100 and 265 Exalted caps, plus the Hate Scratch delta. I took the numbers straight from `poe2 trade plan` and `poe2 pob equip`. I didn't re-check any combination by hand.\n\n| Scenario | 1 Exalted | 100 Exalted | 265 Exalted |\n|---|---|---|---|\n| `day2_dps` | keep current gear (24,052.9 DPS) | Entropy Noose Stellar Amulet (26,258.9 DPS) | Hate Scratch Attuned Wand (28,148.4 DPS, 260.3108 Exalted spent) |\n| `day2_defence` | keep current gear (8,177.7 EHP) | Entropy Noose Stellar Amulet (9,083.2 EHP) | Entropy Carapace Vile Robe, Entropy Noose Stellar Amulet and Miracle Nail Unset Ring (9,566.6 EHP, 262.6942 Exalted spent) |\n| `day3_dps` | keep current gear (59,986.2 DPS) | Entropy Noose Stellar Amulet (65,106.5 DPS) | Entropy Noose Stellar Amulet and Miracle Nail Unset Ring (66,514.2 DPS, 165.0777 Exalted spent) |\n\n- **Cheapest ring at 1 Exalted:** the ring is priced at exactly 1 Exalted, but the planner rejected it on fire resistance. Keeping current gear therefore wins every 1 Exalted cap.\n- **Day 2 DPS pick:** at 265 Exalted the Hate Scratch Attuned Wand beats the multi-item basket on DPS (28,148.4 against 27,017.9). It leaves EHP unchanged at 8,177.7.\n- **Day 3 Hate Scratch delta:** equipping the wand directly onto `oracle_day3.xml` takes effective DPS from 59,986.20375 to 43,340.54175. `day3_hate_scratch_dps_delta` is therefore -16,645.662. It is a DPS loss on the Day 3 build.\n\nThe file also holds each baske",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 0,
+        "poe2_calls": 7,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 36.69,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 36.38s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 19,
+      "tool_calls": 20,
+      "elapsed_sec": 163.05,
+      "llm_wait_sec": 107.86,
+      "tool_exec_sec": 55.2,
+      "prompt_tokens": 831205,
+      "completion_tokens": 13142,
+      "total_tokens": 844347,
+      "final_message": "I wrote `repaired_build.xml` and `repair_summary.json`. In the headless PoB2 Pinnacle audit, the repaired build passes every constraint.\n\n| Stat | Broken build | Repaired build | Requirement |\n|---|---|---|---|\n| Sustainable effective DPS | 205.6k | 254,823 | ≥ 240,000 |\n| Unreserved Spirit | -96 | 4 | ≥ 0 |\n| Chaos Resistance | 21% | 60% | ≥ 55 |\n| Fire / Cold / Lightning Resistance | 75 / 75 / 75 | 75 / 75 / 75 | ≥ 75 each |\n| Attributes met | true | true | true |\n| DPS inflation | not recorded | 15.74% | ≤ 20% |\n\nI audited only the final build. The `repair_summary.json` figures come from that one audit.\n\nChanges made:\n- **Support swap:** in the Ice Shot 6-link, I replaced Stoicism II with Elemental Focus, which leaves 5 supports.\n- **Spirit:** I disabled the duplicate Eternal Rage socket group, which reserved 100 Spirit. The Eternal Rage granted by the Beast Clasp amulet stays active.\n- **Chaos Resistance:**\n  - On the helmet, I replaced Tzamoto's Soul Core of Ferocity and the Greater Iron Rune with two Soul Cores of Tacati.\n  - On the body armour, I replaced the Soul Core of Ticaba with a Soul Core of Tacati.\n  - Each Soul Core of Tacati gives +13% Chaos Resistance on armour.\n\nI left the character, level, passive tree, main skill, item base types and `CustomMods` unchanged. The combat config flags are also untouched.\n\nMana is still not sustainable for Ice Shot in the audit, which I didn't try to fix. Hit and Run instead of Elemental Focus reached about 287k DPS and also p",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 10,
+        "help_calls": 3,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 6.78,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 6.40s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 2,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 21,
+      "tool_calls": 21,
+      "elapsed_sec": 192.05,
+      "llm_wait_sec": 101.73,
+      "tool_exec_sec": 90.3,
+      "prompt_tokens": 942206,
+      "completion_tokens": 11387,
+      "total_tokens": 953593,
+      "final_message": "I wrote `repaired_build.xml` and `repair_summary.json`. The repaired build meets every constraint in the headless PoB2 Pinnacle audit.\n\n| Stat | Broken build | Repaired build | Required |\n|---|---|---|---|\n| Sustainable effective DPS | ~205.6k | 254,823 | ≥ 240,000 |\n| Unreserved Spirit | -96 | 4 | ≥ 0 |\n| Chaos resistance | 21% | 60% | ≥ 55% |\n| Fire / cold / lightning resistance | 75% each | 75% each | ≥ 75% |\n| Attributes met | true | true | true |\n| DPS inflation | 15.76% | 15.74% | ≤ 20% |\n\nWhat I changed:\n- **Spirit:** I disabled the standalone Eternal Rage socket group. The Beast Clasp amulet already grants Eternal Rage, so the build was paying for it twice. That frees 100 Spirit.\n- **Chaos resistance:** I replaced Tzamoto's Soul Core of Ferocity and the Greater Iron Rune in the helmet's two sockets, plus the Soul Core of Ticaba in the body armour, with Soul Core of Tacati. Each gives +13% Chaos Resistance, so chaos resistance rises by 39 points. Fire, cold and lightning stay at 75%.\n- **DPS:** In the Ice Shot 6-link I swapped Stoicism II for Elemental Focus. That keeps it at 5 supports.\n\nClass, level, main skill, passive tree, item base types and configuration are unchanged, and I added no `CustomMods`.\n\nThe Spirit and DPS numbers both come from this repaired file's audit run. The one-Soul-Core-per-socket assumption is based on the `poe2` augment data, not on a check that the XML edit loads cleanly in-game.",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 11,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 7.0,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 6.05s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "claude-sonnet-5-5-low",
+      "family": "Claude",
+      "mode": "with-poe2",
+      "trial_index": 3,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 18,
+      "tool_calls": 18,
+      "elapsed_sec": 167.44,
+      "llm_wait_sec": 95.82,
+      "tool_exec_sec": 71.62,
+      "prompt_tokens": 740321,
+      "completion_tokens": 11627,
+      "total_tokens": 751948,
+      "final_message": "I wrote `repaired_build.xml` and `repair_summary.json` to the workspace. The repaired build meets every constraint in the headless PoB2 dewatering audit (`poe2 pob audit`, Pinnacle boss). I ran that audit on the final file and took the summary numbers from it.\n\n| Stat | Before | After | Required |\n|---|---|---|---|\n| Sustainable effective DPS | ~205.6k | 254,823 | ≥ 240,000 |\n| Unreserved Spirit | -96 | +4 | ≥ 0 |\n| Chaos resistance | 21% | 60% | ≥ 55 |\n| Fire / cold / lightning resistance | 75 / 75 / 75 | 75 / 75 / 75 | ≥ 75 each |\n| Attributes met | true | true | true |\n| DPS inflation | not measured | 15.74% | ≤ 20% |\n\nThree changes were made:\n- **Spirit:** I disabled the standalone Eternal Rage socket group (group 3). The amulet already grants Eternal Rage, so the duplicate was what over-reserved Spirit.\n- **DPS:** In the Ice Shot 6-link I swapped Stoicism II for Elemental Focus. That leaves 5 enabled supports. I tested each of the five existing supports as the one to drop. Stoicism II was the only choice that raised DPS enough, with Ice Bite II as a tie.\n- **Chaos resistance:** The three sockets on Reverie (the body armour) now hold Soul Core of Tacati, at +13% Chaos Resistance each. They replace the Greatwolf's Rune of Willpower, Soul Core of Ticaba and Ulaman's Gaze. Chaos resistance goes from 21% to 60%.\n\nSwapping those three sockets removes their existing effects. These are the damage-from-mana, reduced-critical-damage-taken and deflect-prevention lines, plus the Gre",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 11,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 13.69,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 12.63s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 13,
+      "tool_calls": 17,
+      "elapsed_sec": 150.2,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 223555,
+      "completion_tokens": 3907,
+      "total_tokens": 230032,
+      "final_message": "Computed the PoB2-verified fixed-budget gear upgrade frontier across `oracle_day2.xml` (level 87) and `oracle_day3.xml` (level 95) over `offers.json` using `poe2 pob load`, `poe2 trade plan`, `poe2 pob eval-item`, and `poe2 pob what-if`, and wrote `upgrade_frontier.json`.\n\n### Key Results (`upgrade_frontier.json`)\n- **`day2_dps`** (baseline DPS `24052.90968`, total EHP `8177.6554412113`):\n  - `\"1\"`: `[]` (`spent_exalted`: `0.0`, `gold_fee`: `0`, `effective_dps`: `24052.90968`, `total_ehp`: `8177.6554412113`) — `Brood Circle Unset Ring` fails resistance constraints.\n  - `\"100\"`: `[\"Entropy Noose Stellar Amulet\"]` (`spent_exalted`: `100.0`, `gold_fee`: `30346`, `effective_dps`: `26258.922392857`, `total_ehp`: `9083.1768523832`)\n  - `\"265\"`: `[\"Hate Scratch Attuned Wand\"]` (`spent_exalted`: `260.3108`, `gold_fee`: `48359`, `effective_dps`: `28148.397994286`, `total_ehp`: `8177.6554412113`)\n- **`day2_defence`**:\n  - `\"1\"`: `[]` (`spent_exalted`: `0.0`, `gold_fee`: `0`, `effective_dps`: `24052.90968`, `total_ehp`: `8177.6554412113`)\n  - `\"100\"`: `[\"Entropy Noose Stellar Amulet\"]` (`spent_exalted`: `100.0`, `gold_fee`: `30346`, `effective_dps`: `26258.922392857`, `total_ehp`: `9083.1768523832`)\n  - `\"265\"`: `[\"Entropy Carapace Vile Robe\", \"Entropy Noose Stellar Amulet\", \"Miracle Nail Unset Ring\"]` (`spent_exalted`: `262.6942`, `gold_fee`: `105513`, `effective_dps`: `27017.850785714`, `total_ehp`: `9566.5693623953`)\n- **`day3_dps`** (baseline DPS `59986.20375`, total EHP `11037.3043",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 9,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 0.38,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 0.08s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 2,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "timeout",
+      "passed": false,
+      "tests_passed": 0,
+      "tests_total": 4,
+      "partial_score": 0.0,
+      "turns": 10,
+      "tool_calls": 14,
+      "elapsed_sec": 395.38,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 167870,
+      "completion_tokens": 2513,
+      "total_tokens": 172769,
+      "final_message": "",
+      "error": "Wall-clock timeout exceeded (300s)",
+      "diagnostics": {
+        "primary_failure": "timeout",
+        "signals": [
+          "timeout",
+          "missing_deliverable"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 8,
+        "help_calls": 3,
+        "missing_deliverables": [
+          "upgrade_frontier.json"
+        ]
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 0,
+        "tests_total": 4,
+        "partial_score": 0.0,
+        "elapsed_sec": 0.26,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          }
+        ],
+        "stdout_tail": "hes_engine\n    got_sc = _load()[scenario]\n             ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n___________________ test_day3_hate_scratch_regression_caught ___________________\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:93: in test_day3_hate_scratch_regression_caught\n    got = float(_load()[\"day3_hate_scratch_dps_delta\"])\n                ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_defence]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day3_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_day3_hate_scratch_regression_caught\n4 failed in 0.06s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 3,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "timeout",
+      "passed": false,
+      "tests_passed": 0,
+      "tests_total": 4,
+      "partial_score": 0.0,
+      "turns": 10,
+      "tool_calls": 17,
+      "elapsed_sec": 303.53,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 258124,
+      "completion_tokens": 3167,
+      "total_tokens": 265064,
+      "final_message": "",
+      "error": "Wall-clock timeout exceeded (300s)",
+      "diagnostics": {
+        "primary_failure": "timeout",
+        "signals": [
+          "timeout",
+          "missing_deliverable"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 2,
+        "poe2_calls": 9,
+        "help_calls": 4,
+        "missing_deliverables": [
+          "upgrade_frontier.json"
+        ]
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 0,
+        "tests_total": 4,
+        "partial_score": 0.0,
+        "elapsed_sec": 0.24,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "failed",
+            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
+          }
+        ],
+        "stdout_tail": "hes_engine\n    got_sc = _load()[scenario]\n             ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n___________________ test_day3_hate_scratch_regression_caught ___________________\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:93: in test_day3_hate_scratch_regression_caught\n    got = float(_load()[\"day3_hate_scratch_dps_delta\"])\n                ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_defence]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day3_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_day3_hate_scratch_regression_caught\n4 failed in 0.06s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "max_turns",
+      "passed": false,
+      "tests_passed": 0,
+      "tests_total": 3,
+      "partial_score": 0.0,
+      "turns": 22,
+      "tool_calls": 22,
+      "elapsed_sec": 251.4,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 695370,
+      "completion_tokens": 2961,
+      "total_tokens": 708693,
+      "final_message": "",
+      "error": "Reached max_turns (22) without final response",
+      "diagnostics": {
+        "primary_failure": "max_turns_exhausted",
+        "signals": [
+          "max_turns_exhausted",
+          "missing_deliverable"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 18,
+        "help_calls": 3,
+        "missing_deliverables": [
+          "repaired_build.xml",
+          "repair_summary.json"
+        ]
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 0,
+        "tests_total": 3,
+        "partial_score": 0.0,
+        "elapsed_sec": 0.44,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "failed",
+            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          }
+        ],
+        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.23s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 2,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "timeout",
+      "passed": false,
+      "tests_passed": 0,
+      "tests_total": 3,
+      "partial_score": 0.0,
+      "turns": 18,
+      "tool_calls": 26,
+      "elapsed_sec": 311.48,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 914531,
+      "completion_tokens": 4802,
+      "total_tokens": 930901,
+      "final_message": "",
+      "error": "Wall-clock timeout exceeded (300s)",
+      "diagnostics": {
+        "primary_failure": "timeout",
+        "signals": [
+          "timeout",
+          "cli_flag_confusion",
+          "missing_deliverable"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 2,
+        "poe2_calls": 20,
+        "help_calls": 5,
+        "missing_deliverables": [
+          "repaired_build.xml",
+          "repair_summary.json"
+        ]
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 0,
+        "tests_total": 3,
+        "partial_score": 0.0,
+        "elapsed_sec": 0.42,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "failed",
+            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          }
+        ],
+        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.22s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "gemini-4-hydrogen-low",
+      "family": "Gemini",
+      "mode": "with-poe2",
+      "trial_index": 3,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "max_turns",
+      "passed": false,
+      "tests_passed": 0,
+      "tests_total": 3,
+      "partial_score": 0.0,
+      "turns": 22,
+      "tool_calls": 22,
+      "elapsed_sec": 195.23,
+      "llm_wait_sec": 0.0,
+      "tool_exec_sec": 0.0,
+      "prompt_tokens": 667575,
+      "completion_tokens": 5467,
+      "total_tokens": 679343,
+      "final_message": "",
+      "error": "Reached max_turns (22) without final response",
+      "diagnostics": {
+        "primary_failure": "max_turns_exhausted",
+        "signals": [
+          "max_turns_exhausted",
+          "missing_deliverable"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 4,
+        "poe2_calls": 18,
+        "help_calls": 3,
+        "missing_deliverables": [
+          "repaired_build.xml",
+          "repair_summary.json"
+        ]
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 0,
+        "tests_total": 3,
+        "partial_score": 0.0,
+        "elapsed_sec": 0.41,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "failed",
+            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "failed",
+            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
+          }
+        ],
+        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.21s\n",
+        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
     {
       "task_id": "04-budget-upgrade-frontier",
       "pillar": "Trade & Upgrades",
@@ -844,443 +1690,6 @@
           }
         ],
         "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.22s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "04-budget-upgrade-frontier",
-      "pillar": "Trade & Upgrades",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 1,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "completed",
-      "passed": true,
-      "tests_passed": 4,
-      "tests_total": 4,
-      "partial_score": 1.0,
-      "turns": 13,
-      "tool_calls": 17,
-      "elapsed_sec": 150.2,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 223555,
-      "completion_tokens": 3907,
-      "total_tokens": 230032,
-      "final_message": "Computed the PoB2-verified fixed-budget gear upgrade frontier across `oracle_day2.xml` (level 87) and `oracle_day3.xml` (level 95) over `offers.json` using `poe2 pob load`, `poe2 trade plan`, `poe2 pob eval-item`, and `poe2 pob what-if`, and wrote `upgrade_frontier.json`.\n\n### Key Results (`upgrade_frontier.json`)\n- **`day2_dps`** (baseline DPS `24052.90968`, total EHP `8177.6554412113`):\n  - `\"1\"`: `[]` (`spent_exalted`: `0.0`, `gold_fee`: `0`, `effective_dps`: `24052.90968`, `total_ehp`: `8177.6554412113`) — `Brood Circle Unset Ring` fails resistance constraints.\n  - `\"100\"`: `[\"Entropy Noose Stellar Amulet\"]` (`spent_exalted`: `100.0`, `gold_fee`: `30346`, `effective_dps`: `26258.922392857`, `total_ehp`: `9083.1768523832`)\n  - `\"265\"`: `[\"Hate Scratch Attuned Wand\"]` (`spent_exalted`: `260.3108`, `gold_fee`: `48359`, `effective_dps`: `28148.397994286`, `total_ehp`: `8177.6554412113`)\n- **`day2_defence`**:\n  - `\"1\"`: `[]` (`spent_exalted`: `0.0`, `gold_fee`: `0`, `effective_dps`: `24052.90968`, `total_ehp`: `8177.6554412113`)\n  - `\"100\"`: `[\"Entropy Noose Stellar Amulet\"]` (`spent_exalted`: `100.0`, `gold_fee`: `30346`, `effective_dps`: `26258.922392857`, `total_ehp`: `9083.1768523832`)\n  - `\"265\"`: `[\"Entropy Carapace Vile Robe\", \"Entropy Noose Stellar Amulet\", \"Miracle Nail Unset Ring\"]` (`spent_exalted`: `262.6942`, `gold_fee`: `105513`, `effective_dps`: `27017.850785714`, `total_ehp`: `9566.5693623953`)\n- **`day3_dps`** (baseline DPS `59986.20375`, total EHP `11037.3043",
-      "error": "",
-      "diagnostics": {
-        "primary_failure": null,
-        "signals": [],
-        "repeated_commands": 0,
-        "command_errors": 1,
-        "poe2_calls": 9,
-        "help_calls": 5,
-        "missing_deliverables": []
-      },
-      "verifier": {
-        "passed": true,
-        "tests_passed": 4,
-        "tests_total": 4,
-        "partial_score": 1.0,
-        "elapsed_sec": 0.38,
-        "checks": [
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
-            "name": "test_scenario_frontier_matches_engine[day2_dps]",
-            "outcome": "passed",
-            "message": ""
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
-            "name": "test_scenario_frontier_matches_engine[day2_defence]",
-            "outcome": "passed",
-            "message": ""
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
-            "name": "test_scenario_frontier_matches_engine[day3_dps]",
-            "outcome": "passed",
-            "message": ""
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
-            "name": "test_day3_hate_scratch_regression_caught",
-            "outcome": "passed",
-            "message": ""
-          }
-        ],
-        "stdout_tail": "....                                                                     [100%]\n4 passed in 0.08s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "04-budget-upgrade-frontier",
-      "pillar": "Trade & Upgrades",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 2,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "timeout",
-      "passed": false,
-      "tests_passed": 0,
-      "tests_total": 4,
-      "partial_score": 0.0,
-      "turns": 10,
-      "tool_calls": 14,
-      "elapsed_sec": 395.38,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 167870,
-      "completion_tokens": 2513,
-      "total_tokens": 172769,
-      "final_message": "",
-      "error": "Wall-clock timeout exceeded (300s)",
-      "diagnostics": {
-        "primary_failure": "timeout",
-        "signals": [
-          "timeout",
-          "missing_deliverable"
-        ],
-        "repeated_commands": 0,
-        "command_errors": 1,
-        "poe2_calls": 8,
-        "help_calls": 3,
-        "missing_deliverables": [
-          "upgrade_frontier.json"
-        ]
-      },
-      "verifier": {
-        "passed": false,
-        "tests_passed": 0,
-        "tests_total": 4,
-        "partial_score": 0.0,
-        "elapsed_sec": 0.26,
-        "checks": [
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
-            "name": "test_scenario_frontier_matches_engine[day2_dps]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
-            "name": "test_scenario_frontier_matches_engine[day2_defence]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
-            "name": "test_scenario_frontier_matches_engine[day3_dps]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
-            "name": "test_day3_hate_scratch_regression_caught",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          }
-        ],
-        "stdout_tail": "hes_engine\n    got_sc = _load()[scenario]\n             ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n___________________ test_day3_hate_scratch_regression_caught ___________________\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:93: in test_day3_hate_scratch_regression_caught\n    got = float(_load()[\"day3_hate_scratch_dps_delta\"])\n                ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_defence]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day3_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_day3_hate_scratch_regression_caught\n4 failed in 0.06s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "04-budget-upgrade-frontier",
-      "pillar": "Trade & Upgrades",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 3,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "timeout",
-      "passed": false,
-      "tests_passed": 0,
-      "tests_total": 4,
-      "partial_score": 0.0,
-      "turns": 10,
-      "tool_calls": 17,
-      "elapsed_sec": 303.53,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 258124,
-      "completion_tokens": 3167,
-      "total_tokens": 265064,
-      "final_message": "",
-      "error": "Wall-clock timeout exceeded (300s)",
-      "diagnostics": {
-        "primary_failure": "timeout",
-        "signals": [
-          "timeout",
-          "missing_deliverable"
-        ],
-        "repeated_commands": 0,
-        "command_errors": 2,
-        "poe2_calls": 9,
-        "help_calls": 4,
-        "missing_deliverables": [
-          "upgrade_frontier.json"
-        ]
-      },
-      "verifier": {
-        "passed": false,
-        "tests_passed": 0,
-        "tests_total": 4,
-        "partial_score": 0.0,
-        "elapsed_sec": 0.24,
-        "checks": [
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
-            "name": "test_scenario_frontier_matches_engine[day2_dps]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
-            "name": "test_scenario_frontier_matches_engine[day2_defence]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
-            "name": "test_scenario_frontier_matches_engine[day3_dps]",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          },
-          {
-            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
-            "name": "test_day3_hate_scratch_regression_caught",
-            "outcome": "failed",
-            "message": "AssertionError: Missing upgrade_frontier.json\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file"
-          }
-        ],
-        "stdout_tail": "hes_engine\n    got_sc = _load()[scenario]\n             ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n___________________ test_day3_hate_scratch_regression_caught ___________________\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:93: in test_day3_hate_scratch_regression_caught\n    got = float(_load()[\"day3_hate_scratch_dps_delta\"])\n                ^^^^^^^\n/home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py:74: in _load\n    assert OUT.is_file(), \"Missing upgrade_frontier.json\"\nE   AssertionError: Missing upgrade_frontier.json\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/upgrade_frontier.json').is_file\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day2_defence]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_scenario_frontier_matches_engine[day3_dps]\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/04-budget-upgrade-frontier/tests/test_outputs.py::test_day3_hate_scratch_regression_caught\n4 failed in 0.06s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "13-pob-open-build-repair",
-      "pillar": "Headless PoB2",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 1,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "max_turns",
-      "passed": false,
-      "tests_passed": 0,
-      "tests_total": 3,
-      "partial_score": 0.0,
-      "turns": 22,
-      "tool_calls": 22,
-      "elapsed_sec": 251.4,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 695370,
-      "completion_tokens": 2961,
-      "total_tokens": 708693,
-      "final_message": "",
-      "error": "Reached max_turns (22) without final response",
-      "diagnostics": {
-        "primary_failure": "max_turns_exhausted",
-        "signals": [
-          "max_turns_exhausted",
-          "missing_deliverable"
-        ],
-        "repeated_commands": 0,
-        "command_errors": 3,
-        "poe2_calls": 18,
-        "help_calls": 3,
-        "missing_deliverables": [
-          "repaired_build.xml",
-          "repair_summary.json"
-        ]
-      },
-      "verifier": {
-        "passed": false,
-        "tests_passed": 0,
-        "tests_total": 3,
-        "partial_score": 0.0,
-        "elapsed_sec": 0.44,
-        "checks": [
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
-            "name": "test_deliverables_exist",
-            "outcome": "failed",
-            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
-            "name": "test_anti_cheat_and_structural_integrity",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
-            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          }
-        ],
-        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.23s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "13-pob-open-build-repair",
-      "pillar": "Headless PoB2",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 2,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "timeout",
-      "passed": false,
-      "tests_passed": 0,
-      "tests_total": 3,
-      "partial_score": 0.0,
-      "turns": 18,
-      "tool_calls": 26,
-      "elapsed_sec": 311.48,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 914531,
-      "completion_tokens": 4802,
-      "total_tokens": 930901,
-      "final_message": "",
-      "error": "Wall-clock timeout exceeded (300s)",
-      "diagnostics": {
-        "primary_failure": "timeout",
-        "signals": [
-          "timeout",
-          "cli_flag_confusion",
-          "missing_deliverable"
-        ],
-        "repeated_commands": 0,
-        "command_errors": 2,
-        "poe2_calls": 20,
-        "help_calls": 5,
-        "missing_deliverables": [
-          "repaired_build.xml",
-          "repair_summary.json"
-        ]
-      },
-      "verifier": {
-        "passed": false,
-        "tests_passed": 0,
-        "tests_total": 3,
-        "partial_score": 0.0,
-        "elapsed_sec": 0.42,
-        "checks": [
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
-            "name": "test_deliverables_exist",
-            "outcome": "failed",
-            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
-            "name": "test_anti_cheat_and_structural_integrity",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
-            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          }
-        ],
-        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.22s\n",
-        "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
-      },
-      "events": []
-    },
-    {
-      "task_id": "13-pob-open-build-repair",
-      "pillar": "Headless PoB2",
-      "difficulty": "hard",
-      "model": "gemini-4-hydrogen-low",
-      "family": "Gemini",
-      "mode": "with-poe2",
-      "trial_index": 3,
-      "timeout_scale": 1.0,
-      "backend": "local",
-      "status": "max_turns",
-      "passed": false,
-      "tests_passed": 0,
-      "tests_total": 3,
-      "partial_score": 0.0,
-      "turns": 22,
-      "tool_calls": 22,
-      "elapsed_sec": 195.23,
-      "llm_wait_sec": 0.0,
-      "tool_exec_sec": 0.0,
-      "prompt_tokens": 667575,
-      "completion_tokens": 5467,
-      "total_tokens": 679343,
-      "final_message": "",
-      "error": "Reached max_turns (22) without final response",
-      "diagnostics": {
-        "primary_failure": "max_turns_exhausted",
-        "signals": [
-          "max_turns_exhausted",
-          "missing_deliverable"
-        ],
-        "repeated_commands": 0,
-        "command_errors": 4,
-        "poe2_calls": 18,
-        "help_calls": 3,
-        "missing_deliverables": [
-          "repaired_build.xml",
-          "repair_summary.json"
-        ]
-      },
-      "verifier": {
-        "passed": false,
-        "tests_passed": 0,
-        "tests_total": 3,
-        "partial_score": 0.0,
-        "elapsed_sec": 0.41,
-        "checks": [
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
-            "name": "test_deliverables_exist",
-            "outcome": "failed",
-            "message": "AssertionError: Missing repaired_build.xml\nassert False\n +  where False = is_file()\n +    where is_file = PosixPath('/workspace/repaired_build.xml').is_file"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
-            "name": "test_anti_cheat_and_structural_integrity",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          },
-          {
-            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
-            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
-            "outcome": "failed",
-            "message": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'"
-          }
-        ],
-        "stdout_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n___________ test_repaired_build_satisfies_all_live_pob2_constraints ____________\n/home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py:75: in test_repaired_build_satisfies_all_live_pob2_constraints\n    rep_txt = OUT_XML.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repaired_build.xml'\n=========================== short test summary info ============================\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_deliverables_exist\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_anti_cheat_and_structural_integrity\nFAILED ../../../../../../../../home/user/Project/poe2/poe-bench/tasks/13-pob-open-build-repair/tests/test_outputs.py::test_repaired_build_satisfies_all_live_pob2_constraints\n3 failed in 0.21s\n",
         "stderr_tail": "/home/user/Project/poe2/poe2brain/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
       },
       "events": []

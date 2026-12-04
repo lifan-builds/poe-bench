@@ -45,10 +45,10 @@ Every model executes inside an isolated workspace with 4 neutral tools (`run_com
 | 17 | `gemini-4-carbon-low` | Gemini | **7/9 (77.8%)** | 100.0% | 0 | 2 | 16.9 | 426.0s | 3,055,623 |
 | 18 | `gpt-6-luna` | GPT | **3/9 (33.3%)** | 33.3% | 6 | 0 | 9.1 | 111.9s | 604,669 |
 
-### Key Empirical Findings (`497` Total Verified Trials)
-- **Zero-Memorization Tool Lift (`--mode no-tools`, `30` trials across all 3 families):** All 5 flagship models (`gpt-6-astra`, `gpt-6.2-sol`, `gemini-4-hydrogen-low`, `gemini-4-neon-high`, `claude-sonnet-5-5-low`) scored **`0/6 (0.0% Pass@1)`** without `poe2brain`, establishing **`+83.3 pp` to `+100.0 pp`** verified tool lift.
+### Key Empirical Findings (`506` Total Verified Trials)
+- **Zero-Memorization Tool Lift (`--mode no-tools`, `60` symmetric paired trials across all 3 families):** All 5 flagship models (`gpt-6-astra`, `gpt-6.2-sol`, `gemini-4-hydrogen-low`, `gemini-4-neon-high`, `claude-sonnet-5-5-low`) scored **`0/6 (0.0% Pass@1)`** (`0/30` combined) without `poe2brain`, rising to **`29/30 (96.7%)`** (`6/6` on 4 flagships, `5/6` on `gemini-4-neon-high`) with `poe2brain` — **`+83.3 pp` to `+100.0 pp`** verified tool lift.
 - **Three Distinct Family Profiles:** **Gemini 4** is the only family with **`0` wrong answers (`67/67 = 100.0%` finished accuracy)**; **Claude 5.5** leads raw hard-core Pass@1 (`94.4%`) and wall-clock speed (`claude-sonnet-5-5-low`: `9/9` in `86.4s`); **GPT-6** uses **`3.0×–4.5×` fewer tokens** (`64K`/task; `gpt-6.2-astra` solved `9/9` in `333K` total tokens).
-- **Multi-Trial Reliability (`--trials 3` `pass^3` on Tasks `04` & `13`, `18` trials):** `gpt-6-astra` achieved **`100.0% pass^3 (6/6)`** under strict v1.0 timing.
+- **Multi-Trial Reliability (`--trials 3` `pass^3` on Tasks `04` & `13`, `24` trials across all 3 families under strict 300s / 22-turn budgets):** Both `gpt-6-astra` (`97.8s` avg, `572K` tok) and `claude-sonnet-5-5-low` (`144.6s` avg, `3.11M` tok) achieved **`100.0% pass^3 (6/6)`**, vs `gpt-6.2-sol` (`50.0%`, `3/6`) and `gemini-4-hydrogen-low` (`0.0%`, `1/6` timed out under strict 300s/22t).
 
 ---
 

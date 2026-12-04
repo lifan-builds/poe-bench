@@ -1,11 +1,12 @@
 # PoE-Bench v1.1.0 — Empirical Findings & Fairness Audit
 
-This analysis synthesizes **497 total agent execution trials** across **20 frontier models** (`8` GPT-6/5.6, `8` Gemini 4, `4` Claude 5.5) on **22 offline-deterministic Path of Exile 2 (Patch `0.5.5`) tasks**:
+This analysis synthesizes **506 unique agent execution trials** across **20 frontier models** (`8` GPT-6/5.6, `8` Gemini 4, `4` Claude 5.5) on **22 offline-deterministic Path of Exile 2 (Patch `0.5.5`) tasks**:
 
-- **v1.1.0 Fair Hard-Core Head-to-Head (`9` Hardest Tasks × `18` Models = `162` Trials + `6` Claude `no-tools` Trials):** [`poe_bench_v1.1_hardcore.json`](poe_bench_v1.1_hardcore.json), [`LEADERBOARD_V1.1.md`](LEADERBOARD_V1.1.md)
-- **v1.0.0 Full 20-Task Standard Track (`14` Models × `20` Tasks = `280` Trials) + Tool-Lift (`24` Trials):** [`poe_bench_v1.0.json`](poe_bench_v1.0.json), [`LEADERBOARD.md`](LEADERBOARD.md)
+- **v1.1.0 Fair Hard-Core Head-to-Head (`9` Hardest Tasks × `18` Models = `162` Trials):** [`poe_bench_v1.1_hardcore.json`](poe_bench_v1.1_hardcore.json), [`LEADERBOARD_V1.1.md`](LEADERBOARD_V1.1.md)
+- **v1.1.0 3-Family Symmetric Tool-Lift (`5` Flagship Models × `6` Cross-Pillar Tasks × `2` Modes = `60` Paired Trials):** [`poe_bench_v1.1_tool_lift.json`](poe_bench_v1.1_tool_lift.json)
+- **v1.0.0 Full 20-Task Standard Track (`14` Models × `20` Tasks = `280` Trials + `24` `no-tools`):** [`poe_bench_v1.0.json`](poe_bench_v1.0.json), [`LEADERBOARD.md`](LEADERBOARD.md)
 - **v1.0.0 `2.0×` Generous Timeout Ablation (`7` Trials):** [`poe_bench_v1.0_generous_2x.json`](poe_bench_v1.0_generous_2x.json)
-- **v1.0.0 `pass^3` Multi-Trial Consistency (`18` Trials):** [`poe_bench_v1.0_passk.json`](poe_bench_v1.0_passk.json)
+- **3-Family `pass^3` Multi-Trial Consistency (`4` Models × `2` Hard Tasks × `3` Trials = `24` Trials, strict 300s / 22t):** [`poe_bench_v1.0_passk.json`](poe_bench_v1.0_passk.json)
 
 Full scrubbed per-turn trajectories (`.json.gz`), Harbor bundles, and Hugging Face Dataset exports are attached to the `v1.1.0` GitHub Release.
 
@@ -38,21 +39,25 @@ After applying **100% model-agnostic v1.1.0 fixes** (fair `300–540s` / `20–3
 
 ---
 
-## 3. Zero-Memorization Tool Lift (`--mode no-tools`, `30` Trials Across All 3 Families)
+## 3. Zero-Memorization Tool Lift (`--mode no-tools`, `60` Symmetric Paired Trials Across All 3 Families)
 
-Running 5 flagship models across 6 cross-pillar tasks (`01`, `06`, `07`, `09`, `13`, `17`) with full bash + Python access (`poe2` unavailable, host-source inspection blocked) produced **`0/30 (0.0% Pass@1)`**:
+Running 5 flagship models across 6 cross-pillar tasks (`01`, `06`, `07`, `09`, `13`, `17`) with full bash + Python access (`poe2` unavailable, host-source inspection blocked) produced **`0/30 (0.0% Pass@1)`**, rising to **`29/30 (96.7%)`** with `poe2brain` enabled ([`poe_bench_v1.1_tool_lift.json`](poe_bench_v1.1_tool_lift.json)):
 
-| Model | Family | `no-tools` Pass@1 | `no-tools` Partial | `with-poe2` Pass@1 (Same Tasks) | Verified Tool Lift |
+| Model | Family | `no-tools` Pass@1 | `no-tools` Partial | `with-poe2` Pass@1 (Same 6 Tasks) | Verified Tool Lift |
 | :--- | :--- | :---: | :---: | :---: | :---: |
+| `claude-sonnet-5-5-low` | Claude | 0/6 (0.0%) | 36.7% | **6/6 (100.0%)** | **+100.0 pp** |
+| `gemini-4-hydrogen-low` | Gemini | 0/6 (0.0%) | 27.8% | **6/6 (100.0%)** | **+100.0 pp** |
 | `gpt-6-astra` | GPT | 0/6 (0.0%) | 31.1% | **6/6 (100.0%)** | **+100.0 pp** |
-| `gemini-4-neon-high` | Gemini | 0/6 (0.0%) | 0.0% | **6/6 (100.0%)** (v1.1 fair) | **+100.0 pp** |
-| `claude-sonnet-5-5-low` | Claude | 0/6 (0.0%) | 36.7% | **3/3 (100.0%)** (v1.1 overlap `07,13,17`) | **+100.0 pp** |
-| `gpt-6.2-sol` | GPT | 0/6 (0.0%) | 40.0% | **5/6 (83.3%)** | **+83.3 pp** |
-| `gemini-4-hydrogen-low` | Gemini | 0/6 (0.0%) | 27.8% | **5/6 (83.3%)** | **+83.3 pp** |
+| `gpt-6.2-sol` | GPT | 0/6 (0.0%) | 40.0% | **6/6 (100.0%)** | **+100.0 pp** |
+| `gemini-4-neon-high` | Gemini | 0/6 (0.0%) | 0.0% | **5/6 (83.3%)** *(passes `06` at 2.0× in 128s)* | **+83.3 pp** |
 
 ---
 
-## 4. `2.0×` Generous Timeout & `pass^3` Multi-Trial Consistency (v1.0 Timed)
+## 4. `2.0×` Generous Timeout & 3-Family `pass^3` Multi-Trial Consistency
 
-- **`2.0×` Generous Timeout (`7` trials):** `5/6 (83.3%)` of Gemini 4 `high` v0.1 timeouts converted into passes (`gemini-4-hydrogen-high`: `83.3% → 100.0%`; `gemini-4-neon-high`: `66.7% → 91.7%`), while `gpt-6.2-sol` failed Task `13` (`max_turns_exhausted` at `22t`) before the v1.1 neutral budget countdown resolved it (`17t` PASS in v1.1).
-- **`pass^3` Stability (`18` trials on Tasks `04` & `13`):** `gpt-6-astra` hit **`100.0% pass^3 (6/6)`**, `gpt-6.2-sol` hit `50.0% (3/6)`, and `gemini-4-hydrogen-low` hit `0.0% (1/6)` under strict v1.0 wall clocks.
+- **`2.0×` Generous Timeout (`7` trials):** `5/6 (83.3%)` of Gemini 4 `high` v1.0 timeouts converted into passes (`gemini-4-hydrogen-high`: `83.3% → 100.0%`; `gemini-4-neon-high`: `66.7% → 91.7%`), while `gpt-6.2-sol` failed Task `13` (`max_turns_exhausted` at `22t`) before the v1.1 neutral budget countdown resolved it (`17t` PASS in v1.1).
+- **3-Family `pass^3` Stability (`24` trials on Tasks `04` & `13` under strict 300s / 22-turn caps):**
+  - `gpt-6-astra` (GPT): `04` `3/3`, `13` `3/3` → **`100.0% pass^3 (6/6)`** (`97.8s` avg, `572K` total tokens)
+  - `claude-sonnet-5-5-low` (Claude): `04` `3/3`, `13` `3/3` → **`100.0% pass^3 (6/6)`** (`144.6s` avg, `3.11M` total tokens)
+  - `gpt-6.2-sol` (GPT): `04` `3/3`, `13` `0/3` → **`50.0% pass^3 (3/6)`** (`238.3s` avg)
+  - `gemini-4-hydrogen-low` (Gemini): `04` `1/3`, `13` `0/3` → **`0.0% pass^3 (1/6)`** (`267.9s` avg under strict 300s/22t; passes `13` under v1.1 budgets)

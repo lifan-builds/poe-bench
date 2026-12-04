@@ -1,8 +1,8 @@
 # PoE-Bench v1.1.0 — Model Benchmark Report (PoE2 Patch `0.5.5`)
 
 - **Generated:** `2026-12-04T01:56:47.355120+00:00`
-- **Tasks:** `12` offline-deterministic execution tasks
-- **Models Evaluated:** `18` (168 total trials; modes: `no-tools, with-poe2`)
+- **Tasks:** `9` offline-deterministic execution tasks
+- **Models Evaluated:** `18` (162 total trials; modes: `with-poe2`)
 
 ## 1. Overall Model Leaderboard (`with-poe2`)
 
@@ -48,13 +48,7 @@
 | **Gemini 4 Carbon** | 2 | `gemini-4-carbon-medium` (77.8%) | 77.8% | 100.0% | 16.4 | 405.7s |
 | **GPT-6** | 3 | `gpt-6-astra` (100.0%) | 77.8% | 77.8% | 8.6 | 112.8s |
 
-## 3. Tool-Lift Ablation (`no-tools` vs. `with-poe2`)
-
-| Model | Family | `no-tools` Pass@1 | `no-tools` Partial | `with-poe2` Pass@1 (Same Tasks) | Tool Lift |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `claude-sonnet-5-5-low` | Claude | 0/6 (0.0%) | 36.7% | **3/3 (100.0%)** | **+100.0 pp** |
-
-## 4. Task Discrimination & Pass Rate
+## 3. Task Discrimination & Pass Rate
 
 | Task ID | Pillar | Diff | Trials Passed | Pass Rate | Mean Partial | Common Failure |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -68,7 +62,7 @@
 | `21-pob-multi-slot-pareto-optimizer` | Trade & Upgrades | `hard` | 18/18 | 100.0% | 100.0% | `none` |
 | `22-pob-dual-build-forensic-parity` | Headless PoB2 | `hard` | 16/18 | 88.9% | 92.6% | `domain_logic_error` |
 
-## 5. Task × Model Matrix
+## 4. Task × Model Matrix
 
 | Model | `02` | `04` | `07` | `13` | `16` | `17` | `18` | `21` | `22` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -91,7 +85,7 @@
 | `gemini-4-carbon-low` | TO | PASS | PASS | TO | PASS | PASS | PASS | PASS | PASS |
 | `gpt-6-luna` | PASS | 0/4 | PASS | 1/3 | 0/2 | 2/3 | 0/2 | PASS | 2/3 |
 
-## 6. Stuck-Mode & Failure Taxonomy
+## 5. Stuck-Mode & Failure Taxonomy
 
 | Failure Mode | Count | Share of Failures |
 | :--- | ---: | ---: |
