@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import yaml
@@ -11,7 +12,19 @@ import yaml
 from poe_bench.models import TaskSpec
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_TASKS_DIR = REPO_ROOT / "tasks"
+
+
+def resolve_default_tasks_dir() -> Path:
+    env_dir = os.environ.get("POE_BENCH_TASKS_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    for cand in (REPO_ROOT / "tasks", Path("/opt/poe-bench/tasks"), Path.cwd() / "tasks"):
+        if cand.is_dir():
+            return cand.resolve()
+    return (REPO_ROOT / "tasks").resolve()
+
+
+DEFAULT_TASKS_DIR = resolve_default_tasks_dir()
 
 
 def load_task(task_dir: Path) -> TaskSpec:
