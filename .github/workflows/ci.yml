@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint with ruff
+        run: uv run ruff check .
+      - name: Run harness, zero-spoiler, and isolation unit tests
+        run: uv run pytest -v tests/test_harness.py
+      - name: Verify Harbor & HF export smoke test
+        run: |
+          uv run poe-bench export --format harbor --out /tmp/harbor_smoke
+          uv run poe-bench export --format hf --out /tmp/hf_smoke
+          test -f /tmp/harbor_smoke/01-pob-dewater-audit/task.toml
+          test -f /tmp/hf_smoke/data/tasks.jsonl

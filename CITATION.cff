@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use PoE-Bench in research or agent evaluations, please cite it as below."
+type: software
+title: "PoE-Bench: An Offline, Engine-Verified Execution Benchmark for Path of Exile 2 AI Agents"
+version: 1.1.0
+date-released: 2026-12-03
+license: GPL-3.0-only
+repository-code: "https://github.com/lifan-builds/poe-bench"
+url: "https://poe2brain.clifan.com/bench/"
+authors:
+  - alias: lifan-builds
+    name: "lifan-builds"
+keywords:
+  - ai-agents
+  - benchmark
+  - terminal-bench
+  - tool-use
+  - path-of-exile-2
+  - path-of-building

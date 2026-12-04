@@ -1,0 +1,46 @@
+name: Docker Build & Smoke Oracle
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build PoE-Bench container image
+        run: docker build -t poe-bench:ci .
+
+      - name: Smoke test poe2brain & offline oracles inside container
+        run: |
+          docker run --rm --network none poe-bench:ci bash -lc '
+            poe2 --version
+            poe-bench list
+            poe-bench oracle -t 09-filter-doctor-heal -t 17-craft-bankroll-tailrisk-decision -t 18-atlas-coop-waystone-tablet-audit --workers 2
+          '
+
+      - name: Log in to GHCR (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push versioned image to GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          docker tag poe-bench:ci "ghcr.io/lifan-builds/poe-bench:${TAG}"
+          docker tag poe-bench:ci "ghcr.io/lifan-builds/poe-bench:latest"
+          docker push "ghcr.io/lifan-builds/poe-bench:${TAG}"
+          docker push "ghcr.io/lifan-builds/poe-bench:latest"

@@ -6,22 +6,22 @@
 
 ## 1. Overall Model Leaderboard (`with-poe2`)
 
-| Rank | Model | Family | Pass@1 | Cond. Pass (No-TO) | Timeouts | Partial | Avg Turns | Avg Calls | Avg Time | Total Tokens | Top Failure |
-| ---: | :--- | :--- | :---: | :---: | ---: | :---: | ---: | ---: | ---: | ---: | :--- |
-| 1 | `gpt-6-astra` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 100.0% | 8.4 | 7.4 | 77.3s | 1,041,115 | `none` |
-| 2 | `gpt-6.1-sol` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 100.0% | 8.5 | 8.5 | 82.3s | 1,201,569 | `none` |
-| 3 | `gpt-6-sol` | GPT | **19/20 (95.0%)** | 100.0% | 1 | 95.0% | 7.7 | 9.5 | 87.2s | 1,270,732 | `timeout` |
-| 4 | `gpt-5.6-luna` | GPT | **18/20 (90.0%)** | 90.0% | 0 | 95.8% | 10.0 | 14.6 | 93.8s | 2,114,610 | `domain_logic_error` |
-| 5 | `gpt-6.2-astra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 93.3% | 7.5 | 6.7 | 82.2s | 827,778 | `timeout` |
-| 6 | `gpt-6.1-terra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 93.3% | 7.3 | 7.8 | 91.5s | 983,937 | `timeout` |
-| 7 | `gpt-6.2-sol` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 92.5% | 9.5 | 10.4 | 112.0s | 1,997,170 | `max_turns_exhausted` |
-| 8 | `gemini-4-hydrogen-low` | Gemini | **18/20 (90.0%)** | 94.7% | 1 | 90.0% | 11.8 | 14.9 | 87.9s | 3,751,888 | `max_turns_exhausted` |
-| 9 | `gemini-4-hydrogen-high` | Gemini | **15/20 (75.0%)** | 83.3% | 2 | 78.3% | 12.2 | 14.3 | 118.8s | 3,851,396 | `timeout` |
-| 10 | `gpt-6-luna` | GPT | **14/20 (70.0%)** | 70.0% | 0 | 84.8% | 9.2 | 8.4 | 80.7s | 1,349,149 | `domain_logic_error` |
-| 11 | `gemini-4-carbon-low` | Gemini | **14/20 (70.0%)** | 100.0% | 6 | 70.0% | 12.7 | 13.3 | 204.0s | 3,926,055 | `timeout` |
-| 12 | `gemini-4-neon-low` | Gemini | **13/20 (65.0%)** | 100.0% | 7 | 65.0% | 12.4 | 13.7 | 188.9s | 3,490,957 | `timeout` |
-| 13 | `gemini-4-neon-high` | Gemini | **13/20 (65.0%)** | 92.9% | 6 | 65.0% | 12.2 | 14.0 | 191.1s | 3,412,251 | `timeout` |
-| 14 | `gemini-4-carbon-medium` | Gemini | **13/20 (65.0%)** | 100.0% | 7 | 65.0% | 12.4 | 13.7 | 214.1s | 4,180,350 | `timeout` |
+| Rank | Model | Family | Pass@1 | Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |
+| ---: | :--- | :--- | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |
+| 1 | `gpt-6-astra` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 0 | 100.0% | 8.4 | 77.3s | 1,041,115 | `none` |
+| 2 | `gpt-6.1-sol` | GPT | **20/20 (100.0%)** | 100.0% | 0 | 0 | 100.0% | 8.5 | 82.3s | 1,201,569 | `none` |
+| 3 | `gpt-6-sol` | GPT | **19/20 (95.0%)** | 100.0% | 0 | 1 | 95.0% | 7.7 | 87.2s | 1,270,732 | `timeout` |
+| 4 | `gpt-5.6-luna` | GPT | **18/20 (90.0%)** | 90.0% | 2 | 0 | 95.8% | 10.0 | 93.8s | 2,114,610 | `domain_logic_error` |
+| 5 | `gpt-6.2-astra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 1 | 93.3% | 7.5 | 82.2s | 827,778 | `timeout` |
+| 6 | `gpt-6.1-terra` | GPT | **18/20 (90.0%)** | 94.7% | 1 | 1 | 93.3% | 7.3 | 91.5s | 983,937 | `timeout` |
+| 7 | `gpt-6.2-sol` | GPT | **18/20 (90.0%)** | 94.7% | 0 | 1 | 92.5% | 9.5 | 112.0s | 1,997,170 | `max_turns_exhausted` |
+| 8 | `gemini-4-hydrogen-low` | Gemini | **18/20 (90.0%)** | 94.7% | 0 | 1 | 90.0% | 11.8 | 87.9s | 3,751,888 | `max_turns_exhausted` |
+| 9 | `gemini-4-hydrogen-high` | Gemini | **15/20 (75.0%)** | 83.3% | 1 | 2 | 78.3% | 12.2 | 118.8s | 3,851,396 | `timeout` |
+| 10 | `gpt-6-luna` | GPT | **14/20 (70.0%)** | 70.0% | 6 | 0 | 84.8% | 9.2 | 80.7s | 1,349,149 | `domain_logic_error` |
+| 11 | `gemini-4-carbon-low` | Gemini | **14/20 (70.0%)** | 100.0% | 0 | 6 | 70.0% | 12.7 | 204.0s | 3,926,055 | `timeout` |
+| 12 | `gemini-4-neon-low` | Gemini | **13/20 (65.0%)** | 100.0% | 0 | 7 | 65.0% | 12.4 | 188.9s | 3,490,957 | `timeout` |
+| 13 | `gemini-4-neon-high` | Gemini | **13/20 (65.0%)** | 92.9% | 0 | 6 | 65.0% | 12.2 | 191.1s | 3,412,251 | `timeout` |
+| 14 | `gemini-4-carbon-medium` | Gemini | **13/20 (65.0%)** | 100.0% | 0 | 7 | 65.0% | 12.4 | 214.1s | 4,180,350 | `timeout` |
 
 ## 2. Model Family Comparison
 

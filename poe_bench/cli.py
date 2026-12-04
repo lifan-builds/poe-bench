@@ -13,6 +13,7 @@ import httpx
 import typer
 
 from poe_bench import __version__
+from poe_bench.export import export_harbor_tasks, export_hf_dataset, scrub_run, write_run_file
 from poe_bench.models import BenchmarkRun
 from poe_bench.registry import discover_tasks
 from poe_bench.report import render_leaderboard_markdown
@@ -57,18 +58,20 @@ def cmd_list(
 @app.command("models")
 def cmd_models(
     base_url: str = typer.Option(
-        os.environ.get("OPENAI_BASE_URL", "http://127.0.0.1:18455/v1"),
+        os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         "--base-url",
-        help="OpenAI-compatible API base URL.",
+        help="OpenAI-compatible API base URL (env: OPENAI_BASE_URL).",
     ),
     api_key: str = typer.Option(
-        os.environ.get("OPENAI_API_KEY", "quotaswitch-local"),
+        os.environ.get("OPENAI_API_KEY", ""),
         "--api-key",
-        help="Bearer API key.",
+        help="Bearer API key (env: OPENAI_API_KEY).",
     ),
-    family: str | None = typer.Option(None, "--family", help="Filter prefix (e.g. gemini, gpt)."),
+    family: str | None = typer.Option(None, "--family", help="Filter prefix (e.g. gemini, gpt, claude)."),
 ) -> None:
     """List callable models from the configured OpenAI-compatible endpoint."""
+    if not api_key:
+        raise typer.BadParameter("Missing API key: pass --api-key or set OPENAI_API_KEY.")
     resp = httpx.get(
         base_url.rstrip("/") + "/models",
         headers={"Authorization": f"Bearer {api_key}"},
@@ -132,14 +135,14 @@ def cmd_run(
     out: Path = typer.Option(Path("results/run.json"), "--out", "-o", help="Output JSON run file."),
     report_out: Path | None = typer.Option(None, "--report", help="Optional Markdown leaderboard output path."),
     base_url: str = typer.Option(
-        os.environ.get("OPENAI_BASE_URL", "http://127.0.0.1:18455/v1"),
+        os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         "--base-url",
-        help="OpenAI-compatible base URL.",
+        help="OpenAI-compatible base URL (env: OPENAI_BASE_URL).",
     ),
     api_key: str = typer.Option(
-        os.environ.get("OPENAI_API_KEY", "quotaswitch-local"),
+        os.environ.get("OPENAI_API_KEY", ""),
         "--api-key",
-        help="Bearer API key.",
+        help="Bearer API key (env: OPENAI_API_KEY).",
     ),
     workers: int = typer.Option(3, "--workers", "-w", help="Parallel trial workers."),
     resume: bool = typer.Option(True, "--resume/--no-resume", help="Reuse completed trials in --out."),
@@ -151,6 +154,8 @@ def cmd_run(
     poe2_bin: Path | None = typer.Option(None, "--poe2-bin"),
 ) -> None:
     """Run PoE-Bench across one or more models and emit results + leaderboard."""
+    if not api_key:
+        raise typer.BadParameter("Missing API key: pass --api-key or set OPENAI_API_KEY.")
     if mode not in ("with-poe2", "no-tools"):
         raise typer.BadParameter("--mode must be 'with-poe2' or 'no-tools'")
     if backend not in ("local", "docker"):
@@ -301,6 +306,53 @@ def cmd_inspect(
             break
     if shown == 0:
         typer.echo("No matching trials found.")
+
+
+@app.command("scrub")
+def cmd_scrub(
+    run_file: Path = typer.Argument(..., help="Input BenchmarkRun JSON file."),
+    out: Path = typer.Option(..., "--out", "-o", help="Output scrubbed JSON or .json.gz path."),
+    drop_events: bool = typer.Option(
+        False,
+        "--drop-events",
+        help="Strip per-turn tool events for lightweight Git-friendly summary JSON.",
+    ),
+    gzip_output: bool = typer.Option(False, "--gzip", help="Write gzip-compressed .json.gz output."),
+) -> None:
+    """Redact local paths and loopback base URLs from a saved run JSON for public release."""
+    run = BenchmarkRun.model_validate_json(run_file.read_text(encoding="utf-8"))
+    cleaned = scrub_run(run, drop_events=drop_events)
+    written = write_run_file(cleaned, out, gzip_output=gzip_output)
+    typer.echo(f"Scrubbed {len(cleaned.trials)} trials -> {written}")
+
+
+@app.command("export")
+def cmd_export(
+    fmt: str = typer.Option(..., "--format", "-f", help="Export format: 'harbor' or 'hf'."),
+    out: Path = typer.Option(..., "--out", "-o", help="Destination directory."),
+    results_dir: Path = typer.Option(Path("results"), "--results-dir", help="Directory with saved BenchmarkRun JSONs."),
+    docker_image: str = typer.Option(
+        "ghcr.io/lifan-builds/poe-bench:latest",
+        "--docker-image",
+        help="Container image for Harbor export.",
+    ),
+    tasks_dir: Path | None = typer.Option(None, "--tasks-dir"),
+) -> None:
+    """Export PoE-Bench tasks and results for Harbor (Terminal-Bench) or Hugging Face Datasets."""
+    tasks = discover_tasks(tasks_dir)
+    if fmt == "harbor":
+        dest = export_harbor_tasks(tasks, out, docker_image=docker_image)
+        typer.echo(f"Exported {len(tasks)} Harbor tasks -> {dest}")
+        return
+    if fmt == "hf":
+        runs: dict[str, BenchmarkRun] = {}
+        if results_dir.is_dir():
+            for jf in sorted(results_dir.glob("poe_bench_*.json")):
+                runs[jf.stem] = BenchmarkRun.model_validate_json(jf.read_text(encoding="utf-8"))
+        dest = export_hf_dataset(tasks, runs, out)
+        typer.echo(f"Exported {len(tasks)} tasks and {len(runs)} result splits to HF dataset -> {dest}")
+        return
+    raise typer.BadParameter("--format must be 'harbor' or 'hf'")
 
 
 if __name__ == "__main__":

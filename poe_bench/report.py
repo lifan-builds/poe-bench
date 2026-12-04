@@ -272,9 +272,10 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
             f"{p}/{n} | {p / n * 100:.1f}% | {_avg([t.partial_score for t in trs]) * 100:.1f}% | `{common_fail}` |"
         )
 
-    # Compact Task x Model Matrix
+    # Compact Task x Model Matrix (only tasks evaluated in primary mode)
+    matrix_task_ids = [tid for tid in task_ids if by_task.get(tid)]
     lines.extend(["", f"## {sec_num + 1}. Task × Model Matrix", ""])
-    short_ids = [tid.split("-", 1)[0] if tid[:2].isdigit() else tid[:8] for tid in task_ids]
+    short_ids = [tid.split("-", 1)[0] if tid[:2].isdigit() else tid[:8] for tid in matrix_task_ids]
     header = "| Model | " + " | ".join(f"`{s}`" for s in short_ids) + " |"
     sep = "| :--- | " + " | ".join(":---:" for _ in short_ids) + " |"
     lines.extend([header, sep])
@@ -284,7 +285,7 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
         lookup[(tr.model, tr.task_id)].append(tr)
     for r in model_rows:
         cells = []
-        for tid in task_ids:
+        for tid in matrix_task_ids:
             trs = lookup.get((r["model"], tid), [])
             if not trs:
                 cells.append("—")
