@@ -2,8 +2,15 @@
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    bash ca-certificates curl git jq \
+    bash ca-certificates curl git jq luajit unzip \
     && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+ENV POE2BRAIN_DISABLE_UPDATE_CHECK=1
+ENV POE2BRAIN_POB2_DIR=/root/.cache/poe2brain/pob2
+ENV POE_BENCH_POE2_BIN=/opt/poe2-venv/bin/poe2
+ENV POE_BENCH_TASKS_DIR=/opt/poe-bench/tasks
 
 # Install uv + poe2brain into an isolated venv (/opt/poe2-venv) and symlink poe2 to /usr/local/bin
 RUN pip install --no-cache-dir uv \
@@ -11,18 +18,14 @@ RUN pip install --no-cache-dir uv \
     && uv pip install --python /opt/poe2-venv/bin/python --no-cache poe2brain pytest \
     && ln -sf /opt/poe2-venv/bin/poe2 /usr/local/bin/poe2
 
-ENV POE2BRAIN_DISABLE_UPDATE_CHECK=1
-ENV POE_BENCH_POE2_BIN=/opt/poe2-venv/bin/poe2
-ENV POE_BENCH_TASKS_DIR=/opt/poe-bench/tasks
-
 # Install poe-bench CLI in editable mode from /opt/poe-bench
 COPY pyproject.toml README.md LICENSE /opt/poe-bench/
 COPY poe_bench /opt/poe-bench/poe_bench
 COPY tasks /opt/poe-bench/tasks
 RUN uv pip install --system --no-cache -e /opt/poe-bench
 
-# Pre-bootstrap headless LuaJIT + PathOfBuilding-PoE2 runtime at image build time
-RUN poe2 doctor --json || true
+# Pre-bootstrap headless LuaJIT + PathOfBuilding-PoE2 runtime at image build time for 100% offline --network none execution
+RUN poe2 bootstrap pob2
 
 WORKDIR /workspace
 CMD ["bash"]

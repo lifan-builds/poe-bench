@@ -87,7 +87,7 @@ All **22 tasks** are 100% offline, deterministic, zero-spoiler verified, and `22
 
 ### Prerequisites
 - Python 3.12+ & [`uv`](https://docs.astral.sh/uv/)
-- Installed [`poe2brain`](https://github.com/lifan-builds/poe2brain) CLI (`poe2 >= 0.2.6`, run `poe2 doctor` once to bootstrap headless PoB2) — or use the prebuilt Docker image `ghcr.io/lifan-builds/poe-bench:latest`
+- Installed [`poe2brain`](https://github.com/lifan-builds/poe2brain) CLI (`poe2 >= 0.2.6`, run `poe2 bootstrap pob2` once to bootstrap headless PoB2) — or use the prebuilt Docker image `ghcr.io/lifan-builds/poe-bench:latest`
 - Any OpenAI-compatible inference endpoint configured via `OPENAI_BASE_URL` and `OPENAI_API_KEY` (OpenAI, Gemini OpenAI-compat, OpenRouter, LiteLLM, vLLM, etc.)
 
 ### Install & Verify

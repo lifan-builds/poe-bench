@@ -120,8 +120,8 @@ class TrialSandbox:
         env = {
             "HOME": os.environ.get("HOME", str(Path.home())),
             "USER": os.environ.get("USER", "agent"),
-            "LANG": "en_US.UTF-8",
-            "LC_ALL": "en_US.UTF-8",
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
             "TERM": "dumb",
             "PATH": effective_path,
             "POE2BRAIN_CACHE_DIR": str(self.cache_dir),
