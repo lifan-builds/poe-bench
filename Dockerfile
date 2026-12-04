@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    bash ca-certificates curl git jq luajit unzip \
+    bash build-essential ca-certificates curl git jq unzip zlib1g zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 
 ENV LANG=C.UTF-8
