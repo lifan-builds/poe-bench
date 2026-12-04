@@ -1,6 +1,10 @@
 # Isolated execution environment for PoE-Bench (Terminal-Bench / Harbor compatible)
 FROM python:3.12-slim
 
+LABEL org.opencontainers.image.source="https://github.com/lifan-builds/poe-bench"
+LABEL org.opencontainers.image.description="PoE-Bench: Offline, game-engine-verified AI agent benchmark for Path of Exile 2 (Patch 0.5.5)"
+LABEL org.opencontainers.image.licenses="GPL-3.0-only"
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash build-essential ca-certificates curl git jq unzip zlib1g zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
