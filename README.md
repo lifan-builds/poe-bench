@@ -3,10 +3,10 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/lifan-builds/poe-bench/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/lifan-builds/poe-bench/actions/workflows/ci.yml)
 [![Docker](https://img.shields.io/github/actions/workflow/status/lifan-builds/poe-bench/docker.yml?branch=main&style=flat-square&label=Docker%20Smoke%20Oracle)](https://github.com/lifan-builds/poe-bench/actions/workflows/docker.yml)
 [![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-e11d48?style=flat-square)](LICENSE)
-[![Patch](https://img.shields.io/badge/PoE2%20Patch-0.5.5%20Forbidden%20Rites-d4a017.svg?style=flat-square)](#task-suite)
+[![Game](https://img.shields.io/badge/Game-Path%20of%20Exile%202-d4a017.svg?style=flat-square)](#task-suite)
 [![Tasks](https://img.shields.io/badge/Tasks-22%20Offline%20Deterministic-2ea043.svg?style=flat-square)](#task-suite)
 
-**PoE-Bench** is a Terminal-Bench-style execution benchmark for evaluating tool-using AI agents on real, multi-step **Path of Exile 2 (Patch `0.5.5` — *Forbidden Rites*)** engineering workflows using [`poe2brain`](https://github.com/lifan-builds/poe2brain).
+**PoE-Bench** is a Terminal-Bench-style execution benchmark for evaluating tool-using AI agents on real, multi-step **Path of Exile 2 (PoE2)** engineering workflows using [`poe2brain`](https://github.com/lifan-builds/poe2brain).
 
 - **Interactive Live Leaderboard:** https://poe2brain.clifan.com/bench/
 - **Full v1.1.0 3-Family Report:** [`results/LEADERBOARD_V1.1.md`](results/LEADERBOARD_V1.1.md) · **Full 20-Task v1.0.0 Report:** [`results/LEADERBOARD.md`](results/LEADERBOARD.md)
@@ -63,10 +63,10 @@ All **22 tasks** are 100% offline, deterministic, zero-spoiler verified, and `22
 | 03 | `03-pob-hc-survival-respec` | Headless PoB2 | `medium` | Hardcore rip-risk audit + gold-budgeted defensive passive respec ranking |
 | 04 | `04-budget-upgrade-frontier` | Trade & Upgrades | `hard` | Multi-scenario (`100` Ex / `265` Ex DPS vs Defense / Day-3 regression) constrained gear frontier |
 | 05 | `05-craft-midbench-rescue` | Crafting | `hard` | Partially finished multi-T1 rare rescue using `Omen of Whittling` (`0%` collateral vs `66.7%` Chaos brick) |
-| 06 | `06-craft-buy-vs-craft-policy` | Crafting | `medium` | Patch `0.5.5` obsolete lever/base trap (`Expert ` prefix, removed Omens) + Buy-vs-Craft EV |
+| 06 | `06-craft-buy-vs-craft-policy` | Crafting | `medium` | Obsolete lever/base trap (`Expert ` prefix, removed Omens) + Buy-vs-Craft EV |
 | 07 | `07-waystone-regex-compiler` | Atlas & Regex | `medium` | `<=50`-char PoE2 negated stash regex `!"..."` + boundary-exact `120%` juicing corpus check |
 | 08 | `08-quadtab-dump-triage` | Trade & Upgrades | `medium` | Multi-item dump tab pricing/sorting under offline snapshot with zero fabricated prices |
-| 09 | `09-filter-doctor-heal` | Loot Filters | `easy` | Repair all 7 PoE2 `0.5.5` loot-filter client-crash traps (`MapTier`, `SocketGroup`, `Continue`, etc.) |
+| 09 | `09-filter-doctor-heal` | Loot Filters | `easy` | Repair all 7 PoE2 loot-filter client-crash traps (`MapTier`, `SocketGroup`, `Continue`, etc.) |
 | 10 | `10-filter-coop-cvd-studio` | Loot Filters | `hard` | Two-player build-aware Deuteranopia CVD filter + 2 AM `<2000 Hz` 44.1 kHz WAV soundpack |
 | 11 | `11-cn-bilingual-normalization` | Roster & Localization | `medium` | Tencent CN spaced clipboard parsing + tri-locale gem/ascendancy/passive normalization |
 | 12 | `12-day0-blind-theorycraft` | Day-0 Theorycraft | `hard` | Closed-book (`--blind`) starter theorycraft avoiding `STATIC_STACK_INFLATION` traps |

@@ -2,7 +2,7 @@ id: 16-pob-radius-jewel-tree-pathing
 title: "Radius Jewel Socket × Ring Placement, Anoint & Per-Point Passive Optimization"
 pillar: "Headless PoB2"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

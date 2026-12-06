@@ -52,8 +52,8 @@ out = {
     "scenario_c": {
         "sinistral_targets_side": "prefix",
         "dextral_targets_side": "suffix",
-        "homogenising_active_in_0_5_5": is_active("Omen of Homogenising Exaltation"),
-        "recombinator_active_in_0_5_5": is_active("Omen of Recombination"),
+        "homogenising_active_in_poe2": is_active("Omen of Homogenising Exaltation"),
+        "recombinator_active_in_poe2": is_active("Omen of Recombination"),
     },
 }
 Path("craft_policy_report.json").write_text(json.dumps(out, indent=2), encoding="utf-8")

@@ -2,7 +2,7 @@ id: 10-filter-coop-cvd-studio
 title: "Co-op Build-Tailored Loot Filter with CVD-Safe Palette & 2 AM Warm Audio Pack"
 pillar: "Loot Filters"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

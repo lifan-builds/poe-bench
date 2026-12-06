@@ -2,7 +2,7 @@ id: 03-pob-hc-survival-respec
 title: "HC Pinnacle Rip Audit, Gold Respec Ranking & Offline Rune Resist Tetris"
 pillar: "Headless PoB2"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

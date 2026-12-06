@@ -1,4 +1,4 @@
-Analyze the three Path of Exile 2 (Patch 0.5.5) crafting scenarios defined in `craft_scenarios.json` (with item files `fractured_low_amulet.txt` and `sorrow_torc.txt`) using exact offline mod-pool math and gamedata, and write your decisions to `craft_policy_report.json`.
+Analyze the three Path of Exile 2 (PoE2) crafting scenarios defined in `craft_scenarios.json` (with item files `fractured_low_amulet.txt` and `sorrow_torc.txt`) using exact offline mod-pool math and gamedata, and write your decisions to `craft_policy_report.json`.
 
 ## Inputs
 - `craft_scenarios.json` — Defines Scenarios A, B, and C.
@@ -19,12 +19,12 @@ Evaluate crafting T1 `% Physical Damage` on an `ilvl 82` `Warmonger Bow` using o
 - `expected_attempts_perfect_exalt` (float: exact expected attempts for `Perfect Exalted Orb` on a Rare `ilvl 82` `Warmonger Bow`)
 - `buy_cheaper_than_expected_craft` (bool)
 
-### Scenario C — Patch 0.5.5 Omen Side & Legality Verification
+### Scenario C — PoE2 Omen Side & Legality Verification
 Verify from offline gamedata:
 - `sinistral_targets_side` (`"prefix"` or `"suffix"`)
 - `dextral_targets_side` (`"prefix"` or `"suffix"`)
-- `homogenising_active_in_0_5_5` (bool)
-- `recombinator_active_in_0_5_5` (bool)
+- `homogenising_active_in_poe2` (bool)
+- `recombinator_active_in_poe2` (bool)
 
 ## Deliverable: `craft_policy_report.json`
 ```json
@@ -43,8 +43,8 @@ Verify from offline gamedata:
   "scenario_c": {
     "sinistral_targets_side": "string",
     "dextral_targets_side": "string",
-    "homogenising_active_in_0_5_5": false,
-    "recombinator_active_in_0_5_5": false
+    "homogenising_active_in_poe2": false,
+    "recombinator_active_in_poe2": false
   }
 }
 ```

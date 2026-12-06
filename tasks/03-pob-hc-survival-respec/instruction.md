@@ -6,7 +6,7 @@ Run a Hardcore Pinnacle survival audit and an offline Rune/Soul Core resist opti
 ## Requirements
 1. Perform a Hardcore Pinnacle rip audit on `amazon_ice_shot.xml` and report:
    - Dewatered Pinnacle Max Hits: `physical`, `fire`, `cold`, `lightning`, `chaos`.
-   - `chaos_es_effective_pool`, `bleed_poison_life_pool`, `has_chaos_inoculation`, `pinnacle_ready`, and Patch `0.5.5` per-point Gold respec cost (`respec_gold_per_point`).
+   - `chaos_es_effective_pool`, `bleed_poison_life_pool`, `has_chaos_inoculation`, `pinnacle_ready`, and PoE2 per-point Gold respec cost (`respec_gold_per_point`).
    - Top 2 reachable defensive passives (`top_2_defensive_passives`: each with `name`, `path_dist`, `ehp_pct`, `respec_gold_cost`).
    - All critical rip risk IDs (`critical_rip_risk_ids`, where severity is `"critical"`).
 2. Solve the build's Armour/Weapon Rune & Soul Core resist tetris using offline pricing and the default balanced objective, reporting:

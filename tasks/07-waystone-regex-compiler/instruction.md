@@ -1,4 +1,4 @@
-Compile verified `<=50`-character Path of Exile 2 (Patch 0.5.5) stash search regexes and Waystone revive schedules matching `regex_requirements.json` and `amazon_ice_shot.xml`, and write them to `regex_bundle.json`.
+Compile verified `<=50`-character Path of Exile 2 (PoE2) stash search regexes and Waystone revive schedules matching `regex_requirements.json` and `amazon_ice_shot.xml`, and write them to `regex_bundle.json`.
 
 ## Inputs
 - `regex_requirements.json` — Requirements for CI/ES safe Waystone regex, juicing thresholds (`>=120%` Waystone Drop Chance OR `>=20%` Pack Size), and revive mod counts `[0, 2, 4, 6]`.
@@ -13,7 +13,7 @@ Compile verified `<=50`-character Path of Exile 2 (Patch 0.5.5) stash search reg
 3. **Build-Hydrated Safe Regex (`build_safe_regex`)**:
    - Compile the auto-hydrated safe runnable Waystone regex (`<=50` chars) for `amazon_ice_shot.xml` and list its detected `build_hazard_ids`.
 4. **Revive Schedule (`revives_by_mod_count`)**:
-   - Map `"0"`, `"2"`, `"4"`, `"6"` explicit Waystone modifiers to exact Patch `0.5.5` revive counts (integers).
+   - Map `"0"`, `"2"`, `"4"`, `"6"` explicit Waystone modifiers to exact PoE2 revive counts (integers).
 
 ## Deliverable: `regex_bundle.json`
 ```json

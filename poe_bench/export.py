@@ -108,7 +108,7 @@ def export_harbor_tasks(
             f'author = "{task.author}"',
             f'difficulty = "{task.difficulty}"',
             f'category = "{task.pillar}"',
-            f"tags = {json.dumps(sorted(set([*task.tags, 'poe2', f'patch-{task.patch}', *task.stuck_modes_tested])))}",
+            f"tags = {json.dumps(sorted(set([*task.tags, 'poe2', *([f'patch-{task.patch}'] if task.patch and task.patch != 'latest' else []), *task.stuck_modes_tested])))}",
             "",
             "[verifier]",
             f"timeout_sec = {float(task.timeout_sec)}",
@@ -207,7 +207,7 @@ license: gpl-3.0
 language:
 - en
 - zh
-pretty_name: PoE-Bench (Path of Exile 2 Patch 0.5.5 Agent Execution Benchmark)
+pretty_name: PoE-Bench (Path of Exile 2 Agent Execution Benchmark)
 tags:
 - agent-benchmark
 - terminal-bench
@@ -220,7 +220,7 @@ size_categories:
 
 # PoE-Bench Dataset (`lifan-builds/poe-bench`)
 
-Offline-deterministic, engine-verified agent execution benchmark for **Path of Exile 2 (Patch `0.5.5` — *Forbidden Rites*)**.
+Offline-deterministic, engine-verified agent execution benchmark for **Path of Exile 2 (PoE2)**.
 
 - **Repository:** https://github.com/lifan-builds/poe-bench
 - **Engine:** https://github.com/lifan-builds/poe2brain

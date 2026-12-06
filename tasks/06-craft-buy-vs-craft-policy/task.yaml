@@ -1,8 +1,8 @@
 id: 06-craft-buy-vs-craft-policy
-title: "Patch 0.5.5 Active Lever Audit, Stale/PoE1 Base Trap Detection & Mechanics Verification"
+title: "Active PoE2 Lever Audit, Stale/PoE1 Base Trap Detection & Mechanics Verification"
 pillar: "Crafting"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

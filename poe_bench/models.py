@@ -23,7 +23,7 @@ class TaskSpec(BaseModel):
     title: str
     pillar: str
     difficulty: Difficulty
-    patch: str = "0.5.5"
+    patch: str = "latest"
     offline: bool = True
     timeout_sec: int = 240
     max_turns: int = 20
@@ -121,7 +121,7 @@ class BenchmarkRun(BaseModel):
 
     benchmark: str = "PoE-Bench"
     version: str = __version__
-    patch: str = "0.5.5"
+    patch: str = "latest"
     created_at: str
     base_url: str = ""
     models: list[str] = Field(default_factory=list)

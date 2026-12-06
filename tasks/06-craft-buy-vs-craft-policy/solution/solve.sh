@@ -28,7 +28,7 @@ for name in brief["candidate_levers"]:
     else:
         lever_audit[name] = False
 
-# Confirm known Patch 0.5.5 active status via mechanic lookup
+# Confirm known active PoE2 mechanics via mechanic lookup
 run_json(["wiki", "mechanic", "block"])
 run_json(["wiki", "mechanic", "chaos"])
 run_json(["wiki", "mechanic", "quality"])

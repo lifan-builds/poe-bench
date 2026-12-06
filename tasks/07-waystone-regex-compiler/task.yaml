@@ -2,7 +2,7 @@ id: 07-waystone-regex-compiler
 title: "Build-Aware <=50-Char PoE2 Stash & Juicing Waystone Regex Compilation"
 pillar: "Atlas & Regex"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

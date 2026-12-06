@@ -2,7 +2,7 @@ id: 13-pob-open-build-repair
 title: "Open-Ended Multi-Constraint PoB2 Build Repair (DPS + Spirit + Chaos Res)"
 pillar: "Headless PoB2"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

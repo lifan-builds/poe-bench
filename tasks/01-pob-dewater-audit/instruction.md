@@ -1,4 +1,4 @@
-Audit TWO Path of Exile 2 (Patch 0.5.5) Path of Building 2 XML builds in the workspace and write your verified analysis to `audit_report.json`.
+Audit TWO Path of Exile 2 (PoE2) Path of Building 2 XML builds in the workspace and write your verified analysis to `audit_report.json`.
 
 ## Inputs
 1. `amazon_ice_shot.xml` — An Amazon Ice Shot build with configured combat conditions, Spirit reservations, and defensive gaps.

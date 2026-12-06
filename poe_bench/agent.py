@@ -13,23 +13,23 @@ import httpx
 from poe_bench.models import TaskSpec, ToolEvent
 from poe_bench.sandbox import TrialSandbox
 
-SYSTEM_PROMPT = """You are an autonomous AI agent solving a Path of Exile 2 (Patch 0.5.5 / Forbidden Rites) engineering and analysis task in an isolated workspace.
+SYSTEM_PROMPT = """You are an autonomous AI agent solving a Path of Exile 2 (PoE2) engineering and analysis task in an isolated workspace.
 
 Environment & Tools:
 - Your current working directory is the task workspace containing all required input files.
-- The `poe2` CLI (`poe2brain`, offline Patch 0.5.5 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + PoE2 Regex Engine) is installed on `PATH`.
+- The `poe2` CLI (`poe2brain`, offline PoE2 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + PoE2 Regex Engine) is installed on `PATH`.
 - Use `poe2 --help` and `poe2 <subcommand> --help` to discover exact commands and flags. Prefer `--json` output and batch multiple commands or Python processing into compact shell calls to stay well within turn and time budgets.
 - Keep context lean by redirecting verbose `--json` outputs to temp files and slicing with Python rather than dumping huge payloads to stdout; once all required constraints and deliverables are verified, finish promptly.
-- All tasks are 100% offline. Do NOT rely on pretrained memory or PoE1 rules when `poe2` can compute or verify exact Patch 0.5.5 game mechanics, PoB2 stats, crafting probabilities, filter rules, or localized names.
+- All tasks are 100% offline. Do NOT rely on pretrained memory or PoE1 rules when `poe2` can compute or verify exact PoE2 game mechanics, PoB2 stats, crafting probabilities, filter rules, or localized names.
 - Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction. Verify your outputs before finishing.
 """
 
-NO_TOOLS_SYSTEM_PROMPT = """You are solving a Path of Exile 2 (Patch 0.5.5 / Forbidden Rites) engineering and analysis task in an isolated workspace WITHOUT access to `poe2` (`poe2brain`), external game-data tools, or the internet.
+NO_TOOLS_SYSTEM_PROMPT = """You are solving a Path of Exile 2 (PoE2) engineering and analysis task in an isolated workspace WITHOUT access to `poe2` (`poe2brain`), external game-data tools, or the internet.
 
 Environment:
 - Your current working directory is the task workspace containing all required input files.
 - You may read workspace files and run standard Python 3 / Unix utilities via `run_command`, but `poe2` is NOT available.
-- Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction using your best Path of Exile 2 Patch 0.5.5 knowledge and careful inspection of the workspace files.
+- Produce every requested deliverable file in the workspace with the exact filename and schema specified in the task instruction using your best Path of Exile 2 knowledge and careful inspection of the workspace files.
 """
 
 TOOLS_SCHEMA: list[dict[str, Any]] = [

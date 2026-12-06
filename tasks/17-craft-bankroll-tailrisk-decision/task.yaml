@@ -2,7 +2,7 @@ id: 17-craft-bankroll-tailrisk-decision
 title: "Fractured Whittling Precedence, Tail-Risk Buy-vs-Craft & Omen Policy"
 pillar: "Crafting"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

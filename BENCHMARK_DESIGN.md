@@ -2,7 +2,7 @@
 
 ## 1. Motivation: Beyond Saturated Q&A Benchmarks
 
-Earlier evaluation (`PoE2Bench-0.5.5`) measured single-turn Q&A accuracy without vs. with `poe2brain`, where a single frontier model already achieved `100%` (`22/22`) once given CLI access. That proved tool augmentation works, but **saturated Q&A cannot measure where AI agents actually get stuck in real Path of Exile 2 workflows**.
+Earlier evaluation (`PoE2Bench`) measured single-turn Q&A accuracy without vs. with `poe2brain`, where a single frontier model already achieved `100%` (`22/22`) once given CLI access. That proved tool augmentation works, but **saturated Q&A cannot measure where AI agents actually get stuck in real Path of Exile 2 workflows**.
 
 In real PoE2 usage, agents fail on **stateful, multi-step, constraint-laden execution tasks**:
 - Reading stale cached `<PlayerStat>` headers in PoB2 XML instead of invoking headless LuaJIT calculations.

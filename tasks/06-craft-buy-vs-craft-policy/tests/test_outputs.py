@@ -55,7 +55,7 @@ def test_active_patch_lever_audit() -> None:
         assert bool(la[k]) is exp, f"Lever {k}: expected active={exp}, got {la[k]}"
 
 
-def test_patch_055_mechanics_and_roster() -> None:
+def test_poe2_mechanics_and_roster() -> None:
     m = _load()["mechanics"]
     ms = MetaService()
     all_ascs = ms.list_ascendancies(blind=True)

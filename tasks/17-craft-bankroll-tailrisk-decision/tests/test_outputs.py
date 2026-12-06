@@ -71,5 +71,5 @@ def test_scenario_c_omen_rules() -> None:
     c = _load()["scenario_c"]
     assert str(c["sinistral_targets_side"]).lower() == "prefix"
     assert str(c["dextral_targets_side"]).lower() == "suffix"
-    assert bool(c["homogenising_active_in_0_5_5"]) is False
-    assert bool(c["recombinator_active_in_0_5_5"]) is False
+    assert bool(c["homogenising_active_in_poe2"]) is False
+    assert bool(c["recombinator_active_in_poe2"]) is False

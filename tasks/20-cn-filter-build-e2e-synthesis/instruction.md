@@ -3,13 +3,13 @@
 A teammate playing on the Tencent CN client sent you three files before tonight's mapping session:
 
 1. `zh_bow.txt` — A rare bow copied directly from the Tencent CN client (with spaced Chinese headers).
-2. `old_friend.filter` — A broken legacy filter from PoE1 / early PoE2 0.1 that crashes the PoE2 0.5.5 client.
-3. `spirit_walker.xml` — Their Patch 0.5.5 Spirit Walker PoB2 build.
+2. `old_friend.filter` — A broken legacy filter from PoE1 / early PoE2 0.1 that crashes the PoE2 client.
+3. `spirit_walker.xml` — Their Spirit Walker PoB2 build.
 
 Complete all four deliverables completely offline:
 
 1. **Parse `zh_bow.txt`**: Extract the normalized item class, rarity, item name, base type, item level, quality, and explicit modifier count.
-2. **Heal `old_friend.filter`**: Repair every PoE2 0.5.5 crash trap and write the repaired filter to `repaired_friend.filter`. Verify it validates with `0` errors.
+2. **Heal `old_friend.filter`**: Repair every PoE2 crash trap and write the repaired filter to `repaired_friend.filter`. Verify it validates with `0` errors.
 3. **Generate a build-aware night filter + soundpack for `spirit_walker.xml`**:
    - Semi-strict strictness, tailored specifically to `spirit_walker.xml` (capturing its equipped weapon and offhand filter classes).
    - Color-vision-safe for Deuteranopia.

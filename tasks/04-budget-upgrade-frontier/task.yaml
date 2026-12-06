@@ -2,7 +2,7 @@ id: 04-budget-upgrade-frontier
 title: "Multi-Budget, Multi-Objective Gear Upgrade Frontier Across Character Snapshots"
 pillar: "Trade & Upgrades"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

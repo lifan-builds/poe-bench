@@ -1,9 +1,9 @@
-Perform a strict **closed-book Day-0 Patch 0.5.5** ascendancy analysis according to `day0_brief.json` using ONLY blind/offline gamedata diffs (against tree version `0_4`) and geared Level-90 PoB2 probes. Do NOT query post-launch live ladder shares or popularity rankings. Write your structured analysis to `day0_report.json`.
+Perform a strict **closed-book Day-0** ascendancy analysis according to `day0_brief.json` using ONLY blind/offline gamedata diffs (against tree version `0_4`) and geared Level-90 PoB2 probes. Do NOT query post-launch live ladder shares or popularity rankings. Write your structured analysis to `day0_report.json`.
 
 ## Input
 - `day0_brief.json` — Lists:
   - `novelty_ascendancies`: 5 ascendancies to diff from tree version `0_4` to `0_5` in strict blind mode
-  - `cannibalization_target`: `"Invoker"` (identify which newly introduced Monk sibling ascendancy cannibalizes `Invoker` in Patch `0.5.5`)
+  - `cannibalization_target`: `"Invoker"` (identify which newly introduced Monk sibling ascendancy cannibalizes `Invoker` relative to `0_4`)
   - `probe_ascendancies`: 6 ascendancies to evaluate via geared Level-90 headless PoB2 Day-0 probes
 
 ## Requirements
@@ -14,7 +14,7 @@ Perform a strict **closed-book Day-0 Patch 0.5.5** ascendancy analysis according
      - `added_notables_count` (int)
      - `removed_notables_count` (int)
      - `modified_notables_count` (int)
-   - Identify `invoker_new_sibling_ascendancy` (the newly introduced Patch `0.5.5` ascendancy sharing `Invoker`'s base class).
+   - Identify `invoker_new_sibling_ascendancy` (the newly introduced ascendancy sharing `Invoker`'s base class).
 2. **Geared Level-90 PoB2 Day-0 Probes (`probes`)**:
    - Run geared Level-90 Day-0 PoB2 probes on all 6 ascendancies in `probe_ascendancies` and record for each:
      - `template` (string)

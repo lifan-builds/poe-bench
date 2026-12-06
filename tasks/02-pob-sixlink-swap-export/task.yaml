@@ -2,7 +2,7 @@ id: 02-pob-sixlink-swap-export
 title: "Legal 6-Link Dewatered Support Swap & Verified PoB2 XML Export"
 pillar: "Headless PoB2"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

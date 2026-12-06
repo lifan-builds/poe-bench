@@ -2,7 +2,7 @@ id: 11-cn-bilingual-normalization
 title: "Tencent CN Spaced Clipboard Parsing & Tri-Locale Entity Resolution"
 pillar: "Roster & Localization"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

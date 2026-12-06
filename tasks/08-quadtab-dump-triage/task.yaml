@@ -2,7 +2,7 @@ id: 08-quadtab-dump-triage
 title: "Multi-Item Quad-Tab Dump Parsing & Offline Triage Classification"
 pillar: "Trade & Upgrades"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

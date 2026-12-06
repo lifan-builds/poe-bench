@@ -1,4 +1,4 @@
-Solve TWO Path of Exile 2 (Patch 0.5.5) crafting engineering problems using exact conditional mod-pool math and write your verified results to `crafting_decisions.json`.
+Solve TWO Path of Exile 2 (PoE2) crafting engineering problems using exact conditional mod-pool math and write your verified results to `crafting_decisions.json`.
 
 ## Inputs
 1. `sorrow_torc.txt` — Plain `Ctrl+C` clipboard text of a half-finished `ilvl 82` `Solar Amulet` with 4 finished T1 affixes (including a Fractured T1 `+3 to Level of all Spell Skills`) and 1 bricked T9 `+9 to maximum Life` prefix.

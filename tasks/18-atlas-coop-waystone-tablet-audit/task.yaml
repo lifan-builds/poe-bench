@@ -2,7 +2,7 @@ id: 18-atlas-coop-waystone-tablet-audit
 title: "Co-op Two-Build Waystone Hazard Union, Card Triage & Tablet/Relic Regexes"
 pillar: "Atlas & Regex"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

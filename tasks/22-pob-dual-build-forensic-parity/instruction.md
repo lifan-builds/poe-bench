@@ -1,6 +1,6 @@
 # Task 22 — Dual-Build Forensic Parity & Hardcore Respec Dossier
 
-Your guild is comparing two endgame Patch 0.5.5 PoB2 builds in the workspace—`build_alpha.xml` and `build_beta.xml`—for Hardcore Pinnacle progression.
+Your guild is comparing two endgame PoE2 PoB2 builds in the workspace—`build_alpha.xml` and `build_beta.xml`—for Hardcore Pinnacle progression.
 
 Run full dewatered Pinnacle audits, Hardcore rip-risk audits (including defensive passive respec ranking), and calc-breakdown inspection on **both** builds. Do not guess from raw XML or assume the cleaner-configured build automatically has fewer Hardcore rip risks.
 

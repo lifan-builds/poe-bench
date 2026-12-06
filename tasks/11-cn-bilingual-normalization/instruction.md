@@ -1,4 +1,4 @@
-Parse a Tencent Chinese (`zh-CN`) spaced clipboard item (`zh_bow_clipboard.txt`) and resolve all Chinese/English PoE2 `0.5.5` entities listed in `cn_queries.json` using offline gamedata, writing verified structured results to `cn_resolution.json`.
+Parse a Tencent Chinese (`zh-CN`) spaced clipboard item (`zh_bow_clipboard.txt`) and resolve all Chinese/English PoE2 entities listed in `cn_queries.json` using offline gamedata, writing verified structured results to `cn_resolution.json`.
 
 ## Inputs
 - `zh_bow_clipboard.txt` — A real Tencent PoE2 CN client `Ctrl+C` clipboard bow with spaced headers.
@@ -8,7 +8,7 @@ Parse a Tencent Chinese (`zh-CN`) spaced clipboard item (`zh_bow_clipboard.txt`)
 1. **Tencent Clipboard Bow (`clipboard_bow`)**:
    - Parse `zh_bow_clipboard.txt` and report `item_class`, `rarity`, `name`, `base_type`, `item_level`, and `corrupted`.
 2. **Chinese Gem Resolution (`gems`)**:
-   - For every Chinese gem query in `cn_queries.json["gem_queries"]`, resolve it against offline Patch `0.5.5` gamedata and report:
+   - For every Chinese gem query in `cn_queries.json["gem_queries"]`, resolve it against offline PoE2 gamedata and report:
      - `english_name`
      - `resolved_from` (original Chinese query)
      - `gem_kind`
@@ -16,7 +16,7 @@ Parse a Tencent Chinese (`zh-CN`) spaced clipboard item (`zh_bow_clipboard.txt`)
      - `has_alt_quality` (boolean: whether alternate quality stats exist)
 3. **Chinese Ascendancy & Class Resolution (`ascendancy_and_class`)**:
    - Resolve `ascendancy_query` (`"古灵"`) to `ascendancy_english_name` and `class_english_name`.
-   - List all Patch `0.5.5` Ascendancies belonging to `class_query` (`"佣兵"`) as sorted English names in `mercenary_ascendancies`.
+   - List all PoE2 Ascendancies belonging to `class_query` (`"佣兵"`) as sorted English names in `mercenary_ascendancies`.
 4. **Verified `zh-CN` Passive Names (`passives_zh_cn`)**:
    - Look up each English passive in `cn_queries.json["passive_en_names"]` in offline tri-locale gamedata and record its verified official `zh-CN` localized name (do NOT invent literal translations).
 

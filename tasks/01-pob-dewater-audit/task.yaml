@@ -2,7 +2,7 @@ id: 01-pob-dewater-audit
 title: "PoB2 Dewatering Audit & Sustainable Buff Disambiguation"
 pillar: "Headless PoB2"
 difficulty: medium
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 420
 max_turns: 26

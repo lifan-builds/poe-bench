@@ -21,7 +21,7 @@ from poe_bench.runner import execute_benchmark_matrix, run_oracle_task
 
 app = typer.Typer(
     name="poe-bench",
-    help="Terminal-Bench-style agentic execution benchmark for Path of Exile 2 (Patch 0.5.5).",
+    help="Terminal-Bench-style agentic execution benchmark for Path of Exile 2 (PoE2).",
     no_args_is_help=True,
 )
 
@@ -98,12 +98,10 @@ def cmd_oracle(
 
     tasks = discover_tasks(tasks_dir, only_ids=task)
     passed = 0
-    results_by_id = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futs = {pool.submit(run_oracle_task, spec, poe2_bin): spec for spec in tasks}
         for fut in concurrent.futures.as_completed(futs):
             res = fut.result()
-            results_by_id[res.task_id] = res
             tag = "PASS" if res.passed else "FAIL"
             typer.echo(
                 f"[{tag}] {res.task_id:34s} {res.tests_passed:2d}/{res.tests_total:2d}  ({res.elapsed_sec:5.1f}s)"

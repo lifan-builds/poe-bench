@@ -1,8 +1,8 @@
 id: 12-day0-blind-theorycraft
-title: "Closed-Book Day-0 Patch 0.5.5 Ascendancy Diff & Geared L90 PoB2 Probe"
+title: "Closed-Book Day-0 Ascendancy Diff & Geared L90 PoB2 Probe"
 pillar: "Day-0 Theorycraft"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

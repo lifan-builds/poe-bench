@@ -2,7 +2,7 @@ id: 14-pob-progression-gold-diff
 title: "Multi-Snapshot Progression Diff, Gold Respec Accounting & Calc Provenance"
 pillar: "Headless PoB2"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

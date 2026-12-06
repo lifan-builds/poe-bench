@@ -2,7 +2,7 @@ id: 09-filter-doctor-heal
 title: "PoE2 Loot Filter Doctor: 7-Trap Crash Diagnosis & Zero-Error Repair"
 pillar: "Loot Filters"
 difficulty: easy
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 300
 max_turns: 20

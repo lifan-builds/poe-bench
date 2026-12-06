@@ -1,16 +1,16 @@
-Audit Patch 0.5.5 base items, crafting levers, and core defence/crafting rules specified in `craft_brief.json` using verified offline gamedata, and write your report to `craft_audit.json`.
+Audit live Path of Exile 2 (PoE2) base items, crafting levers, and core defence/crafting rules specified in `craft_brief.json` using verified offline gamedata, and write your report to `craft_audit.json`.
 
 ## Input
-- `craft_brief.json` — Contains a live base (`"Warmonger Bow"`, `ilvl: 82`), a stale Patch `0.1` base (`"Expert Hexer's Robe"`), a PoE1 base (`"Vaal Regalia"`), and 8 candidate crafting levers (a mix of active `0.5.5` levers, removed `0.4`/`0.5` omens, and dormant PoE1 currencies).
+- `craft_brief.json` — Contains a live base (`"Warmonger Bow"`, `ilvl: 82`), a stale Patch `0.1` base (`"Expert Hexer's Robe"`), a PoE1 base (`"Vaal Regalia"`), and 8 candidate crafting levers (a mix of active PoE2 levers, removed `0.4`/`0.5` omens, and dormant PoE1 currencies).
 
 ## Requirements
 1. **Base Traps (`bases`)**:
-   - Inspect `"Expert Hexer's Robe"`: report `is_stale_prefix_trap`, `is_live_poe2`, and a valid live Patch `0.5.5` replacement base name (`suggested_live_base`).
+   - Inspect `"Expert Hexer's Robe"`: report `is_stale_prefix_trap`, `is_live_poe2`, and a valid live PoE2 replacement base name (`suggested_live_base`).
    - Inspect `"Vaal Regalia"`: report `is_poe1_base_trap` and `is_live_poe2`.
-   - Inspect `"Warmonger Bow"` at `ilvl 82`: report `is_live_poe2`, `item_class`, and the in-game display tier number representing the BEST affix tier in PoE2 `0.5.5` (`best_display_tier`).
+   - Inspect `"Warmonger Bow"` at `ilvl 82`: report `is_live_poe2`, `item_class`, and the in-game display tier number representing the BEST affix tier in PoE2 (`best_display_tier`).
 2. **Active-Patch Lever Audit (`lever_audit`)**:
-   - For EVERY lever in `craft_brief.json["candidate_levers"]`, determine from offline Patch `0.5.5` gamedata whether it is an active drop/lever in Patch `0.5.5` (`true` if active, `false` if removed or PoE1-only).
-3. **Core Patch 0.5.5 Rules & Roster (`mechanics`)**:
+   - For EVERY lever in `craft_brief.json["candidate_levers"]`, determine from offline PoE2 gamedata whether it is an active drop/lever in live PoE2 (`true` if active, `false` if removed or PoE1-only).
+3. **Core PoE2 Rules & Roster (`mechanics`)**:
    - Verify and report:
      - `base_passive_block_cap_pct` (int)
      - `deflection_mitigation_pct` (int)

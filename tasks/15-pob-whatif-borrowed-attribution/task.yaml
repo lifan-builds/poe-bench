@@ -2,7 +2,7 @@ id: 15-pob-whatif-borrowed-attribution
 title: "Transactional Multi-Slot What-If Borrowed Attribution & Synergy Decomposition"
 pillar: "Headless PoB2"
 difficulty: hard
-patch: "0.5.5"
+patch: "latest"
 offline: true
 timeout_sec: 540
 max_turns: 32

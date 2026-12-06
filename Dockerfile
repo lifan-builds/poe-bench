@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 
 LABEL org.opencontainers.image.source="https://github.com/lifan-builds/poe-bench"
-LABEL org.opencontainers.image.description="PoE-Bench: Offline, game-engine-verified AI agent benchmark for Path of Exile 2 (Patch 0.5.5)"
+LABEL org.opencontainers.image.description="PoE-Bench: Offline, game-engine-verified AI agent benchmark for Path of Exile 2 (PoE2)"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
