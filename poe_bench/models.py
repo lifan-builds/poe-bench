@@ -9,6 +9,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from poe_bench import __version__
+
 Difficulty = Literal["easy", "medium", "hard"]
 EvalMode = Literal["with-poe2", "no-tools"]
 SandboxBackend = Literal["local", "docker"]
@@ -118,7 +120,7 @@ class BenchmarkRun(BaseModel):
     """Full persisted output of a multi-model benchmark run."""
 
     benchmark: str = "PoE-Bench"
-    version: str = "1.1.0"
+    version: str = __version__
     patch: str = "0.5.5"
     created_at: str
     base_url: str = ""

@@ -46,6 +46,7 @@ def test_all_22_tasks_valid_and_offline() -> None:
         # Zero-spoiler hygiene: task prompts must not spoon-feed literal `poe2 <subcmd>` recipes or CLI flags.
         assert "poe2 pob " not in instr and "poe2 wiki " not in instr and "poe2 craft " not in instr
         assert "poe2 trade " not in instr and "poe2 filter " not in instr
+        assert "poe2 econ " not in instr and "poe2 ninja " not in instr
         assert " --" not in instr, f"{t.id} instruction.md leaks CLI flag spoiler"
 
 
@@ -68,6 +69,10 @@ def test_sandbox_workspace_confinement_and_isolation_guards(fake_poe2: Path) -> 
 
         code, _out, err = sb.run_shell("python3 -c 'import poe2brain'")
         assert code == 126 and "isolation policy" in err
+
+        env = sb.build_env()
+        assert env["POE2BRAIN_NO_UPDATE_CHECK"] == "1"
+        assert env["POE2BRAIN_NO_AUTO_UPDATE"] == "1"
 
 
 def test_sandbox_no_tools_mode_hides_poe2(fake_poe2: Path) -> None:

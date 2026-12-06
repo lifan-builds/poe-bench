@@ -108,7 +108,7 @@ def export_harbor_tasks(
             f'author = "{task.author}"',
             f'difficulty = "{task.difficulty}"',
             f'category = "{task.pillar}"',
-            f"tags = {json.dumps(sorted(set([*task.tags, 'poe2', 'patch-0.5.5', *task.stuck_modes_tested])))}",
+            f"tags = {json.dumps(sorted(set([*task.tags, 'poe2', f'patch-{task.patch}', *task.stuck_modes_tested])))}",
             "",
             "[verifier]",
             f"timeout_sec = {float(task.timeout_sec)}",

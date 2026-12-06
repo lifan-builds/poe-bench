@@ -5,9 +5,9 @@ import os
 import re
 from pathlib import Path
 
-from poe2brain.knowledge.waystone_regex import (
-    POE2_STASH_REGEX_MAX_CHARS,
-    build_waystone_regex_plan,
+from poe2brain.knowledge.regex import (
+    POE2_COMPACT_REGEX_MAX_CHARS,
+    build_poe2_regex,
 )
 
 WS = Path(os.environ["POE_BENCH_WORKSPACE"])
@@ -16,7 +16,7 @@ OUT = WS / "coop_atlas_report.json"
 
 def _eval_poe2_regex(expr: str, text: str) -> bool:
     expr = expr.strip()
-    assert len(expr) <= POE2_STASH_REGEX_MAX_CHARS, f"Regex >50 chars ({len(expr)}): {expr}"
+    assert len(expr) <= POE2_COMPACT_REGEX_MAX_CHARS, f"Regex >50 chars ({len(expr)}): {expr}"
     neg = False
     if expr.startswith("!"):
         neg = True
@@ -54,10 +54,11 @@ def test_duo_safe_regex_and_card_classification() -> None:
 
 def test_tablet_and_relic_presets_valid_under_50_chars() -> None:
     d = _load()
-    plan = build_waystone_regex_plan(tablet_preset="breach_juice", relic_preset="sekhema_speed_carry")
+    tab_plan = build_poe2_regex(domain="tablet", preset="breach_juice", max_chars=50)
+    rel_plan = build_poe2_regex(domain="relic", preset="sekhema_boss_carry", max_chars=50)
     tab = str(d["tablet_breach_regex"])
     rel = str(d["relic_honour_speed_regex"])
     assert 0 < len(tab) <= 50
     assert 0 < len(rel) <= 50
-    assert tab == plan.tablet_regex.regex
-    assert rel == plan.relic_regex.regex
+    assert tab == tab_plan.regex
+    assert rel == rel_plan.regex

@@ -17,7 +17,7 @@ SYSTEM_PROMPT = """You are an autonomous AI agent solving a Path of Exile 2 (Pat
 
 Environment & Tools:
 - Your current working directory is the task workspace containing all required input files.
-- The `poe2` CLI (`poe2brain`, offline Patch 0.5.5 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + WaystoneRegexEngine) is installed on `PATH`.
+- The `poe2` CLI (`poe2brain`, offline Patch 0.5.5 gamedata + headless LuaJIT Path of Building 2 + ModPoolEngine + FilterValidator + PoE2 Regex Engine) is installed on `PATH`.
 - Use `poe2 --help` and `poe2 <subcommand> --help` to discover exact commands and flags. Prefer `--json` output and batch multiple commands or Python processing into compact shell calls to stay well within turn and time budgets.
 - Keep context lean by redirecting verbose `--json` outputs to temp files and slicing with Python rather than dumping huge payloads to stdout; once all required constraints and deliverables are verified, finish promptly.
 - All tasks are 100% offline. Do NOT rely on pretrained memory or PoE1 rules when `poe2` can compute or verify exact Patch 0.5.5 game mechanics, PoB2 stats, crafting probabilities, filter rules, or localized names.

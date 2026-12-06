@@ -28,7 +28,7 @@ def gt() -> dict:
 
     importlib.import_module("poe2brain.knowledge")
     from poe2brain.filters.validator import FilterValidator
-    from poe2brain.knowledge.waystone_regex import build_waystone_regex_plan
+    from poe2brain.knowledge.regex import compile_waystone_hazards
     from poe2brain.pob.service import BuildService
 
     val_before = FilterValidator().validate_text((WS / "old_friend.filter").read_text(encoding="utf-8"))
@@ -37,11 +37,10 @@ def gt() -> dict:
     try:
         svc.load_build((WS / "spirit_walker.xml").read_text(encoding="utf-8"), slot="gt_sw")
         stats = svc.get_stats(slot="gt_sw")
-        guide = build_waystone_regex_plan(build=stats)
+        _, _, _, safe = compile_waystone_hazards(build=stats, include_dangerous=True, max_chars=50)
     finally:
         svc.close()
 
-    safe = guide.safe_runnable_regex
     data = {
         "errors_before": int(val_before.error_count),
         "safe_regex": safe.regex,

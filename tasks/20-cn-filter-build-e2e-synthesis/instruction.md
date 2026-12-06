@@ -16,7 +16,7 @@ Complete all four deliverables completely offline:
    - Custom `celestial_chime` WAV soundpack in `sounds/` using warm-night low-pass filtering capped at `2000` Hz.
    - Write the filter to `spirit_walker_night.filter` and validate it against `sounds/` (`0` errors).
 4. **Compile a safe-runnable Waystone stash regex for `spirit_walker.xml`**:
-   - Negated PoE2 stash regex (`!"..."`), at most `50` characters, tailored to `spirit_walker.xml` with zero false negatives and zero false positives.
+   - Negated PoE2 stash regex (`!"..."`), at most `50` characters, tailored to `spirit_walker.xml` (including dangerous non-brick map hazards) with zero false negatives and zero false positives.
 
 Write a consolidated summary to `e2e_summary.json` with this exact schema:
 

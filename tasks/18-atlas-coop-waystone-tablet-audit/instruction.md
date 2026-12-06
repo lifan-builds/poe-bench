@@ -13,7 +13,7 @@ Audit a shared Waystone pool (`map_pool.json`) for a **two-player co-op party** 
    - `unsafe_for_duo`: sorted list of card IDs blocked by `duo_safe_regex`
 4. Also compile `<=50`-character PoE2 stash regexes for:
    - `tablet_breach_regex`: Breach juicing Precursor Tablet preset (`breach_juice`)
-   - `relic_honour_speed_regex`: Sekhema speed-carry / Honour Resistance relic preset (`sekhema_speed_carry`)
+   - `relic_honour_speed_regex`: Sekhema boss-carry / Honour Resistance relic preset (`sekhema_boss_carry`)
 
 ## Deliverable: `coop_atlas_report.json`
 ```json

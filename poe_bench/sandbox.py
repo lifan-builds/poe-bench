@@ -126,7 +126,8 @@ class TrialSandbox:
             "PATH": effective_path,
             "POE2BRAIN_CACHE_DIR": str(self.cache_dir),
             "POE2BRAIN_POB2_DIR": str(self.pob2_dir),
-            "POE2BRAIN_DISABLE_UPDATE_CHECK": "1",
+            "POE2BRAIN_NO_UPDATE_CHECK": "1",
+            "POE2BRAIN_NO_AUTO_UPDATE": "1",
             "PYTHONDONTWRITEBYTECODE": "1",
         }
         if include_verifier_vars:
@@ -217,7 +218,9 @@ class TrialSandbox:
             "-e",
             "POE2BRAIN_CACHE_DIR=/tmp/poe2_cache",
             "-e",
-            "POE2BRAIN_DISABLE_UPDATE_CHECK=1",
+            "POE2BRAIN_NO_UPDATE_CHECK=1",
+            "-e",
+            "POE2BRAIN_NO_AUTO_UPDATE=1",
             "-w",
             "/workspace",
             self.docker_image,
@@ -244,7 +247,14 @@ class TrialSandbox:
     def _terminate_trial_daemons(self) -> None:
         """Cleanly reap any PoB2 socket daemon / LuaJIT process spawned for this trial's cache."""
         pids: set[int] = set()
-        for name in ("pob2_daemon.json", "daemon.json"):
+        for pid_file in self.cache_dir.glob("*.pid"):
+            try:
+                val = int(pid_file.read_text(encoding="utf-8").strip())
+                if val > 1:
+                    pids.add(val)
+            except Exception:
+                pass
+        for name in ("pob2_daemon.tcp.json", "pob2_daemon.json", "daemon.json"):
             meta_file = self.cache_dir / name
             if meta_file.is_file():
                 try:

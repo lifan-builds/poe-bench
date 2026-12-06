@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lifan-builds/poe-bench/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/lifan-builds/poe-bench/actions/workflows/ci.yml)
 [![Docker](https://img.shields.io/github/actions/workflow/status/lifan-builds/poe-bench/docker.yml?branch=main&style=flat-square&label=Docker%20Smoke%20Oracle)](https://github.com/lifan-builds/poe-bench/actions/workflows/docker.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-e11d48?style=flat-square)](LICENSE)
 [![Patch](https://img.shields.io/badge/PoE2%20Patch-0.5.5%20Forbidden%20Rites-d4a017.svg?style=flat-square)](#task-suite)
 [![Tasks](https://img.shields.io/badge/Tasks-22%20Offline%20Deterministic-2ea043.svg?style=flat-square)](#task-suite)
 
@@ -12,7 +12,7 @@
 - **Full v1.1.0 3-Family Report:** [`results/LEADERBOARD_V1.1.md`](results/LEADERBOARD_V1.1.md) · **Full 20-Task v1.0.0 Report:** [`results/LEADERBOARD.md`](results/LEADERBOARD.md)
 - **Empirical Analysis & Postmortem:** [`results/ANALYSIS.md`](results/ANALYSIS.md) · **Design Spec:** [`BENCHMARK_DESIGN.md`](BENCHMARK_DESIGN.md)
 
-Every model executes inside an isolated workspace with 4 neutral tools (`run_command`, `read_file`, `write_file`, `list_files`), zero CLI-recipe spoilers, strict host-source isolation, separate `llm_wait_sec` vs `tool_exec_sec` telemetry, and **engine-verified grading** via real offline headless LuaJIT Path of Building 2, ModPoolEngine, WaystoneRegexEngine, and FilterValidator (zero LLM-as-a-judge).
+Every model executes inside an isolated workspace with 4 neutral tools (`run_command`, `read_file`, `write_file`, `list_files`), zero CLI-recipe spoilers, strict host-source isolation, separate `llm_wait_sec` vs `tool_exec_sec` telemetry, and **engine-verified grading** via real offline headless LuaJIT Path of Building 2, ModPoolEngine, PoE2 Regex Engine (`poe2_regex`), and FilterValidator (zero LLM-as-a-judge).
 
 ---
 
@@ -87,7 +87,7 @@ All **22 tasks** are 100% offline, deterministic, zero-spoiler verified, and `22
 
 ### Prerequisites
 - Python 3.12+ & [`uv`](https://docs.astral.sh/uv/)
-- Installed [`poe2brain`](https://github.com/lifan-builds/poe2brain) CLI (`poe2 >= 0.2.6`, run `poe2 bootstrap pob2` once to bootstrap headless PoB2) — or use the prebuilt Docker image `ghcr.io/lifan-builds/poe-bench:latest`
+- Installed [`poe2brain`](https://github.com/lifan-builds/poe2brain) CLI (`poe2 >= 0.3.3`, run `poe2 bootstrap pob2` once to bootstrap headless PoB2) — or use the prebuilt Docker image `ghcr.io/lifan-builds/poe-bench:latest`
 - Any OpenAI-compatible inference endpoint configured via `OPENAI_BASE_URL` and `OPENAI_API_KEY` (OpenAI, Gemini OpenAI-compat, OpenRouter, LiteLLM, vLLM, etc.)
 
 ### Install & Verify

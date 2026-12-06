@@ -24,7 +24,7 @@ poe2 filter generate \
   --json > "$TMPD/gen.json"
 poe2 filter validate spirit_walker_night.filter --sound-dir sounds --json > "$TMPD/val_night.json"
 
-poe2 wiki regex --slot sw --json > "$TMPD/regex.json"
+poe2 wiki regex --domain waystone --avoid-hazards --include-dangerous --slot sw --max-chars 50 --json > "$TMPD/regex.json"
 
 python3 - <<'PY'
 import json, os
@@ -41,7 +41,9 @@ rx = json.loads((tmp / "regex.json").read_text(encoding="utf-8"))
 wavs = list(Path("sounds").rglob("*.wav"))
 ctx = gen.get("build_context") or {}
 cvd = gen.get("cvd_audit") or {}
-safe = rx["safe_runnable_regex"]
+safe_rx = str(rx["regex"])
+inner = safe_rx[2:-1] if safe_rx.startswith('!"') and safe_rx.endswith('"') else safe_rx
+safe_tokens = [tok for tok in inner.split("|") if tok]
 
 out = {
     "cn_bow": {
@@ -68,10 +70,10 @@ out = {
         "offhand_classes": sorted(ctx.get("offhand_filter_classes") or []),
     },
     "waystone_regex": {
-        "safe_runnable_regex": safe["regex"],
-        "char_length": int(safe["char_length"]),
-        "within_client_limit": bool(safe["within_client_limit"]),
-        "tokens": list(safe["tokens"]),
+        "safe_runnable_regex": safe_rx,
+        "char_length": int(rx["char_length"]),
+        "within_client_limit": bool(rx["within_client_limit"]),
+        "tokens": safe_tokens,
     },
 }
 
