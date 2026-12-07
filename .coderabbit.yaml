@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+enable_free_tier: true
+
+tone_instructions: >
+  Be concise, direct, and rigorous. Focus on benchmark fairness, verifier
+  determinism, sandbox/offline isolation, Docker/harness reliability, and
+  unwired shims — skip style bikeshedding already handled by ruff.
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  review_status: true
+  enable_prompt_for_ai_agents: true
+
+  slop_detection:
+    enabled: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "main"
+
+  path_filters:
+    - "!uv.lock"
+    - "!results/*.json"
+    - "!poe_bench/data/**"
+
+  path_instructions:
+    - path: "poe_bench/**"
+      instructions: |
+        Audit benchmark harness and sandbox invariants (`BENCHMARK_DESIGN.md`):
+        1. Ensure sandbox execution uses bundled offline fixtures/snapshots
+           without leaking ground truth or requiring live network access during
+           grading.
+        2. Verify scoring, verifier error handling, and CLI/export schemas are
+           deterministic — reject silent fallback scores or defensive shims.
+
+    - path: "tasks/**"
+      instructions: |
+        Verify each task verifier is deterministic, checks real PoE2 domain
+        accuracy rather than brittle string formatting, and never leaks
+        answers into agent-visible inputs.
+
+    - path: "tests/**"
+      instructions: |
+        Keep harness tests offline, fast, and isolated from external APIs and
+        Docker runtime side effects.
+
+  tools:
+    ruff:
+      enabled: true
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    hadolint:
+      enabled: true
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "BENCHMARK_DESIGN.md"
+      - "CONTRIBUTING.md"
+  learnings:
+    scope: "local"
+
+chat:
+  auto_reply: true
