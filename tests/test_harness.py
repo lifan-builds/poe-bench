@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 lifan-builds.
+# Copyright (C) 2026 lifan-builds. poe-bench; Section 7 attribution terms in ATTRIBUTION.md.
 """Unit tests for the PoE-Bench harness, task registry, sandbox isolation, scrubbing, and exporters."""
 
 from __future__ import annotations

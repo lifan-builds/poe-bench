@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 lifan-builds.
+# Copyright (C) 2026 lifan-builds. poe-bench; Section 7 attribution terms in ATTRIBUTION.md.
 """Typed schemas for PoE-Bench tasks, trials, trajectories, and leaderboard reports."""
 
 from __future__ import annotations

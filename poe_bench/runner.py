@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 lifan-builds.
+# Copyright (C) 2026 lifan-builds. poe-bench; Section 7 attribution terms in ATTRIBUTION.md.
 """Benchmark orchestration, oracle execution, stuck-mode diagnosis, pass^k, and checkpointing."""
 
 from __future__ import annotations

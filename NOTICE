@@ -1,0 +1,25 @@
+poe-bench (PoE-Bench)
+Copyright (C) 2026 lifan-builds and contributors
+https://github.com/lifan-builds/poe-bench
+
+This repository contains:
+
+1. Benchmark Harness, Tasks, Verifiers, Exporters, and Scripts
+   (poe_bench/, tasks/, tests/, scripts/):
+   Licensed under the GNU General Public License, Version 3 only
+   (SPDX-License-Identifier: GPL-3.0-only), with Section 7 attribution, origin,
+   and non-endorsement terms specified in ATTRIBUTION.md.
+
+   REQUIRED ATTRIBUTION NOTICE (GPL-3.0 Section 7(b)):
+   "Based on poe-bench (PoE-Bench) by lifan-builds (https://github.com/lifan-builds/poe-bench)"
+
+2. Trademarks & Hosted Leaderboard Boundary:
+   "PoE-Bench", "poe-bench", "poe2brain", and "lifan-builds" are trademarks of
+   lifan-builds (see TRADEMARKS.md). The hosted leaderboard UI and web wrapper
+   at https://poe2brain.clifan.com/bench/ are proprietary services operated by
+   lifan-builds and are not licensed under GPL-3.0-only.
+
+3. Third-Party Game Intellectual Property:
+   Path of Exile 2 is a trademark of Grinding Gear Games. PoE-Bench is an
+   independent, offline evaluation suite and is not affiliated with or endorsed
+   by Grinding Gear Games.

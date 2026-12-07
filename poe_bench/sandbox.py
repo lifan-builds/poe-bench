@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 lifan-builds.
+# Copyright (C) 2026 lifan-builds. poe-bench; Section 7 attribution terms in ATTRIBUTION.md.
 """Isolated per-trial workspace, poe2 CLI shim, host-source guard, and Docker backend."""
 
 from __future__ import annotations
