@@ -4,7 +4,7 @@ We welcome both **new model leaderboard submissions** and **new Path of Exile 2 
 
 ## 1. Submitting a Model Evaluation to the Leaderboard
 
-1. Install `poe2brain` (`>=0.3.3`) and `poe-bench` (or use `ghcr.io/lifan-builds/poe-bench:latest`).
+1. Install `poe2brain` (`>=0.4.0`) and `poe-bench` (or use `ghcr.io/lifan-builds/poe-bench:latest`).
 2. Run the standard v1.1.0 hard-core suite (or all 22 tasks) against any OpenAI-compatible endpoint:
    ```bash
    export OPENAI_BASE_URL="https://api.openai.com/v1"   # or OpenRouter / Gemini OpenAI-compat / LiteLLM
