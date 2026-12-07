@@ -21,7 +21,7 @@ ENV POE_BENCH_TASKS_DIR=/opt/poe-bench/tasks
 # Install uv + poe2brain into an isolated venv (/opt/poe2-venv) and symlink poe2 to /usr/local/bin
 RUN pip install --no-cache-dir uv \
     && uv venv /opt/poe2-venv --python 3.12 \
-    && uv pip install --python /opt/poe2-venv/bin/python --no-cache "poe2brain>=0.4.0" pytest \
+    && uv pip install --python /opt/poe2-venv/bin/python --no-cache 'poe2brain>=0.4.0' pytest \
     && ln -sf /opt/poe2-venv/bin/poe2 /usr/local/bin/poe2
 
 # Install poe-bench CLI in editable mode from /opt/poe-bench
