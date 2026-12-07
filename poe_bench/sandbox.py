@@ -66,6 +66,14 @@ def resolve_pob2_dir() -> Path:
     return (Path.home() / ".cache" / "poe2brain" / "pob2").resolve()
 
 
+def resolve_price_snapshot() -> Path:
+    """Locate the pinned offline crafting price snapshot bundled with PoE-Bench."""
+    env_path = os.environ.get("POE2BRAIN_PRICE_SNAPSHOT")
+    if env_path:
+        return Path(env_path).expanduser().resolve()
+    return (Path(__file__).resolve().parent / "data" / "price_snapshot.json").resolve()
+
+
 class TrialSandbox:
     """Isolated per-trial execution environment mirroring Terminal-Bench task isolation."""
 
@@ -87,6 +95,7 @@ class TrialSandbox:
         self.poe2_bin = resolve_poe2_bin(str(poe2_bin) if poe2_bin else None)
         self.poe2_python = resolve_poe2_python(self.poe2_bin)
         self.pob2_dir = resolve_pob2_dir()
+        self.price_snapshot = resolve_price_snapshot()
         self.root = Path(tempfile.mkdtemp(prefix=f"poebench_{task.id}_"))
         self.workspace_dir = self.root / "workspace"
         self.cache_dir = self.root / "poe2_cache"
@@ -126,6 +135,7 @@ class TrialSandbox:
             "PATH": effective_path,
             "POE2BRAIN_CACHE_DIR": str(self.cache_dir),
             "POE2BRAIN_POB2_DIR": str(self.pob2_dir),
+            "POE2BRAIN_PRICE_SNAPSHOT": str(self.price_snapshot),
             "POE2BRAIN_NO_UPDATE_CHECK": "1",
             "POE2BRAIN_NO_AUTO_UPDATE": "1",
             "PYTHONDONTWRITEBYTECODE": "1",

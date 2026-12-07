@@ -73,6 +73,7 @@ def test_sandbox_workspace_confinement_and_isolation_guards(fake_poe2: Path) -> 
         env = sb.build_env()
         assert env["POE2BRAIN_NO_UPDATE_CHECK"] == "1"
         assert env["POE2BRAIN_NO_AUTO_UPDATE"] == "1"
+        assert Path(env["POE2BRAIN_PRICE_SNAPSHOT"]).is_file()
 
 
 def test_sandbox_no_tools_mode_hides_poe2(fake_poe2: Path) -> None:

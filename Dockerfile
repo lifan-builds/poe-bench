@@ -14,6 +14,7 @@ ENV LC_ALL=C.UTF-8
 ENV POE2BRAIN_NO_UPDATE_CHECK=1
 ENV POE2BRAIN_NO_AUTO_UPDATE=1
 ENV POE2BRAIN_POB2_DIR=/root/.cache/poe2brain/pob2
+ENV POE2BRAIN_PRICE_SNAPSHOT=/opt/poe-bench/poe_bench/data/price_snapshot.json
 ENV POE_BENCH_POE2_BIN=/opt/poe2-venv/bin/poe2
 ENV POE_BENCH_TASKS_DIR=/opt/poe-bench/tasks
 
