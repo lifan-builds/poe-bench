@@ -13,6 +13,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from pydantic import ValidationError
+
 from poe_bench.agent import run_agent_loop
 from poe_bench.models import (
     BenchmarkRun,
@@ -305,7 +307,7 @@ def execute_benchmark_matrix(
                 if retry_errors and tr.status == "api_error":
                     continue
                 existing_by_key[(tr.model, tr.task_id, tr.mode, tr.trial_index)] = tr
-        except Exception:
+        except (OSError, ValueError, ValidationError):
             pass
 
     all_models = list(dict.fromkeys([*models, *(k[0] for k in existing_by_key)]))

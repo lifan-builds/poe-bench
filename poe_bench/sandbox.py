@@ -262,7 +262,7 @@ class TrialSandbox:
                 val = int(pid_file.read_text(encoding="utf-8").strip())
                 if val > 1:
                     pids.add(val)
-            except Exception:
+            except (OSError, ValueError):
                 pass
         for name in ("pob2_daemon.tcp.json", "pob2_daemon.json", "daemon.json"):
             meta_file = self.cache_dir / name
@@ -273,7 +273,7 @@ class TrialSandbox:
                         val = data.get(key)
                         if isinstance(val, int) and val > 1:
                             pids.add(val)
-                except Exception:
+                except (OSError, json.JSONDecodeError, ValueError, TypeError, AttributeError):
                     pass
         for pid in pids:
             try:
