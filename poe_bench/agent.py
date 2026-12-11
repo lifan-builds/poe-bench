@@ -243,6 +243,16 @@ def run_agent_loop(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
+    req_model = model
+    reasoning_effort: str | None = None
+    if model.lower().startswith("gpt-"):
+        for eff in ("max", "xhigh", "high", "medium", "low"):
+            if model.lower().endswith(f"-{eff}"):
+                req_model = model[: -(len(eff) + 1)]
+                reasoning_effort = eff
+                break
+        if "127.0.0.1" in url or "localhost" in url:
+            headers["X-Quotaswitch-Auth"] = "oauth"
 
     t0 = time.monotonic()
     llm_wait_sec = 0.0
@@ -264,12 +274,14 @@ def run_agent_loop(
                 break
             turns_used = turn
 
-            payload = {
-                "model": model,
+            payload: dict[str, Any] = {
+                "model": req_model,
                 "messages": messages,
                 "tools": TOOLS_SCHEMA,
                 "tool_choice": "auto",
             }
+            if reasoning_effort:
+                payload["reasoning_effort"] = reasoning_effort
             llm_t0 = time.monotonic()
             resp_data = _post_with_retry(client, url, headers, payload)
             llm_wait_sec += time.monotonic() - llm_t0
