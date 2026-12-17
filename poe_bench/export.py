@@ -14,17 +14,16 @@ from typing import Any
 from poe_bench.models import BenchmarkRun, TaskSpec
 
 _LOCAL_TEMP_RE = re.compile(
-    r"(?:/private)?(?:/var/folders/[^/\s]+/[^/\s]+/T|/tmp)/poebench_[^/\s'\"]+/workspace"
+    r"/(?:private/)?(?:var/folders/[^/\s]+/[^/\s]+/T|tmp)/poebench_[^/\s'\"]+/workspace"
 )
 _LOCAL_HOME_RE = re.compile(r"/(?:Users|home)/[^/\s'\"]+")
 
 
 def _scrub_text(text: str) -> str:
-    if not text:
+    if "/" not in text:
         return text
     out = _LOCAL_TEMP_RE.sub("/workspace", text)
-    out = _LOCAL_HOME_RE.sub("/home/user", out)
-    return out
+    return _LOCAL_HOME_RE.sub("/home/user", out)
 
 
 def scrub_run(run: BenchmarkRun, *, drop_events: bool = False) -> BenchmarkRun:
@@ -50,7 +49,7 @@ def scrub_run(run: BenchmarkRun, *, drop_events: bool = False) -> BenchmarkRun:
                 ev["output_preview"] = _scrub_text(str(ev.get("output_preview") or ""))
                 args = ev.get("arguments")
                 if isinstance(args, dict):
-                    for k, v in list(args.items()):
+                    for k, v in args.items():
                         if isinstance(v, str):
                             args[k] = _scrub_text(v)
 
@@ -99,6 +98,9 @@ def export_harbor_tasks(
             'POE_BENCH_WORKSPACE=/workspace pytest -q /tests/test_outputs.py\n',
             encoding="utf-8",
         )
+        tags = {*task.tags, "poe2", *task.stuck_modes_tested}
+        if task.patch and task.patch != "latest":
+            tags.add(f"patch-{task.patch}")
         toml_lines = [
             'version = "1.0"',
             "",
@@ -108,7 +110,7 @@ def export_harbor_tasks(
             f'author = "{task.author}"',
             f'difficulty = "{task.difficulty}"',
             f'category = "{task.pillar}"',
-            f"tags = {json.dumps(sorted(set([*task.tags, 'poe2', *([f'patch-{task.patch}'] if task.patch and task.patch != 'latest' else []), *task.stuck_modes_tested])))}",
+            f"tags = {json.dumps(sorted(tags))}",
             "",
             "[verifier]",
             f"timeout_sec = {float(task.timeout_sec)}",
@@ -165,11 +167,11 @@ def export_hf_dataset(
 
     split_summaries: list[str] = []
     for split_name, run in sorted(runs.items()):
-        clean = scrub_run(run, drop_events=True)
+        # This allowlist omits every field scrub_run redacts (URLs, free text and events).
         rows = [
             {
                 "split": split_name,
-                "version": clean.version,
+                "version": run.version,
                 "task_id": tr.task_id,
                 "pillar": tr.pillar,
                 "difficulty": tr.difficulty,
@@ -194,7 +196,7 @@ def export_hf_dataset(
                 "primary_failure": tr.diagnostics.primary_failure,
                 "signals": tr.diagnostics.signals,
             }
-            for tr in clean.trials
+            for tr in run.trials
         ]
         (data_dir / f"{split_name}.jsonl").write_text(
             "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n",

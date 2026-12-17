@@ -9,15 +9,9 @@ import os
 import sys
 from pathlib import Path
 
-import httpx
 import typer
 
 from poe_bench import __version__
-from poe_bench.export import export_harbor_tasks, export_hf_dataset, scrub_run, write_run_file
-from poe_bench.models import BenchmarkRun
-from poe_bench.registry import discover_tasks
-from poe_bench.report import render_leaderboard_markdown
-from poe_bench.runner import execute_benchmark_matrix, run_oracle_task
 
 app = typer.Typer(
     name="poe-bench",
@@ -38,6 +32,8 @@ def cmd_list(
     json_out: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
 ) -> None:
     """List all registered benchmark tasks."""
+    from poe_bench.registry import discover_tasks
+
     tasks = discover_tasks(tasks_dir)
     if json_out:
         typer.echo(
@@ -70,6 +66,8 @@ def cmd_models(
     family: str | None = typer.Option(None, "--family", help="Filter prefix (e.g. gemini, gpt, claude)."),
 ) -> None:
     """List callable models from the configured OpenAI-compatible endpoint."""
+    import httpx
+
     if not api_key:
         raise typer.BadParameter("Missing API key: pass --api-key or set OPENAI_API_KEY.")
     resp = httpx.get(
@@ -80,8 +78,8 @@ def cmd_models(
     resp.raise_for_status()
     ids = [m["id"] for m in resp.json().get("data", [])]
     if family:
-        prefixes = [p.strip().lower() for p in family.split(",") if p.strip()]
-        ids = [m for m in ids if any(m.lower().startswith(p) for p in prefixes)]
+        prefixes = tuple(p.strip().lower() for p in family.split(",") if p.strip())
+        ids = [m for m in ids if m.lower().startswith(prefixes)]
     for m in ids:
         typer.echo(m)
 
@@ -96,10 +94,13 @@ def cmd_oracle(
     """Run every task's reference solution/solve.sh and verify 100% pass rate."""
     import concurrent.futures
 
+    from poe_bench.registry import discover_tasks
+    from poe_bench.runner import run_oracle_task
+
     tasks = discover_tasks(tasks_dir, only_ids=task)
     passed = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        futs = {pool.submit(run_oracle_task, spec, poe2_bin): spec for spec in tasks}
+        futs = [pool.submit(run_oracle_task, spec, poe2_bin) for spec in tasks]
         for fut in concurrent.futures.as_completed(futs):
             res = fut.result()
             tag = "PASS" if res.passed else "FAIL"
@@ -152,6 +153,10 @@ def cmd_run(
     poe2_bin: Path | None = typer.Option(None, "--poe2-bin"),
 ) -> None:
     """Run PoE-Bench across one or more models and emit results + leaderboard."""
+    from poe_bench.registry import discover_tasks
+    from poe_bench.report import render_leaderboard_markdown
+    from poe_bench.runner import execute_benchmark_matrix
+
     if not api_key:
         raise typer.BadParameter("Missing API key: pass --api-key or set OPENAI_API_KEY.")
     if mode not in ("with-poe2", "no-tools"):
@@ -208,6 +213,9 @@ def cmd_report(
     out: Path | None = typer.Option(None, "--out", "-o", help="Write Markdown report to file."),
 ) -> None:
     """Render Markdown leaderboard and failure diagnostics from a saved run JSON."""
+    from poe_bench.models import BenchmarkRun
+    from poe_bench.report import render_leaderboard_markdown
+
     run = BenchmarkRun.model_validate_json(run_file.read_text(encoding="utf-8"))
     md = render_leaderboard_markdown(run)
     if out:
@@ -227,42 +235,37 @@ def cmd_merge(
     """Merge multiple BenchmarkRun JSON files (e.g. separate GPT and Gemini family sweeps)."""
     from datetime import UTC, datetime
 
+    from poe_bench.models import BenchmarkRun
+    from poe_bench.report import render_leaderboard_markdown
+
     merged_trials = {}
-    all_models: list[str] = []
-    all_tasks: list[str] = []
+    model_order: dict[str, int] = {}
+    all_tasks: set[str] = set()
     base_url = ""
     for rf in run_files:
         run = BenchmarkRun.model_validate_json(rf.read_text(encoding="utf-8"))
         base_url = base_url or run.base_url
-        for m in run.models:
-            if m not in all_models:
-                all_models.append(m)
-        for tid in run.task_ids:
-            if tid not in all_tasks:
-                all_tasks.append(tid)
+        for model in run.models:
+            model_order.setdefault(model, len(model_order))
+        all_tasks.update(run.task_ids)
         for tr in run.trials:
             merged_trials[(tr.model, tr.task_id, tr.mode, tr.trial_index)] = tr
-            if tr.model not in all_models:
-                all_models.append(tr.model)
-            if tr.task_id not in all_tasks:
-                all_tasks.append(tr.task_id)
+            model_order.setdefault(tr.model, len(model_order))
+            all_tasks.add(tr.task_id)
 
     combined = BenchmarkRun(
         created_at=datetime.now(UTC).isoformat(),
         base_url=base_url,
-        models=all_models,
+        models=list(model_order),
         task_ids=sorted(all_tasks),
-        trials=[
-            merged_trials[k]
-            for k in sorted(
-                merged_trials.keys(),
-                key=lambda x: (all_models.index(x[0]), x[2], x[1], x[3]),
-            )
-        ],
+        trials=sorted(
+            merged_trials.values(),
+            key=lambda t: (model_order[t.model], t.mode, t.task_id, t.trial_index),
+        ),
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(combined.model_dump_json(indent=2), encoding="utf-8")
-    typer.echo(f"Merged {len(combined.trials)} trials across {len(all_models)} models -> {out}")
+    typer.echo(f"Merged {len(combined.trials)} trials across {len(model_order)} models -> {out}")
     if report_out:
         md = render_leaderboard_markdown(combined)
         report_out.parent.mkdir(parents=True, exist_ok=True)
@@ -279,6 +282,8 @@ def cmd_inspect(
     limit: int = typer.Option(25, "--limit", "-n", help="Max trials to print."),
 ) -> None:
     """Inspect failing trajectories, stuck signals, and verifier assertion errors."""
+    from poe_bench.models import BenchmarkRun
+
     run = BenchmarkRun.model_validate_json(run_file.read_text(encoding="utf-8"))
     shown = 0
     for tr in run.trials:
@@ -318,6 +323,9 @@ def cmd_scrub(
     gzip_output: bool = typer.Option(False, "--gzip", help="Write gzip-compressed .json.gz output."),
 ) -> None:
     """Redact local paths and loopback base URLs from a saved run JSON for public release."""
+    from poe_bench.export import scrub_run, write_run_file
+    from poe_bench.models import BenchmarkRun
+
     run = BenchmarkRun.model_validate_json(run_file.read_text(encoding="utf-8"))
     cleaned = scrub_run(run, drop_events=drop_events)
     written = write_run_file(cleaned, out, gzip_output=gzip_output)
@@ -337,6 +345,10 @@ def cmd_export(
     tasks_dir: Path | None = typer.Option(None, "--tasks-dir"),
 ) -> None:
     """Export PoE-Bench tasks and results for Harbor (Terminal-Bench) or Hugging Face Datasets."""
+    from poe_bench.export import export_harbor_tasks, export_hf_dataset
+    from poe_bench.models import BenchmarkRun
+    from poe_bench.registry import discover_tasks
+
     tasks = discover_tasks(tasks_dir)
     if fmt == "harbor":
         dest = export_harbor_tasks(tasks, out, docker_image=docker_image)

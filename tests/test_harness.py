@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import json
 import stat
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from poe_bench.export import export_harbor_tasks, export_hf_dataset, scrub_run
 from poe_bench.models import (
     BenchmarkRun,
     StuckDiagnostics,
+    TaskSpec,
     ToolEvent,
     TrialResult,
     VerifierCheck,
@@ -22,6 +24,11 @@ from poe_bench.registry import discover_tasks
 from poe_bench.report import render_leaderboard_markdown
 from poe_bench.runner import classify_model_family, diagnose_trial
 from poe_bench.sandbox import TrialSandbox
+
+
+@pytest.fixture(scope="module")
+def filter_task() -> TaskSpec:
+    return discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
 
 
 @pytest.fixture()
@@ -50,9 +57,8 @@ def test_all_22_tasks_valid_and_offline() -> None:
         assert " --" not in instr, f"{t.id} instruction.md leaks CLI flag spoiler"
 
 
-def test_sandbox_workspace_confinement_and_isolation_guards(fake_poe2: Path) -> None:
-    task = discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
-    with TrialSandbox(task, poe2_bin=fake_poe2, strict_isolation=True) as sb:
+def test_sandbox_workspace_confinement_and_isolation_guards(fake_poe2: Path, filter_task: TaskSpec) -> None:
+    with TrialSandbox(filter_task, poe2_bin=fake_poe2, strict_isolation=True) as sb:
         assert (sb.workspace_dir / "broken_legacy.filter").is_file()
         assert sb.resolve_workspace_path("broken_legacy.filter").is_file()
         with pytest.raises(PermissionError):
@@ -76,9 +82,8 @@ def test_sandbox_workspace_confinement_and_isolation_guards(fake_poe2: Path) -> 
         assert Path(env["POE2BRAIN_PRICE_SNAPSHOT"]).is_file()
 
 
-def test_sandbox_no_tools_mode_hides_poe2(fake_poe2: Path) -> None:
-    task = discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
-    with TrialSandbox(task, poe2_bin=fake_poe2, enable_poe2=False) as sb:
+def test_sandbox_no_tools_mode_hides_poe2(fake_poe2: Path, filter_task: TaskSpec) -> None:
+    with TrialSandbox(filter_task, poe2_bin=fake_poe2, enable_poe2=False) as sb:
         code, _out, err = sb.run_shell("poe2 --help")
         assert code == 126 and "no-tools" in err
 
@@ -90,9 +95,8 @@ def test_model_family_classification() -> None:
     assert classify_model_family("oracle") == "Oracle"
 
 
-def test_stuck_diagnostics_catches_loops_and_missing_files(fake_poe2: Path) -> None:
-    task = discover_tasks(only_ids=["09-filter-doctor-heal"])[0]
-    with TrialSandbox(task, poe2_bin=fake_poe2) as sb:
+def test_stuck_diagnostics_catches_loops_and_missing_files(fake_poe2: Path, filter_task: TaskSpec) -> None:
+    with TrialSandbox(filter_task, poe2_bin=fake_poe2) as sb:
         events = [
             ToolEvent(
                 turn=1,
@@ -112,7 +116,7 @@ def test_stuck_diagnostics_catches_loops_and_missing_files(fake_poe2: Path) -> N
             ),
         ]
         ver = VerifierResult(passed=False, tests_passed=0, tests_total=3, partial_score=0.0, elapsed_sec=0.5)
-        diag = diagnose_trial(task, sb, "completed", events, ver)
+        diag = diagnose_trial(filter_task, sb, "completed", events, ver)
         assert diag.primary_failure == "missing_deliverable"
         assert "repeated_command_loop" in diag.signals
         assert "cli_flag_confusion" in diag.signals
@@ -191,9 +195,24 @@ def test_render_leaderboard_markdown_with_pass_k_and_tool_lift() -> None:
     assert "gpt-6.2-astra" in md
     assert "gemini-4-neon-high" in md
     assert "Stuck-Mode & Failure Taxonomy" in md
+    assert "Pass^k" not in md
+    assert "| `gemini-4-neon-high` | TO |" in md
+
+    # A passing timeout counts as a pass. Only tasks with all k trials count for Pass^k.
+    run.task_ids.append("02-other")
+    run.trials.append(run.trials[0].model_copy(update={"trial_index": 1, "status": "timeout"}))
+    run.trials.append(
+        run.trials[2].model_copy(
+            update={"task_id": "02-other", "model": "gpt-6.2-astra", "family": "GPT"}
+        )
+    )
+    md = render_leaderboard_markdown(run)
+    assert "**2/3 (66.7%)** | 100.0% (k=2) | 100.0% | 0 | 1 |" in md
+    assert "**0/1 (0.0%)** | — | 0.0% | 0 | 1 |" in md
+    assert "| `gpt-6.2-astra` | 2/2 | TO |" in md
 
 
-def test_scrub_and_exporters(tmp_path: Path) -> None:
+def test_scrub_and_exporters(tmp_path: Path, filter_task: TaskSpec) -> None:
     run = BenchmarkRun(
         created_at="2026-12-03T00:00:00Z",
         base_url="http://127.0.0.1:8000/v1",
@@ -243,12 +262,15 @@ def test_scrub_and_exporters(tmp_path: Path) -> None:
     assert "/Users/alice" not in msg
     assert "/workspace/healed.filter" in msg
 
-    tasks = discover_tasks(only_ids=["09-filter-doctor-heal"])
-    harbor_dir = export_harbor_tasks(tasks, tmp_path / "harbor")
+    assert scrub_run(run).trials[0].events[0].arguments == {"command": "ls /home/user"}
+    assert run.trials[0].events[0].arguments == {"command": "ls /Users/alice"}
+    harbor_dir = export_harbor_tasks([filter_task], tmp_path / "harbor")
     assert (harbor_dir / "09-filter-doctor-heal" / "task.toml").is_file()
     assert (harbor_dir / "09-filter-doctor-heal" / "environment" / "Dockerfile").is_file()
 
-    hf_dir = export_hf_dataset(tasks, {"sample": clean}, tmp_path / "hf")
+    hf_dir = export_hf_dataset([filter_task], {"sample": run}, tmp_path / "hf")
     assert (hf_dir / "data" / "tasks.jsonl").is_file()
-    assert (hf_dir / "data" / "sample.jsonl").is_file()
+    row = json.loads((hf_dir / "data" / "sample.jsonl").read_text(encoding="utf-8"))
+    assert row["task_id"] == filter_task.id and row["tests_total"] == 3
+    assert {"events", "verifier", "base_url", "error", "final_message"}.isdisjoint(row)
     assert (hf_dir / "README.md").is_file()

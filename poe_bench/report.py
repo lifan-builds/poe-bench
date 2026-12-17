@@ -31,82 +31,66 @@ def _subfamily(model: str) -> str:
     return model
 
 
-def _compute_pass_k(trials: list[TrialResult]) -> tuple[int, float]:
-    """Return (k, pass^k_pct) where pass^k measures tasks passed on ALL k trials."""
-    by_task: dict[str, list[TrialResult]] = defaultdict(list)
-    for t in trials:
-        by_task[t.task_id].append(t)
-    max_k = max((len(v) for v in by_task.values()), default=1)
-    if max_k <= 1:
+def _failure_counts(trials: list[TrialResult]) -> Counter[str]:
+    return Counter(
+        t.diagnostics.primary_failure
+        for t in trials
+        if not t.passed and t.diagnostics.primary_failure
+    )
+
+
+def _compute_pass_k(by_task: dict[str, list[TrialResult]]) -> tuple[int, float]:
+    """Count tasks passed on all k trials, considering only tasks with a full set."""
+    k = max(map(len, by_task.values()))
+    if k == 1:
         return 1, 0.0
-    multi = [v for v in by_task.values() if len(v) >= max_k]
-    if not multi:
-        return 1, 0.0
-    all_pass = sum(1 for v in multi if all(x.passed for x in v))
-    return max_k, (all_pass / len(multi) * 100.0)
+    full = [group for group in by_task.values() if len(group) == k]
+    all_pass = sum(all(t.passed for t in group) for group in full)
+    return k, all_pass / len(full) * 100.0
+
+
+class _ModelStats:
+    def __init__(self, trials: list[TrialResult]) -> None:
+        self.model = trials[0].model
+        self.family = trials[0].family
+        self.by_task: dict[str, list[TrialResult]] = defaultdict(list)
+        self.n = len(trials)
+        self.passed = self.timeouts = self.wrong_ans = self.tot_tok = 0
+        for t in trials:
+            self.by_task[t.task_id].append(t)
+            self.tot_tok += t.total_tokens
+            if t.passed:
+                self.passed += 1
+            elif t.status == "timeout":
+                self.timeouts += 1
+            elif t.status == "completed":
+                self.wrong_ans += 1
+
+        finished = self.n - self.timeouts
+        self.pass_pct = self.passed / self.n * 100.0
+        self.cond_pct = self.passed / finished * 100.0 if finished else 0.0
+        self.k_val, self.pass_k_pct = _compute_pass_k(self.by_task)
+        self.partial_pct = _avg([t.partial_score for t in trials]) * 100.0
+        self.avg_turns = _avg([float(t.turns) for t in trials])
+        self.avg_sec = _avg([t.elapsed_sec for t in trials])
+        failures = _failure_counts(trials)
+        self.top_fail = failures.most_common(1)[0][0] if failures else "none"
 
 
 def render_leaderboard_markdown(run: BenchmarkRun) -> str:
     """Render a publication-ready Markdown report with timed, conditional, pass^k, and tool-lift tables."""
     modes_present = sorted({tr.mode for tr in run.trials})
-    primary_trials = [tr for tr in run.trials if tr.mode == "with-poe2"] or list(run.trials)
-
+    primary_trials = [tr for tr in run.trials if tr.mode == "with-poe2"] or run.trials
     by_model: dict[str, list[TrialResult]] = defaultdict(list)
+    by_task: dict[str, list[TrialResult]] = defaultdict(list)
     for tr in primary_trials:
         by_model[tr.model].append(tr)
+        by_task[tr.task_id].append(tr)
 
-    task_ids = run.task_ids or sorted({tr.task_id for tr in primary_trials})
-    has_multi_trial = any(_compute_pass_k(trs)[0] > 1 for trs in by_model.values())
-
-    model_rows = []
-    for model, trials in by_model.items():
-        n = len(trials)
-        passed = sum(1 for t in trials if t.passed)
-        pass_pct = (passed / n * 100.0) if n else 0.0
-        non_timeout = [t for t in trials if not (t.status == "timeout" and not t.passed)]
-        cond_pct = (
-            (sum(1 for t in non_timeout if t.passed) / len(non_timeout) * 100.0)
-            if non_timeout
-            else 0.0
-        )
-        timeouts = sum(1 for t in trials if t.status == "timeout" and not t.passed)
-        wrong_ans = sum(1 for t in trials if not t.passed and t.status == "completed")
-        partial_pct = _avg([t.partial_score for t in trials]) * 100.0
-        avg_turns = _avg([float(t.turns) for t in trials])
-        avg_tools = _avg([float(t.tool_calls) for t in trials])
-        avg_sec = _avg([t.elapsed_sec for t in trials])
-        avg_tool_sec = _avg([t.tool_exec_sec for t in trials])
-        tot_tok = sum(t.total_tokens for t in trials)
-        k_val, pass_k_pct = _compute_pass_k(trials)
-        fail_counts = Counter(
-            t.diagnostics.primary_failure
-            for t in trials
-            if not t.passed and t.diagnostics.primary_failure
-        )
-        top_fail = fail_counts.most_common(1)[0][0] if fail_counts else "none"
-        model_rows.append(
-            {
-                "model": model,
-                "family": trials[0].family if trials else "Other",
-                "n": n,
-                "passed": passed,
-                "pass_pct": pass_pct,
-                "cond_pct": cond_pct,
-                "wrong_ans": wrong_ans,
-                "timeouts": timeouts,
-                "k_val": k_val,
-                "pass_k_pct": pass_k_pct,
-                "partial_pct": partial_pct,
-                "avg_turns": avg_turns,
-                "avg_tools": avg_tools,
-                "avg_sec": avg_sec,
-                "avg_tool_sec": avg_tool_sec,
-                "tot_tok": tot_tok,
-                "top_fail": top_fail,
-            }
-        )
-
-    model_rows.sort(key=lambda r: (-r["pass_pct"], -r["partial_pct"], r["avg_sec"]))
+    task_ids = run.task_ids or sorted(by_task)
+    model_rows = [_ModelStats(trials) for trials in by_model.values()]
+    model_rows.sort(key=lambda r: (-r.pass_pct, -r.partial_pct, r.avg_sec))
+    has_multi_trial = any(r.k_val > 1 for r in model_rows)
 
     lines: list[str] = [
         f"# {run.benchmark} v{run.version} — Model Benchmark Report (PoE2 Patch `{run.patch}`)",
@@ -119,41 +103,28 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
         "",
     ]
 
-    if has_multi_trial:
-        lines.extend(
-            [
-                "| Rank | Model | Family | Pass@1 | Pass^k | Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
-                "| ---: | :--- | :--- | :---: | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |",
-            ]
+    pass_k_header = " Pass^k |" if has_multi_trial else ""
+    pass_k_sep = " :---: |" if has_multi_trial else ""
+    lines.extend(
+        [
+            f"| Rank | Model | Family | Pass@1 |{pass_k_header} Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
+            f"| ---: | :--- | :--- | :---: |{pass_k_sep} :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |",
+        ]
+    )
+    by_family: dict[str, list[_ModelStats]] = defaultdict(list)
+    by_sub: dict[str, list[_ModelStats]] = defaultdict(list)
+    for idx, r in enumerate(model_rows, start=1):
+        by_family[r.family].append(r)
+        by_sub[_subfamily(r.model)].append(r)
+        pass_k_cell = ""
+        if has_multi_trial:
+            pass_k_cell = f" {r.pass_k_pct:.1f}% (k={r.k_val}) |" if r.k_val > 1 else " — |"
+        lines.append(
+            f"| {idx} | `{r.model}` | {r.family} | "
+            f"**{r.passed}/{r.n} ({r.pass_pct:.1f}%)** |{pass_k_cell} "
+            f"{r.cond_pct:.1f}% | {r.wrong_ans} | {r.timeouts} | {r.partial_pct:.1f}% | "
+            f"{r.avg_turns:.1f} | {r.avg_sec:.1f}s | {r.tot_tok:,} | `{r.top_fail}` |"
         )
-        for idx, r in enumerate(model_rows, start=1):
-            pk_str = f"{r['pass_k_pct']:.1f}% (k={r['k_val']})" if r["k_val"] > 1 else "—"
-            lines.append(
-                f"| {idx} | `{r['model']}` | {r['family']} | "
-                f"**{r['passed']}/{r['n']} ({r['pass_pct']:.1f}%)** | {pk_str} | "
-                f"{r['cond_pct']:.1f}% | {r['wrong_ans']} | {r['timeouts']} | {r['partial_pct']:.1f}% | "
-                f"{r['avg_turns']:.1f} | {r['avg_sec']:.1f}s | {r['tot_tok']:,} | `{r['top_fail']}` |"
-            )
-    else:
-        lines.extend(
-            [
-                "| Rank | Model | Family | Pass@1 | Cond. Pass (No-TO) | Wrong | Timeouts | Partial | Avg Turns | Avg Time | Total Tokens | Top Failure |",
-                "| ---: | :--- | :--- | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: | :--- |",
-            ]
-        )
-        for idx, r in enumerate(model_rows, start=1):
-            lines.append(
-                f"| {idx} | `{r['model']}` | {r['family']} | "
-                f"**{r['passed']}/{r['n']} ({r['pass_pct']:.1f}%)** | "
-                f"{r['cond_pct']:.1f}% | {r['wrong_ans']} | {r['timeouts']} | {r['partial_pct']:.1f}% | "
-                f"{r['avg_turns']:.1f} | {r['avg_sec']:.1f}s | "
-                f"{r['tot_tok']:,} | `{r['top_fail']}` |"
-            )
-
-    # Family Summary
-    by_family: dict[str, list[dict]] = defaultdict(list)
-    for r in model_rows:
-        by_family[r["family"]].append(r)
 
     lines.extend(
         [
@@ -167,18 +138,14 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
     for fam, rows in sorted(by_family.items()):
         best = rows[0]
         lines.append(
-            f"| **{fam}** | {len(rows)} | `{best['model']}` ({best['pass_pct']:.1f}%) | "
-            f"{_avg([r['pass_pct'] for r in rows]):.1f}% | "
-            f"{_avg([r['cond_pct'] for r in rows]):.1f}% | "
-            f"{_avg([r['partial_pct'] for r in rows]):.1f}% | "
-            f"{_avg([r['avg_sec'] for r in rows]):.1f}s |"
+            f"| **{fam}** | {len(rows)} | `{best.model}` ({best.pass_pct:.1f}%) | "
+            f"{_avg([r.pass_pct for r in rows]):.1f}% | "
+            f"{_avg([r.cond_pct for r in rows]):.1f}% | "
+            f"{_avg([r.partial_pct for r in rows]):.1f}% | "
+            f"{_avg([r.avg_sec for r in rows]):.1f}s |"
         )
 
     # Sub-family / Tier Breakdown
-    by_sub: dict[str, list[dict]] = defaultdict(list)
-    for r in model_rows:
-        by_sub[_subfamily(r["model"])].append(r)
-
     if len(by_sub) > len(by_family):
         lines.extend(
             [
@@ -192,18 +159,18 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
         sub_order = sorted(
             by_sub.items(),
             key=lambda kv: (
-                -_avg([r["pass_pct"] for r in kv[1]]),
-                -_avg([r["partial_pct"] for r in kv[1]]),
+                -_avg([r.pass_pct for r in kv[1]]),
+                -_avg([r.partial_pct for r in kv[1]]),
             ),
         )
         for sub, rows in sub_order:
             best = rows[0]
             lines.append(
-                f"| **{sub}** | {len(rows)} | `{best['model']}` ({best['pass_pct']:.1f}%) | "
-                f"{_avg([r['pass_pct'] for r in rows]):.1f}% | "
-                f"{_avg([r['cond_pct'] for r in rows]):.1f}% | "
-                f"{_avg([r['avg_turns'] for r in rows]):.1f} | "
-                f"{_avg([r['avg_sec'] for r in rows]):.1f}s |"
+                f"| **{sub}** | {len(rows)} | `{best.model}` ({best.pass_pct:.1f}%) | "
+                f"{_avg([r.pass_pct for r in rows]):.1f}% | "
+                f"{_avg([r.cond_pct for r in rows]):.1f}% | "
+                f"{_avg([r.avg_turns for r in rows]):.1f} | "
+                f"{_avg([r.avg_sec for r in rows]):.1f}s |"
             )
 
     # Tool-Lift Section (when both no-tools and with-poe2 are present)
@@ -241,10 +208,6 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
             )
 
     # Task Difficulty & Discrimination Table
-    by_task: dict[str, list[TrialResult]] = defaultdict(list)
-    for tr in primary_trials:
-        by_task[tr.task_id].append(tr)
-
     sec_num = 4 if no_tools_trials else 3
     lines.extend(
         [
@@ -261,11 +224,7 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
             continue
         p = sum(1 for t in trs if t.passed)
         n = len(trs)
-        fails = Counter(
-            t.diagnostics.primary_failure
-            for t in trs
-            if not t.passed and t.diagnostics.primary_failure
-        )
+        fails = _failure_counts(trs)
         common_fail = fails.most_common(1)[0][0] if fails else "none"
         lines.append(
             f"| `{tid}` | {trs[0].pillar} | `{trs[0].difficulty}` | "
@@ -280,17 +239,14 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
     sep = "| :--- | " + " | ".join(":---:" for _ in short_ids) + " |"
     lines.extend([header, sep])
 
-    lookup: dict[tuple[str, str], list[TrialResult]] = defaultdict(list)
-    for tr in primary_trials:
-        lookup[(tr.model, tr.task_id)].append(tr)
     for r in model_rows:
         cells = []
         for tid in matrix_task_ids:
-            trs = lookup.get((r["model"], tid), [])
-            if not trs:
+            cell_trials = r.by_task.get(tid)
+            if not cell_trials:
                 cells.append("—")
-            elif len(trs) == 1:
-                tr = trs[0]
+            elif len(cell_trials) == 1:
+                tr = cell_trials[0]
                 if tr.passed:
                     cells.append("PASS")
                 elif tr.status == "api_error":
@@ -300,16 +256,12 @@ def render_leaderboard_markdown(run: BenchmarkRun) -> str:
                 else:
                     cells.append(f"{tr.tests_passed}/{tr.tests_total}")
             else:
-                p = sum(1 for x in trs if x.passed)
-                cells.append(f"{p}/{len(trs)}")
-        lines.append(f"| `{r['model']}` | " + " | ".join(cells) + " |")
+                p = sum(1 for x in cell_trials if x.passed)
+                cells.append(f"{p}/{len(cell_trials)}")
+        lines.append(f"| `{r.model}` | " + " | ".join(cells) + " |")
 
     # Failure Taxonomy Breakdown
-    fail_all = Counter(
-        tr.diagnostics.primary_failure
-        for tr in primary_trials
-        if not tr.passed and tr.diagnostics.primary_failure
-    )
+    fail_all = _failure_counts(primary_trials)
     if fail_all:
         total_fails = sum(fail_all.values())
         lines.extend(

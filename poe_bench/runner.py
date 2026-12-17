@@ -7,15 +7,11 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import re
-import threading
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from pydantic import ValidationError
-
-from poe_bench.agent import run_agent_loop
 from poe_bench.models import (
     BenchmarkRun,
     EvalMode,
@@ -58,34 +54,33 @@ def diagnose_trial(
     command_errors = 0
     poe2_calls = 0
     help_calls = 0
-    seen_failed_cmds: dict[str, int] = {}
+    seen_failed_cmds: set[str] = set()
     repeated_commands = 0
     poe2_flag_errors = 0
 
     for ev in events:
-        if ev.tool == "run_command":
-            cmd = str(ev.arguments.get("command") or "").strip()
-            norm_cmd = re.sub(r"\s+", " ", cmd)
-            if re.search(r"\bpoe2\b", norm_cmd):
-                poe2_calls += 1
-            if "--help" in norm_cmd or " -h" in norm_cmd:
-                help_calls += 1
-            if ev.is_error or (ev.exit_code is not None and ev.exit_code != 0):
-                command_errors += 1
-                seen_failed_cmds[norm_cmd] = seen_failed_cmds.get(norm_cmd, 0) + 1
-                if seen_failed_cmds[norm_cmd] >= 2:
-                    repeated_commands += 1
-                if re.search(r"\bpoe2\b", norm_cmd) and any(
-                    tok in ev.output_preview.lower()
-                    for tok in (
-                        "no such option",
-                        "no such command",
-                        "usage:",
-                        "invalid value",
-                        "missing option",
-                    )
-                ):
-                    poe2_flag_errors += 1
+        if ev.tool != "run_command":
+            continue
+        cmd = str(ev.arguments.get("command") or "").strip()
+        norm_cmd = re.sub(r"\s+", " ", cmd)
+        is_poe2 = re.search(r"\bpoe2\b", norm_cmd) is not None
+        if is_poe2:
+            poe2_calls += 1
+        if "--help" in norm_cmd or " -h" in norm_cmd:
+            help_calls += 1
+        if not ev.is_error and ev.exit_code in (None, 0):
+            continue
+        command_errors += 1
+        if norm_cmd in seen_failed_cmds:
+            repeated_commands += 1
+        seen_failed_cmds.add(norm_cmd)
+        if is_poe2:
+            preview = ev.output_preview.lower()
+            if any(
+                token in preview
+                for token in ("no such option", "no such command", "usage:", "invalid value", "missing option")
+            ):
+                poe2_flag_errors += 1
 
     missing_deliverables: list[str] = []
     invalid_json_deliverables: list[str] = []
@@ -99,12 +94,13 @@ def diagnose_trial(
             except Exception:
                 invalid_json_deliverables.append(rel)
 
-    if status == "timeout":
-        signals.append("timeout")
-    if status == "max_turns":
-        signals.append("max_turns_exhausted")
-    if status == "api_error":
-        signals.append("api_error")
+    status_failure = {
+        "timeout": "timeout",
+        "max_turns": "max_turns_exhausted",
+        "api_error": "api_error",
+    }.get(status)
+    if status_failure:
+        signals.append(status_failure)
     if repeated_commands > 0:
         signals.append("repeated_command_loop")
     if poe2_flag_errors >= 2:
@@ -119,12 +115,8 @@ def diagnose_trial(
     passed = bool(verifier and verifier.passed)
     primary_failure: str | None = None
     if not passed:
-        if status == "api_error":
-            primary_failure = "api_error"
-        elif status == "timeout":
-            primary_failure = "timeout"
-        elif status == "max_turns":
-            primary_failure = "max_turns_exhausted"
+        if status_failure:
+            primary_failure = status_failure
         elif missing_deliverables:
             primary_failure = "missing_deliverable"
         elif invalid_json_deliverables:
@@ -210,6 +202,8 @@ def run_model_task(
     request_timeout_sec: float = 150.0,
 ) -> TrialResult:
     """Execute one (model, task, mode, trial_index) run in an isolated sandbox."""
+    from poe_bench.agent import run_agent_loop
+
     with TrialSandbox(
         task,
         poe2_bin=poe2_bin,
@@ -307,11 +301,11 @@ def execute_benchmark_matrix(
                 if retry_errors and tr.status == "api_error":
                     continue
                 existing_by_key[(tr.model, tr.task_id, tr.mode, tr.trial_index)] = tr
-        except (OSError, ValueError, ValidationError):
+        except (OSError, ValueError):
             pass
 
     all_models = list(dict.fromkeys([*models, *(k[0] for k in existing_by_key)]))
-    all_task_ids = sorted(set([t.id for t in tasks] + [k[1] for k in existing_by_key]))
+    all_task_ids = sorted({t.id for t in tasks} | {k[1] for k in existing_by_key})
     run = BenchmarkRun(
         created_at=datetime.now(UTC).isoformat(),
         base_url=base_url,
@@ -332,44 +326,38 @@ def execute_benchmark_matrix(
         _save_run_atomic(run, out_path)
         return run
 
-    lock = threading.Lock()
-
-    def _worker(model_id: str, spec: TaskSpec, ti: int) -> TrialResult:
-        return run_model_task(
-            spec,
-            model=model_id,
-            base_url=base_url,
-            api_key=api_key,
-            mode=mode,
-            trial_index=ti,
-            timeout_scale=timeout_scale,
-            backend=backend,
-            docker_image=docker_image,
-            poe2_bin=poe2_bin,
-            max_turns=max_turns,
-            timeout_sec=timeout_sec,
-            request_timeout_sec=request_timeout_sec,
-        )
-
+    model_order = {model: i for i, model in enumerate(all_models)}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        fut_map = {pool.submit(_worker, m, t, ti): (m, t, ti) for m, t, ti in jobs}
-        for fut in concurrent.futures.as_completed(fut_map):
+        futures = [
+            pool.submit(
+                run_model_task,
+                spec,
+                model=model,
+                base_url=base_url,
+                api_key=api_key,
+                mode=mode,
+                trial_index=ti,
+                timeout_scale=timeout_scale,
+                backend=backend,
+                docker_image=docker_image,
+                poe2_bin=poe2_bin,
+                max_turns=max_turns,
+                timeout_sec=timeout_sec,
+                request_timeout_sec=request_timeout_sec,
+            )
+            for model, spec, ti in jobs
+        ]
+        for fut in concurrent.futures.as_completed(futures):
             res = fut.result()
-            with lock:
-                existing_by_key[(res.model, res.task_id, res.mode, res.trial_index)] = res
-                run.trials = [
-                    existing_by_key[k]
-                    for k in sorted(
-                        existing_by_key.keys(),
-                        key=lambda x: (
-                            all_models.index(x[0]) if x[0] in all_models else 999,
-                            x[2],
-                            x[1],
-                            x[3],
-                        ),
-                    )
-                ]
-                _save_run_atomic(run, out_path)
+            existing_by_key[(res.model, res.task_id, res.mode, res.trial_index)] = res
+            run.trials = [
+                existing_by_key[key]
+                for key in sorted(
+                    existing_by_key,
+                    key=lambda k: (model_order.get(k[0], 999), k[2], k[1], k[3]),
+                )
+            ]
+            _save_run_atomic(run, out_path)
             if on_trial_done is not None:
                 on_trial_done(res)
 

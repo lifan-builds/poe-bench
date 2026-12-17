@@ -49,12 +49,10 @@ def resolve_poe2_bin(explicit: str | None = None) -> Path:
 
 def resolve_poe2_python(poe2_bin: Path) -> Path:
     """Locate the Python interpreter belonging to the poe2brain installation (preserving venv symlink)."""
-    sibling_py = poe2_bin.parent / "python"
-    if sibling_py.is_file() and os.access(sibling_py, os.X_OK):
-        return Path(os.path.abspath(sibling_py))
-    sibling_py3 = poe2_bin.parent / "python3"
-    if sibling_py3.is_file() and os.access(sibling_py3, os.X_OK):
-        return Path(os.path.abspath(sibling_py3))
+    for name in ("python", "python3"):
+        interpreter = poe2_bin.parent / name
+        if interpreter.is_file() and os.access(interpreter, os.X_OK):
+            return Path(os.path.abspath(interpreter))
     return Path(shutil.which("python3") or "python3")
 
 
@@ -185,14 +183,41 @@ class TrialSandbox:
             if violation:
                 return 126, "", violation
 
-        if self.backend == "docker" and not bypass_isolation:
-            return self._run_docker_shell(command, timeout_sec=timeout_sec)
-
+        docker = self.backend == "docker" and not bypass_isolation
+        if docker:
+            docker_bin = shutil.which("docker")
+            if not docker_bin:
+                return 127, "", "ERROR: `docker` executable not found on PATH for --backend docker."
+            cmd = [
+                docker_bin,
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "-v",
+                f"{self.workspace_dir}:/workspace:rw",
+                "-v",
+                f"{self.cache_dir}:/tmp/poe2_cache:rw",
+                "-e",
+                "POE2BRAIN_CACHE_DIR=/tmp/poe2_cache",
+                "-e",
+                "POE2BRAIN_NO_UPDATE_CHECK=1",
+                "-e",
+                "POE2BRAIN_NO_AUTO_UPDATE=1",
+                "-w",
+                "/workspace",
+                self.docker_image,
+                "bash",
+                "-lc",
+                command,
+            ]
+        else:
+            cmd = ["bash", "-lc", command]
         try:
             proc = subprocess.run(
-                ["bash", "-lc", command],
-                cwd=str(self.workspace_dir),
-                env=self.build_env(include_verifier_vars=False),
+                cmd,
+                cwd=None if docker else str(self.workspace_dir),
+                env=None if docker else self.build_env(),
                 text=True,
                 capture_output=True,
                 timeout=timeout_sec,
@@ -209,50 +234,8 @@ class TrialSandbox:
                 if isinstance(exc.stderr, bytes)
                 else (exc.stderr or "")
             )
-            return -1, out, f"{err}\n[COMMAND TIMED OUT after {timeout_sec}s]".strip()
-
-    def _run_docker_shell(self, command: str, timeout_sec: int = 90) -> tuple[int, str, str]:
-        docker_bin = shutil.which("docker")
-        if not docker_bin:
-            return 127, "", "ERROR: `docker` executable not found on PATH for --backend docker."
-        cmd = [
-            docker_bin,
-            "run",
-            "--rm",
-            "--network",
-            "none",
-            "-v",
-            f"{self.workspace_dir}:/workspace:rw",
-            "-v",
-            f"{self.cache_dir}:/tmp/poe2_cache:rw",
-            "-e",
-            "POE2BRAIN_CACHE_DIR=/tmp/poe2_cache",
-            "-e",
-            "POE2BRAIN_NO_UPDATE_CHECK=1",
-            "-e",
-            "POE2BRAIN_NO_AUTO_UPDATE=1",
-            "-w",
-            "/workspace",
-            self.docker_image,
-            "bash",
-            "-lc",
-            command,
-        ]
-        try:
-            proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout_sec)
-            return proc.returncode, proc.stdout, proc.stderr
-        except subprocess.TimeoutExpired as exc:
-            out = (
-                exc.stdout.decode("utf-8", errors="replace")
-                if isinstance(exc.stdout, bytes)
-                else (exc.stdout or "")
-            )
-            err = (
-                exc.stderr.decode("utf-8", errors="replace")
-                if isinstance(exc.stderr, bytes)
-                else (exc.stderr or "")
-            )
-            return -1, out, f"{err}\n[DOCKER COMMAND TIMED OUT after {timeout_sec}s]".strip()
+            label = "DOCKER COMMAND" if docker else "COMMAND"
+            return -1, out, f"{err}\n[{label} TIMED OUT after {timeout_sec}s]".strip()
 
     def _terminate_trial_daemons(self) -> None:
         """Cleanly reap any PoB2 socket daemon / LuaJIT process spawned for this trial's cache."""

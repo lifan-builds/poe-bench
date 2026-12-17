@@ -245,9 +245,10 @@ def run_agent_loop(
     }
     req_model = model
     reasoning_effort: str | None = None
-    if model.lower().startswith("gpt-"):
+    model_lower = model.lower()
+    if model_lower.startswith("gpt-"):
         for eff in ("max", "xhigh", "high", "medium", "low"):
-            if model.lower().endswith(f"-{eff}"):
+            if model_lower.endswith(f"-{eff}"):
                 req_model = model[: -(len(eff) + 1)]
                 reasoning_effort = eff
                 break
@@ -403,26 +404,20 @@ def _post_with_retry(
 ) -> dict[str, Any] | str:
     last_err = ""
     for attempt in range(1, max_attempts + 1):
+        delay = 2.0 * attempt
         try:
             resp = client.post(url, headers=headers, json=payload)
             if resp.status_code == 200:
                 return resp.json()
             body = resp.text[:400]
             last_err = f"HTTP {resp.status_code}: {body}"
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts:
-                time.sleep(min(2.0 * attempt, 8.0))
-                continue
-            return last_err
+            if resp.status_code not in (429, 500, 502, 503, 504):
+                return last_err
+            delay = min(delay, 8.0)
         except httpx.TimeoutException as exc:
             last_err = f"Request timeout: {exc}"
-            if attempt < max_attempts:
-                time.sleep(2.0 * attempt)
-                continue
-            return last_err
         except Exception as exc:
             last_err = f"HTTP error: {exc}"
-            if attempt < max_attempts:
-                time.sleep(2.0 * attempt)
-                continue
-            return last_err
+        if attempt < max_attempts:
+            time.sleep(delay)
     return last_err
