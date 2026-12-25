@@ -407,17 +407,26 @@ def _post_with_retry(
         delay = 2.0 * attempt
         try:
             resp = client.post(url, headers=headers, json=payload)
+        except (httpx.UnsupportedProtocol, httpx.LocalProtocolError):
+            raise
+        except httpx.TimeoutException as exc:
+            last_err = f"Request timeout: {exc}"
+        except httpx.TransportError as exc:
+            last_err = f"HTTP transport error: {exc}"
+        else:
             if resp.status_code == 200:
-                return resp.json()
+                try:
+                    data = resp.json()
+                except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                    return f"Invalid JSON response (HTTP 200): {exc}: {resp.text[:400]}"
+                if not isinstance(data, dict):
+                    return f"Unexpected JSON response type (HTTP 200): {type(data).__name__}"
+                return data
             body = resp.text[:400]
             last_err = f"HTTP {resp.status_code}: {body}"
             if resp.status_code not in (429, 500, 502, 503, 504):
                 return last_err
             delay = min(delay, 8.0)
-        except httpx.TimeoutException as exc:
-            last_err = f"Request timeout: {exc}"
-        except Exception as exc:
-            last_err = f"HTTP error: {exc}"
         if attempt < max_attempts:
             time.sleep(delay)
     return last_err

@@ -5,11 +5,15 @@
 from __future__ import annotations
 
 import json
+import re
 import stat
 from pathlib import Path
 
+import httpx
 import pytest
 
+from poe_bench import agent as agent_mod
+from poe_bench import runner as runner_mod
 from poe_bench.export import export_harbor_tasks, export_hf_dataset, scrub_run
 from poe_bench.models import (
     BenchmarkRun,
@@ -22,7 +26,7 @@ from poe_bench.models import (
 )
 from poe_bench.registry import discover_tasks
 from poe_bench.report import render_leaderboard_markdown
-from poe_bench.runner import classify_model_family, diagnose_trial
+from poe_bench.runner import classify_model_family, diagnose_trial, execute_benchmark_matrix
 from poe_bench.sandbox import TrialSandbox
 
 
@@ -274,3 +278,288 @@ def test_scrub_and_exporters(tmp_path: Path, filter_task: TaskSpec) -> None:
     assert row["task_id"] == filter_task.id and row["tests_total"] == 3
     assert {"events", "verifier", "base_url", "error", "final_message"}.isdisjoint(row)
     assert (hf_dir / "README.md").is_file()
+
+
+def test_diagnose_trial_json_errors_vs_io_and_grader_bugs(
+    fake_poe2: Path,
+    filter_task: TaskSpec,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    json_task = filter_task.model_copy(update={"deliverables": ["report.json"]})
+    ver_fail = VerifierResult(passed=False, tests_passed=0, tests_total=1, partial_score=0.0, elapsed_sec=0.1)
+
+    with TrialSandbox(json_task, poe2_bin=fake_poe2) as sb:
+        out_file = sb.workspace_dir / "report.json"
+
+        # Malformed JSON is classified as invalid_json_or_schema.
+        out_file.write_text("{not valid json", encoding="utf-8")
+        diag = diagnose_trial(json_task, sb, "completed", [], ver_fail)
+        assert diag.primary_failure == "invalid_json_or_schema"
+        assert "invalid_json_or_schema" in diag.signals
+
+        # Invalid UTF-8 bytes are also classified as invalid_json_or_schema.
+        out_file.write_bytes(b"\xff\xfe\x00")
+        diag = diagnose_trial(json_task, sb, "completed", [], ver_fail)
+        assert diag.primary_failure == "invalid_json_or_schema"
+        assert "invalid_json_or_schema" in diag.signals
+
+        # Valid JSON does not trigger invalid_json_or_schema.
+        out_file.write_text('{"ok": true}', encoding="utf-8")
+        diag = diagnose_trial(json_task, sb, "completed", [], ver_fail)
+        assert "invalid_json_or_schema" not in diag.signals
+
+        # I/O failures propagate instead of being mis-scored as invalid model JSON.
+        orig_read_text = Path.read_text
+
+        def _fail_io(self: Path, *args: object, **kwargs: object) -> str:
+            if self == out_file:
+                raise PermissionError(13, "Permission denied", str(self))
+            return orig_read_text(self, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "read_text", _fail_io)
+        with pytest.raises(PermissionError):
+            diagnose_trial(json_task, sb, "completed", [], ver_fail)
+        monkeypatch.setattr(Path, "read_text", orig_read_text)
+
+        # Grader bugs propagate instead of being mis-scored as invalid model JSON.
+        def _grader_bug(_s: str) -> object:
+            raise RuntimeError("grader json hook bug")
+
+        monkeypatch.setattr(runner_mod.json, "loads", _grader_bug)
+        with pytest.raises(RuntimeError, match="grader json hook bug"):
+            diagnose_trial(json_task, sb, "completed", [], ver_fail)
+
+
+def test_execute_benchmark_matrix_resume_checkpoint_integrity(
+    tmp_path: Path,
+    filter_task: TaskSpec,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[tuple[str, str, int]] = []
+
+    def _fake_run_model_task(
+        task: TaskSpec,
+        *,
+        model: str,
+        trial_index: int = 1,
+        **kwargs: object,
+    ) -> TrialResult:
+        calls.append((model, task.id, trial_index))
+        return TrialResult(
+            task_id=task.id,
+            pillar=task.pillar,
+            difficulty=task.difficulty,
+            model=model,
+            family="GPT",
+            mode="with-poe2",
+            trial_index=trial_index,
+            status="completed",
+            passed=True,
+            tests_passed=3,
+            tests_total=3,
+            partial_score=1.0,
+            turns=1,
+            tool_calls=1,
+            elapsed_sec=0.1,
+        )
+
+    monkeypatch.setattr(runner_mod, "run_model_task", _fake_run_model_task)
+
+    # 1. Missing checkpoint initializes cleanly for a fresh run.
+    fresh_out = tmp_path / "fresh.json"
+    run = execute_benchmark_matrix(
+        [filter_task],
+        ["gpt-test"],
+        base_url="http://127.0.0.1:9999/v1",
+        api_key="sk-test",
+        out_path=fresh_out,
+        resume=True,
+    )
+    assert len(calls) == 1
+    assert len(run.trials) == 1
+    assert fresh_out.is_file()
+
+    # 2. Valid checkpoint reuses completed trial without re-running it.
+    calls.clear()
+    resumed = execute_benchmark_matrix(
+        [filter_task],
+        ["gpt-test"],
+        base_url="http://127.0.0.1:9999/v1",
+        api_key="sk-test",
+        out_path=fresh_out,
+        resume=True,
+    )
+    assert calls == []
+    assert len(resumed.trials) == 1
+
+    # 3. Corrupt JSON checkpoint fails fast without running trials or overwriting file.
+    corrupt_out = tmp_path / "corrupt.json"
+    corrupt_payload = '{"created_at": "2026-01-01", truncated'
+    corrupt_out.write_text(corrupt_payload, encoding="utf-8")
+    calls.clear()
+    with pytest.raises(ValueError, match=re.escape(str(corrupt_out))):
+        execute_benchmark_matrix(
+            [filter_task],
+            ["gpt-test"],
+            base_url="http://127.0.0.1:9999/v1",
+            api_key="sk-test",
+            out_path=corrupt_out,
+            resume=True,
+        )
+    assert calls == []
+    assert corrupt_out.read_text(encoding="utf-8") == corrupt_payload
+
+    # 3b. Invalid UTF-8 checkpoint fails fast without overwriting file.
+    bad_utf8_out = tmp_path / "bad_utf8.json"
+    bad_utf8_bytes = b"\xff\xfe\x00corrupt"
+    bad_utf8_out.write_bytes(bad_utf8_bytes)
+    calls.clear()
+    with pytest.raises(ValueError, match=re.escape(str(bad_utf8_out))):
+        execute_benchmark_matrix(
+            [filter_task],
+            ["gpt-test"],
+            base_url="http://127.0.0.1:9999/v1",
+            api_key="sk-test",
+            out_path=bad_utf8_out,
+            resume=True,
+        )
+    assert calls == []
+    assert bad_utf8_out.read_bytes() == bad_utf8_bytes
+
+    # 4. Schema-invalid checkpoint also fails fast and preserves the prior file.
+    bad_schema_out = tmp_path / "bad_schema.json"
+    bad_schema_payload = '{"unexpected": true}'
+    bad_schema_out.write_text(bad_schema_payload, encoding="utf-8")
+    calls.clear()
+    with pytest.raises(ValueError, match=re.escape(str(bad_schema_out))):
+        execute_benchmark_matrix(
+            [filter_task],
+            ["gpt-test"],
+            base_url="http://127.0.0.1:9999/v1",
+            api_key="sk-test",
+            out_path=bad_schema_out,
+            resume=True,
+        )
+    assert calls == []
+    assert bad_schema_out.read_text(encoding="utf-8") == bad_schema_payload
+
+    # 5. Unreadable checkpoint fails fast without running trials or overwriting file.
+    unreadable_out = tmp_path / "unreadable.json"
+    unreadable_out.write_text("keep-me", encoding="utf-8")
+    orig_read_text = Path.read_text
+
+    def _fail_unreadable(self: Path, *args: object, **kwargs: object) -> str:
+        if self == unreadable_out:
+            raise PermissionError(13, "Permission denied", str(self))
+        return orig_read_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", _fail_unreadable)
+    calls.clear()
+    with pytest.raises(PermissionError):
+        execute_benchmark_matrix(
+            [filter_task],
+            ["gpt-test"],
+            base_url="http://127.0.0.1:9999/v1",
+            api_key="sk-test",
+            out_path=unreadable_out,
+            resume=True,
+        )
+    monkeypatch.setattr(Path, "read_text", orig_read_text)
+    assert calls == []
+    assert unreadable_out.read_text(encoding="utf-8") == "keep-me"
+
+    # 6. Explicit resume=False (--no-resume) starts fresh and overwrites atomically.
+    calls.clear()
+    overwritten = execute_benchmark_matrix(
+        [filter_task],
+        ["gpt-test"],
+        base_url="http://127.0.0.1:9999/v1",
+        api_key="sk-test",
+        out_path=corrupt_out,
+        resume=False,
+    )
+    assert len(calls) == 1
+    assert len(overwritten.trials) == 1
+    assert BenchmarkRun.model_validate_json(corrupt_out.read_text(encoding="utf-8")).trials
+
+
+def test_post_with_retry_boundaries(monkeypatch: pytest.MonkeyPatch) -> None:
+    sleeps: list[float] = []
+    monkeypatch.setattr(agent_mod.time, "sleep", sleeps.append)
+
+    class _FakeClient:
+        def __init__(self, outcomes: list[object]) -> None:
+            self._outcomes = list(outcomes)
+            self.calls = 0
+
+        def post(self, url: str, *, headers: dict[str, str], json: dict[str, object]) -> object:
+            self.calls += 1
+            outcome = self._outcomes.pop(0)
+            if isinstance(outcome, BaseException):
+                raise outcome
+            return outcome
+
+    # 1. HTTP 200 with malformed JSON does NOT retry billed POST.
+    bad_json_resp = httpx.Response(200, content=b"not-json")
+    client = _FakeClient([bad_json_resp])
+    res = agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert isinstance(res, str) and "Invalid JSON response (HTTP 200)" in res
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 1b. HTTP 200 with non-dict JSON does NOT retry billed POST.
+    client = _FakeClient([httpx.Response(200, json=["not", "an", "object"])])
+    res = agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert isinstance(res, str) and "Unexpected JSON response type (HTTP 200)" in res
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 2. Unexpected local exception after HTTP 200 propagates immediately without retry.
+    class _BuggyResponse:
+        status_code = 200
+        text = ""
+
+        def json(self) -> dict[str, object]:
+            raise RuntimeError("local decoder bug")
+
+    client = _FakeClient([_BuggyResponse()])
+    with pytest.raises(RuntimeError, match="local decoder bug"):
+        agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 3. Unexpected local exception in client.post propagates immediately without retry.
+    client = _FakeClient([TypeError("unserializable payload")])
+    with pytest.raises(TypeError, match="unserializable payload"):
+        agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 3b. Deterministic local protocol/URL errors propagate immediately without retry.
+    client = _FakeClient([httpx.UnsupportedProtocol("bad scheme")])
+    with pytest.raises(httpx.UnsupportedProtocol, match="bad scheme"):
+        agent_mod._post_with_retry(client, "ftp://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 4. Non-retryable HTTP 400 returns immediately without retry.
+    client = _FakeClient([httpx.Response(400, text="bad request")])
+    res = agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert res == "HTTP 400: bad request"
+    assert client.calls == 1
+    assert sleeps == []
+
+    # 5. Transient transport error, timeout, and 503 still retry and succeed on 200.
+    ok_resp = httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+    client = _FakeClient(
+        [
+            httpx.ConnectError("connection reset"),
+            httpx.ReadTimeout("timed out"),
+            httpx.Response(503, text="overloaded"),
+            ok_resp,
+        ]
+    )
+    res = agent_mod._post_with_retry(client, "https://example.test/v1/chat/completions", {}, {})  # type: ignore[arg-type]
+    assert res == {"choices": [{"message": {"content": "ok"}}]}
+    assert client.calls == 4
+    assert sleeps == [2.0, 4.0, 6.0]

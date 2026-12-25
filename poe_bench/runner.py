@@ -91,7 +91,7 @@ def diagnose_trial(
         elif p.is_file() and p.suffix == ".json":
             try:
                 json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
+            except (UnicodeDecodeError, json.JSONDecodeError):
                 invalid_json_deliverables.append(rel)
 
     status_failure = {
@@ -294,15 +294,20 @@ def execute_benchmark_matrix(
 ) -> BenchmarkRun:
     """Run all (model, task, mode, trial_index) jobs with concurrency and checkpointing."""
     existing_by_key: dict[tuple[str, str, str, int], TrialResult] = {}
-    if resume and out_path.is_file():
+    if resume:
         try:
             prev = BenchmarkRun.model_validate_json(out_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            prev = None
+        except ValueError as exc:
+            raise ValueError(
+                f"Cannot resume from corrupt checkpoint {out_path} (pass --no-resume to start fresh): {exc}"
+            ) from exc
+        if prev is not None:
             for tr in prev.trials:
                 if retry_errors and tr.status == "api_error":
                     continue
                 existing_by_key[(tr.model, tr.task_id, tr.mode, tr.trial_index)] = tr
-        except (OSError, ValueError):
-            pass
 
     all_models = list(dict.fromkeys([*models, *(k[0] for k in existing_by_key)]))
     all_task_ids = sorted({t.id for t in tasks} | {k[1] for k in existing_by_key})
