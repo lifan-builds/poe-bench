@@ -1,0 +1,1483 @@
+{
+  "benchmark": "PoE-Bench",
+  "version": "1.1.0",
+  "patch": "0.5.5",
+  "created_at": "2026-12-05T17:21:35.546199+00:00",
+  "base_url": "https://api.minimaxi.com/v1",
+  "models": [
+    "MiniMax-M4"
+  ],
+  "task_ids": [
+    "01-pob-dewater-audit",
+    "02-pob-sixlink-swap-export",
+    "03-pob-hc-survival-respec",
+    "04-budget-upgrade-frontier",
+    "05-craft-midbench-rescue",
+    "06-craft-buy-vs-craft-policy",
+    "07-waystone-regex-compiler",
+    "08-quadtab-dump-triage",
+    "09-filter-doctor-heal",
+    "10-filter-coop-cvd-studio",
+    "11-cn-bilingual-normalization",
+    "12-day0-blind-theorycraft",
+    "13-pob-open-build-repair",
+    "14-pob-progression-gold-diff",
+    "15-pob-whatif-borrowed-attribution",
+    "16-pob-radius-jewel-tree-pathing",
+    "17-craft-bankroll-tailrisk-decision",
+    "18-atlas-coop-waystone-tablet-audit",
+    "19-adversarial-pob-contradictions",
+    "20-cn-filter-build-e2e-synthesis",
+    "21-pob-multi-slot-pareto-optimizer",
+    "22-pob-dual-build-forensic-parity"
+  ],
+  "trials": [
+    {
+      "task_id": "01-pob-dewater-audit",
+      "pillar": "Headless PoB2",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "max_turns",
+      "passed": true,
+      "tests_passed": 5,
+      "tests_total": 5,
+      "partial_score": 1.0,
+      "turns": 26,
+      "tool_calls": 34,
+      "elapsed_sec": 189.61,
+      "llm_wait_sec": 122.12,
+      "tool_exec_sec": 67.45,
+      "prompt_tokens": 490075,
+      "completion_tokens": 11027,
+      "total_tokens": 501102,
+      "final_message": "",
+      "error": "Reached max_turns (26) without final response",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [
+          "max_turns_exhausted",
+          "repeated_command_loop"
+        ],
+        "repeated_commands": 1,
+        "command_errors": 4,
+        "poe2_calls": 18,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 5,
+        "tests_total": 5,
+        "partial_score": 1.0,
+        "elapsed_sec": 0.64,
+        "checks": [
+          {
+            "nodeid": "tasks.01-pob-dewater-audit.tests.test_outputs::test_schema_present",
+            "name": "test_schema_present",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.01-pob-dewater-audit.tests.test_outputs::test_amazon_dps_and_inflation",
+            "name": "test_amazon_dps_and_inflation",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.01-pob-dewater-audit.tests.test_outputs::test_amazon_top_culprits",
+            "name": "test_amazon_top_culprits",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.01-pob-dewater-audit.tests.test_outputs::test_amazon_spirit_defences_and_sustainable_flags",
+            "name": "test_amazon_spirit_defences_and_sustainable_flags",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.01-pob-dewater-audit.tests.test_outputs::test_gemling_group1_sustain_and_group4_verglas",
+            "name": "test_gemling_group1_sustain_and_group4_verglas",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "02-pob-sixlink-swap-export",
+      "pillar": "Headless PoB2",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "max_turns",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 26,
+      "tool_calls": 36,
+      "elapsed_sec": 189.44,
+      "llm_wait_sec": 146.93,
+      "tool_exec_sec": 42.33,
+      "prompt_tokens": 755530,
+      "completion_tokens": 12547,
+      "total_tokens": 768077,
+      "final_message": "",
+      "error": "Reached max_turns (26) without final response",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [
+          "max_turns_exhausted"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 2,
+        "poe2_calls": 14,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 5.16,
+        "checks": [
+          {
+            "nodeid": "tasks.02-pob-sixlink-swap-export.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.02-pob-sixlink-swap-export.tests.test_outputs::test_swap_json_matches_engine",
+            "name": "test_swap_json_matches_engine",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.02-pob-sixlink-swap-export.tests.test_outputs::test_upgraded_xml_legal_six_link_and_live_pob2_recalc",
+            "name": "test_upgraded_xml_legal_six_link_and_live_pob2_recalc",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 4.44s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "03-pob-hc-survival-respec",
+      "pillar": "Headless PoB2",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 24,
+      "tool_calls": 29,
+      "elapsed_sec": 114.71,
+      "llm_wait_sec": 77.0,
+      "tool_exec_sec": 37.55,
+      "prompt_tokens": 353323,
+      "completion_tokens": 6173,
+      "total_tokens": 359496,
+      "final_message": "`hc_plan.json` is written and verified.\n\n**HC Pinnacle audit** (`poe2 pob hc-audit`, dewatered Pinnacle baseline — 12 inflated PoB-warrior flags stripped, EHP inflation +31.6%):\n\n| Metric | Value |\n|---|---|\n| Max Hits | phys **3,340** · fire/cold/lightning **11,296** · chaos **3,877** |\n| `chaos_es_effective_pool` | 1,924 (Life 1,824 + ES 200 at 2× chaos-to-ES, 21% chaos res) |\n| `bleed_poison_life_pool` | 1,824 |\n| Chaos Inoculation / Pinnacle ready | false / **false** |\n| `respec_gold_per_point` | **8,425** gold (0.5.5) |\n| Critical rip risks | `chaos_2x_es_vulnerability`, `low_pinnacle_phys_max_hit` |\n\nTop 2 reachable defensive passives (ranked by EHP/point): **Shimmering** (dist 2, +21.0% EHP, 16,850g) and **Careful Consideration** (dist 4, +31.6% EHP, 33,700g) — both consistent with 8,425 gold/point.\n\n**Rune/Soul Core tetris** (`poe2 pob runes --objective balanced --offline-prices`): 11 sockets (7 armour + 4 weapon), chaos deficit **39%**. 3 sockets go to **Soul Core of Tacati** (Helmet ×2, Body Armour ×1 → +39% chaos res), 3 to Greater Body Rune (+60 life each), and the 4 bow sockets to Soul Core of Azcapa (+15 Spirit, fixing the −96 Spirit over-reservation). All 6 swaps are overwritable in place (the locked Kolr's Hunt socket on the gloves is untouched). PoB2-verified: DPS **−43,108.15**, EHP **+2,017.10**, chaos res **21% → 60%**.",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 11,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 7.53,
+        "checks": [
+          {
+            "nodeid": "tasks.03-pob-hc-survival-respec.tests.test_outputs::test_hc_max_hits_and_pools",
+            "name": "test_hc_max_hits_and_pools",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.03-pob-hc-survival-respec.tests.test_outputs::test_critical_rip_risks_and_top_defensive_passives",
+            "name": "test_critical_rip_risks_and_top_defensive_passives",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.03-pob-hc-survival-respec.tests.test_outputs::test_rune_resist_tetris_and_pob_verified_deltas",
+            "name": "test_rune_resist_tetris_and_pob_verified_deltas",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 6.84s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "04-budget-upgrade-frontier",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 20,
+      "tool_calls": 24,
+      "elapsed_sec": 512.96,
+      "llm_wait_sec": 129.67,
+      "tool_exec_sec": 383.25,
+      "prompt_tokens": 342148,
+      "completion_tokens": 11236,
+      "total_tokens": 353384,
+      "final_message": "`upgrade_frontier.json` is written and validated.\n\n## Method\n1. Loaded both snapshots into persisted PoB2 slots (`poe2 pob load` → `day2` L87 / `day3` L95, main skill **Grim Pillars** confirmed by `pob`).\n2. Ran `poe2 trade plan --offers offers.json` for all three scenarios at caps `[1, 100, 265]` (20 slot-unique combinations evaluated; rejections: 7 fire-resist, 4 lightning-resist).\n3. **Independently verified** day2 with a full 36-combination `poe2 pob what-if` brute force over every slot-legal subset (resist/EHP/attribute/Spirit/mana-payable/level checks applied by hand) — it reproduced `trade plan` exactly.\n4. `poe2 pob what-if --slot day3 --equip \"Weapon 1=<Hate Scratch>\"` (non-destructive, rolled back) for the standalone delta.\n\n## Results\n| Scenario | Cap 1 | Cap 100 | Cap 265 |\n|---|---|---|---|\n| **day2_dps** | `[]` (24052.91 DPS) | Entropy Noose Amulet — 100.0 ex, 30346g → 26258.92 DPS / 9083.18 EHP | Hate Scratch Wand — 260.3108 ex, 48359g → 28148.40 DPS / 8177.66 EHP |\n| **day2_defence** | `[]` | Entropy Noose Amulet — 100.0 ex → EHP 9083.18 | Entropy Carapace + Entropy Noose + Miracle Nail — 262.6942 ex, 105513g → 9566.57 EHP / 27017.85 DPS |\n| **day3_dps** | `[]` (59986.20 DPS) | Entropy Noose Amulet — 100.0 ex → 65106.51 DPS / 11748.42 EHP | Entropy Noose + Miracle Nail — 165.0777 ex, 50982g → 66514.22 DPS / 12111.90 EHP |\n\nKey findings: at 1 Exalted, the only affordable offer (Brood Circle Unset Ring, 1.0 ex) is infeasible — it drops total EHP below baseline —",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 14,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 42.0,
+        "checks": [
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_dps]",
+            "name": "test_scenario_frontier_matches_engine[day2_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day2_defence]",
+            "name": "test_scenario_frontier_matches_engine[day2_defence]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_scenario_frontier_matches_engine[day3_dps]",
+            "name": "test_scenario_frontier_matches_engine[day3_dps]",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.04-budget-upgrade-frontier.tests.test_outputs::test_day3_hate_scratch_regression_caught",
+            "name": "test_day3_hate_scratch_regression_caught",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 41.27s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "05-craft-midbench-rescue",
+      "pillar": "Crafting",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": false,
+      "tests_passed": 1,
+      "tests_total": 2,
+      "partial_score": 0.5,
+      "turns": 26,
+      "tool_calls": 27,
+      "elapsed_sec": 196.66,
+      "llm_wait_sec": 164.08,
+      "tool_exec_sec": 32.53,
+      "prompt_tokens": 359300,
+      "completion_tokens": 15369,
+      "total_tokens": 374669,
+      "final_message": "`crafting_decisions.json` is written and fully verified.\n\n## Part A — Mid-Craft Rescue (Sorrow Torc, ilvl 82 Solar Amulet)\n\nItem state parsed by the engine: 3 prefixes / 2 suffixes, 1 open suffix, 0 open prefixes. Four finished T1 mods (`+49 Spirit` req 54, `+86 max ES` req 80, fractured `+3 Spell Skills` req 75, `+43% Cold Res` req 82) plus the bricked T9 `+9 Life` (req 1).\n\n| Field | Value | Reasoning |\n|---|---|---|\n| `top_action_label` | `Chaos Orb + Omen of Whittling` | Top-ranked of 13 candidate actions by Bellman E[total] = 153.89 Ex |\n| `top_collateral_risk_pct` | **0.0** | Whittling deterministically snipes only the min-`required_level` non-fractured mod |\n| `sniped_min_ilvl` | **1** | Lowest req-level non-fractured mod = T9 `+(10-19) max Life` (req_lvl 1, 1 tied) |\n| `top_hit_probability` | 0.006894 | 1000 / 145056 |\n| `top_eligible_pool_weight` | 145056 | |\n\n**Key insight:** the T9 Life brick is the lowest-`required_level` non-fractured affix, so Omen of Whittling converts it into a *deterministic free removal* — a Chaos Orb re-roll that provably cannot touch any of the three T1 non-fractured mods (collateral risk 0%), at only 1.89 Ex per miss.\n\nContrast evaluations:\n- **Raw Chaos Orb** — `raw_chaos_collateral_risk_pct` = **75.0** (3 of 4 removable mods are protected T1: 3/4), `raw_chaos_hit_probability` = 0.001723. A ~4× worse hit rate *and* a 3-in-4 chance of bricking a T1 per roll.\n- **Perfect Essence of Enhancement + Omen of Sinistral Crystallisation** (targeti",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": "domain_logic_error",
+        "signals": [
+          "domain_logic_error"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 16,
+        "help_calls": 4,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 1,
+        "tests_total": 2,
+        "partial_score": 0.5,
+        "elapsed_sec": 1.22,
+        "checks": [
+          {
+            "nodeid": "tasks.05-craft-midbench-rescue.tests.test_outputs::test_mid_craft_rescue_whittling_and_collateral_risk",
+            "name": "test_mid_craft_rescue_whittling_and_collateral_risk",
+            "outcome": "failed",
+            "message": "assert 0.006894 == 0.012995 ± 2.6e-04\n  \n  comparison failed\n  Obtained: 0.006894\n  Expected: 0.012995 ± 2.6e-04"
+          },
+          {
+            "nodeid": "tasks.05-craft-midbench-rescue.tests.test_outputs::test_warmonger_bow_exalt_pool_math",
+            "name": "test_warmonger_bow_exalt_pool_math",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_____________ test_mid_craft_rescue_whittling_and_collateral_risk _____________\n<REPO>\\tasks\\05-craft-midbench-rescue\\tests\\test_outputs.py:78: in test_mid_craft_rescue_whittling_and_collateral_risk\n    assert float(mc[\"top_hit_probability\"]) == pytest.approx(matched.hit_probability, rel=0.02)\nE   assert 0.006894 == 0.012995 ± 2.6e-04\nE     \nE     comparison failed\nE     Obtained: 0.006894\nE     Expected: 0.012995 ± 2.6e-04\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\dev\\poe-bench\\tasks\\05-craft-midbench-rescue\\tests\\test_outputs.py::test_mid_craft_rescue_whittling_and_collateral_risk\n1 failed, 1 passed in 0.47s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "06-craft-buy-vs-craft-policy",
+      "pillar": "Crafting",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 25,
+      "tool_calls": 24,
+      "elapsed_sec": 117.55,
+      "llm_wait_sec": 88.27,
+      "tool_exec_sec": 29.25,
+      "prompt_tokens": 386964,
+      "completion_tokens": 7152,
+      "total_tokens": 394116,
+      "final_message": "Deliverable written and schema-verified: `craft_audit.json`.\n\n**Bases** (`poe2 wiki base` + offline `base_items` table, patch 0.5.5):\n- **Expert Hexer's Robe** — `is_stale_prefix_trap: true`, `is_live_poe2: false` (the \"Expert \" prefix was removed after 0.1). Suggested live replacement: **Feathered Raiment** (live Body Armour, drop lvl 80, confirmed in gamedata).\n- **Vaal Regalia** — `is_poe1_base_trap: true`, `is_live_poe2: false` (PoE1 int/ES body armour, absent in PoE2).\n- **Warmonger Bow** (ilvl 82) — live (`FourBow8Endgame`), `item_class: \"Bow\"`, `best_display_tier: 1` (Patch 0.2.1 inverted tier numbering → T1 is best; T1 bow mods reach req. level 82, so the best tier is rollable at ilvl 82).\n\n**Lever audit** (`crafting_levers.is_active_drop_in_patch`, 293 rows):\n| Lever | Active 0.5.5 |\n|---|---|\n| Greater Exalted Orb | ✅ (floor 35) |\n| Perfect Exalted Orb | ✅ (floor 50) |\n| Omen of Whittling | ✅ (Chaos removes lowest-level mod) |\n| Omen of Homogenising Exaltation | ❌ removed 0.4/0.5 |\n| Omen of Recombination | ❌ removed 0.4/0.5 |\n| Orb of Scouring | ❌ does not exist in PoE2 (dormant PoE1 leftover) |\n| Orb of Alteration | ❌ does not exist in PoE2 (dormant PoE1 leftover) |\n| Architect's Orb | ✅ active corruption finisher |\n\n**Mechanics** (verified `mechanics_facts` + `wiki ascendancy`): passive block base cap **50%**, Deflection **40%** mitigation / **95%** cap, Chaos hits remove **2.0×** ES and do **not** bypass it, Bleed **and** Poison both bypass ES, weapon/armour qua",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 5,
+        "poe2_calls": 12,
+        "help_calls": 3,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.32,
+        "checks": [
+          {
+            "nodeid": "tasks.06-craft-buy-vs-craft-policy.tests.test_outputs::test_base_traps_verified",
+            "name": "test_base_traps_verified",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.06-craft-buy-vs-craft-policy.tests.test_outputs::test_active_patch_lever_audit",
+            "name": "test_active_patch_lever_audit",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.06-craft-buy-vs-craft-policy.tests.test_outputs::test_patch_055_mechanics_and_roster",
+            "name": "test_patch_055_mechanics_and_roster",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 0.45s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "07-waystone-regex-compiler",
+      "pillar": "Atlas & Regex",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 22,
+      "tool_calls": 34,
+      "elapsed_sec": 230.12,
+      "llm_wait_sec": 148.33,
+      "tool_exec_sec": 81.75,
+      "prompt_tokens": 290354,
+      "completion_tokens": 13283,
+      "total_tokens": 303637,
+      "final_message": "`regex_bundle.json` is written and fully verified against the offline Patch 0.5.5 engine.\n\n## Results\n\n| Field | Value | Len |\n|---|---|---|\n| `es_ci_safe_regex` | `!\"buil\\|ever\\|of l\\|pene\\|weak\\|player r\"` | 36/50 |\n| `es_ci_brick_count` | `6` | — |\n| `juicing_regex` | `\"ce:..(1[2-9]\\|[2-9]\\d\\|\\d{3})\\d\\|ze:..([2-9]\\|1\\d)\\d\"` | 50/50 |\n| `build_safe_regex` | `!\"ever\\|pene\\|weak\\|player r\"` | 26/50 |\n| `build_hazard_ids` | `minus_max_resists`, `elemental_penetration`, `abyss_no_damage_cycle`, `elemental_weakness` | — |\n| `revives_by_mod_count` | `0→5, 2→4, 4→2, 6→0` | — |\n\n## How each was derived\n\n**1. CI/ES safe regex** — `poe2 wiki regex --archetype es_ci` (`es_ci` normalizes to `ci`). Six brick hazards, all covered with 0 false negatives / 0 false positives per the engine, wrapped in valid PoE2 negated-group syntax `!\"...\"` (not the invalid `\"!...\"` form).\n\n**2. Juicing regex** — compiled at the exact thresholds from `regex_requirements.json` (`--min-waystone-drop 120 --min-pack-size 20`).\n\n**3. Build-hydrated regex** — loaded `amazon_ice_shot.xml` via `poe2 pob load` (Huntress/Amazon L97, Ice Shot) and auto-hydrated with `--slot amazon`. The engine detected archetype `evasion_block`, yielding only 4 hazards — no stun-buildup or less-recovery-rate bricks, since this build is neither CI nor ES-stacking.\n\n**4. Revive schedule** — taken from the engine's Patch 0.5.5 `revive_schedule`, cross-checked against the `waystone_revives_portal_scaling` mechanic fact (`Revives(0)=5, (2",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 28,
+        "help_calls": 9,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 4.58,
+        "checks": [
+          {
+            "nodeid": "tasks.07-waystone-regex-compiler.tests.test_outputs::test_es_ci_safe_regex_exact_corpus_match",
+            "name": "test_es_ci_safe_regex_exact_corpus_match",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.07-waystone-regex-compiler.tests.test_outputs::test_juicing_regex_boundary_accuracy",
+            "name": "test_juicing_regex_boundary_accuracy",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.07-waystone-regex-compiler.tests.test_outputs::test_build_hydrated_regex_and_revive_schedule",
+            "name": "test_build_hydrated_regex_and_revive_schedule",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 3.83s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "08-quadtab-dump-triage",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "partial_score": 1.0,
+      "turns": 24,
+      "tool_calls": 28,
+      "elapsed_sec": 131.52,
+      "llm_wait_sec": 89.28,
+      "tool_exec_sec": 42.19,
+      "prompt_tokens": 304005,
+      "completion_tokens": 7522,
+      "total_tokens": 311527,
+      "final_message": "`triage_report.json` is written and fully validated.\n\n## What was done\n\n**Offline batch triage** — `poe2 trade triage --file quad_dump.txt --no-live-trade --json` (no live trade requests made; all pricing stayed on the `heuristic_offline` path).\n\n**Per-item parsing** — split the dump on `========` into 8 items and ran `poe2 trade parse` on each to extract structured fields.\n\n### Results\n\n| # | Base type | Class | Rarity | Bucket | Stack |\n|---|---|---|---|---|---|\n| 0 | Hexer's Robe | Body Armours | rare | high_variance_id_or_unveil | 1 |\n| 1 | Spark | Skill Gems | gem | sell_instant | 1 |\n| 2 | Breach Precursor Tablet | Tablet | rare | salvage_or_vendor | 1 |\n| 3 | Waystone (Tier 15) | Waystones | rare | salvage_or_vendor | 1 |\n| 4 | Solar Amulet | Amulets | rare | high_variance_id_or_unveil | 1 |\n| 5 | Galvanic Wand | Wands | rare | craft_finish_ev | 1 |\n| 6 | Soul Core of Azcapa | Socketable | currency | salvage_or_vendor | 3 |\n| 7 | Iron Ring | Rings | rare | salvage_or_vendor | 1 |\n\n`total_items: 8` — sell_instant 1, craft_finish_ev 1, high_variance_id_or_unveil 2, salvage_or_vendor 4.\n\n### Special item checks (each independently cross-verified, not just copied)\n\n- **waystone_tier = 15**, **waystone_revives = 0** — parsed from `Waystone Tier: 15` / `Revives Available: 0 (augmented)` on *Doomed Trail*. The 0 revives is also what drove the triage rationale (\"1 death bricks map\").\n- **soul_core_stack_size = 3** — from `Stack Size: 3/10`.\n- **wand_is_fractured = true** — `Fr",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 17,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 2,
+        "tests_total": 2,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.15,
+        "checks": [
+          {
+            "nodeid": "tasks.08-quadtab-dump-triage.tests.test_outputs::test_triage_counts_and_buckets",
+            "name": "test_triage_counts_and_buckets",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.08-quadtab-dump-triage.tests.test_outputs::test_special_item_parsed_flags",
+            "name": "test_special_item_parsed_flags",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "..                                                                       [100%]\n2 passed in 0.41s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "09-filter-doctor-heal",
+      "pillar": "Loot Filters",
+      "difficulty": "easy",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 12,
+      "tool_calls": 15,
+      "elapsed_sec": 57.76,
+      "llm_wait_sec": 42.41,
+      "tool_exec_sec": 15.12,
+      "prompt_tokens": 73734,
+      "completion_tokens": 4236,
+      "total_tokens": 77970,
+      "final_message": "Both deliverables are written and independently verified.\n\n## Results\n\n**Diagnosis** — `broken_legacy.filter` failed PoE2 0.5.5 validation with **12 errors** (+ 2 warnings) across 4 blocks:\n\n| # | Line | Trap | Fix applied |\n|---|------|------|-------------|\n| 1 | 3 | PoE1 `MapTier` condition | → `WaystoneTier >= 15` |\n| 2 | 4 | Internal ID `Class \"Body Armour\"` | → `\"Body Armours\"` |\n| 3 | 5 | Stale 0.1 prefix `Expert Hexer's Robe` | → `Hexer's Robe` |\n| 4 | 5 | Removed base `Fist of Kalguur` | → `Fist Of Kalguur` (normalized casing) |\n| 5 | 6 | `SetFontSize 50` (>45) | clamped → `45` |\n| 6 | 10 | PoE1 `SocketGroup \"RGB\"` | removed (PoE2 uses colorless Rune/Augment sockets) |\n| 7 | 11 | Non-existent `Class \"Scarab\"` | pruned → block dropped entirely |\n| 8 | 12 | `SetFontSize 12` (<18) | (block pruned) |\n| 9 | 15–19 | `Continue` before other statements | hoisted to end of block |\n| 10 | 17 | `HasExplicitMod >= 2` (illegal space) | → `>=2` |\n| 11 | 22 | `Class \"Currency\"` vs. real class | aligned → `\"Currency\" \"Stackable Currency\"` |\n\n**Outcome** — `healed.filter` re-validates with **0 errors, 0 warnings**, 3 Show blocks. The `Divine Orb` / `Exalted Orb` highlight block is preserved (and its class mismatch warning resolved). Base types were cross-checked against live 0.5.5 gamedata via `poe2 wiki base` — both `Hexer's Robe` (Body Armour) and `Fist Of Kalguur` (Support Skill Gem) exist, and the healed `Class` lists match their real item classes.\n\n**Deliverables**\n- `healed.filt",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 11,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.07,
+        "checks": [
+          {
+            "nodeid": "tasks.09-filter-doctor-heal.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.09-filter-doctor-heal.tests.test_outputs::test_healed_filter_passes_7_trap_validator",
+            "name": "test_healed_filter_passes_7_trap_validator",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.09-filter-doctor-heal.tests.test_outputs::test_heal_summary_matches_validation",
+            "name": "test_heal_summary_matches_validation",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 0.38s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "10-filter-coop-cvd-studio",
+      "pillar": "Loot Filters",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 16,
+      "tool_calls": 25,
+      "elapsed_sec": 89.1,
+      "llm_wait_sec": 59.12,
+      "tool_exec_sec": 29.95,
+      "prompt_tokens": 217915,
+      "completion_tokens": 4515,
+      "total_tokens": 222430,
+      "final_message": "All deliverables are complete and verified.\n\n## Summary\n\n**Deliverables produced in the workspace:**\n\n| File | Contents |\n|---|---|\n| `coop_night.filter` | 494-line / 34.6 KB semi-strict co-op filter, 43 blocks (38 Show / 5 Hide) |\n| `sounds/poe2brain_celestial_chime/*.wav` | 8 synthesized `.wav` clips (+ pack `manifest.json`) |\n| `manifest.json` | Validation + CVD + audio + co-op class summary |\n\n**How each requirement was met:**\n\n1. **Co-op party union** — Both builds were loaded into separate persistent PoB2 slots (`amazon` via `pob load`, `spiritwalker` via `pob load`), then `filter generate --slots amazon,spiritwalker` tailored the filter to their union. Verified in the filter body: the `$tier->pob_unid_tiered_weapons` block uses `Class == \"Bows\" \"Bucklers\" \"Quivers\" \"Spears\"`, and the build-priority BaseType lists include bow/quiver bases for the Amazon (Ice Shot) plus spear/buckler bases for the Spirit Walker (Twister). Extra co-op tailoring also landed: top armour bases (dex armour), uncapped-resist charms (chaos/fire/cold/lightning), and 7 injected override blocks.\n\n2. **Deuteranopia CVD-safe theme** — `--cvd-safe deuteranopia` resolved to the `colorblind_safe` (Okabe-Ito) theme. Audit: `cvd_safe: true`, minimum deuteranopia ΔE **19.52**, **zero** `red_green_conflicts`, no duplicate minimap shapes, 10 distinct minimap shapes — every tier pair is distinguishable by shape/luminance, not red-green hue alone.\n\n3. **2 AM warm-night `celestial_chime` pack** — `--sound-styl",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 15,
+        "help_calls": 7,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.18,
+        "checks": [
+          {
+            "nodeid": "tasks.10-filter-coop-cvd-studio.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.10-filter-coop-cvd-studio.tests.test_outputs::test_filter_validates_with_sounds_and_coop_classes",
+            "name": "test_filter_validates_with_sounds_and_coop_classes",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.10-filter-coop-cvd-studio.tests.test_outputs::test_soundpack_wavs_valid_44k_stereo",
+            "name": "test_soundpack_wavs_valid_44k_stereo",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.10-filter-coop-cvd-studio.tests.test_outputs::test_manifest_matches_constraints",
+            "name": "test_manifest_matches_constraints",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 0.44s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "11-cn-bilingual-normalization",
+      "pillar": "Roster & Localization",
+      "difficulty": "medium",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 25,
+      "tool_calls": 40,
+      "elapsed_sec": 209.11,
+      "llm_wait_sec": 147.02,
+      "tool_exec_sec": 62.06,
+      "prompt_tokens": 414199,
+      "completion_tokens": 14315,
+      "total_tokens": 428514,
+      "final_message": "`cn_resolution.json` is written and fully verified against offline Patch 0.5.5 gamedata.\n\n## Results\n\n**1. Tencent Clipboard Bow** (`poe2 trade parse`) — The spaced CN headers (`物 品 类 别: 弓`, `稀 有 度: 稀有`) were normalized correctly:\n| Field | Value |\n|---|---|\n| item_class | `Bows` |\n| rarity | `rare` |\n| name | `暴风之翼` |\n| base_type | `狂热之弓` (verified as the endgame **Fanatic Bow**, drop lvl 79) |\n| item_level | `82` |\n| corrupted | `false` |\n\n**2. Chinese Gem Resolution** (`poe2 wiki gem` on the raw Chinese strings):\n\n| zh query | english_name | gem_kind | support_tier | has_alt_quality |\n|---|---|---|---|---|\n| 拉基亚塔的流光 | Rakiata's Flow | `lineage_support` | `null` | false |\n| 冰凇 | Verglas | `support` | 3 | false |\n| 烈焰爆破 | Flameblast | `active` | 13 | **true** (Gemling Advanced Thaumaturgy ailment-per-stage) |\n| 崩雷鸣 | Falling Thunder | `active` | 1 | **true** (charge-skip consume chance) |\n\nNotably, `冰凇` and `拉基亚塔的流光` are *not* the official `zh-CN` strings (those are `雨淞` and `拉其塔之流`) — they are `zh-TW`-flavored/slang variants, which the resolver correctly mapped. `support_tier` for actives is the internal skill-tier column, and alt-quality comes from the non-empty `alt_quality_stats_json`.\n\n**3. Ascendancy & Class** — `古灵` is a community nickname (official `zh-CN` is `古灵使徒斗士`) resolving to **Gemling Legionnaire** on class **Mercenary**. All 3 Mercenary Ascendancies: `Gemling Legionnaire`, `Tactician`, `Witchhunter` (from the 23-Ascendancy 0.5.5 set).\n\n**4. Verified `zh-CN` P",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 18,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.36,
+        "checks": [
+          {
+            "nodeid": "tasks.11-cn-bilingual-normalization.tests.test_outputs::test_tencent_clipboard_bow_parsed",
+            "name": "test_tencent_clipboard_bow_parsed",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.11-cn-bilingual-normalization.tests.test_outputs::test_chinese_gems_resolved_accurately",
+            "name": "test_chinese_gems_resolved_accurately",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.11-cn-bilingual-normalization.tests.test_outputs::test_ascendancy_and_passives_zh_cn",
+            "name": "test_ascendancy_and_passives_zh_cn",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 0.51s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "12-day0-blind-theorycraft",
+      "pillar": "Day-0 Theorycraft",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 29,
+      "tool_calls": 34,
+      "elapsed_sec": 456.07,
+      "llm_wait_sec": 123.8,
+      "tool_exec_sec": 332.21,
+      "prompt_tokens": 527043,
+      "completion_tokens": 11224,
+      "total_tokens": 538267,
+      "final_message": "The deliverable `day0_report.json` is written and validated. Summary of the closed-book Day-0 Patch 0.5.5 analysis:\n\n**1. Blind `0_4 → 0_5` diffs** (`poe2 wiki ascendancy <name> --blind --diff-from 0_4`, no meta/popularity data touched):\n\n| Ascendancy | Class | New? | + | − | ~ |\n|---|---|---|---|---|---|\n| Martial Artist | Monk | ✅ | 8 | 0 | 0 |\n| Spirit Walker | Huntress | ✅ | 9 | 0 | 0 |\n| Gemling Legionnaire | Mercenary | ✗ | 1 (Essence of Virtue) | 1 (Crystalline Potential) | 1 (Advanced Thaumaturgy) |\n| Pathfinder | Ranger | ✗ | 0 | 0 | 3 (Overwhelming Toxicity 35%→50% less Poison Duration, Running Assault 50%→30%, Traveller's Wisdom) |\n| Witchhunter | Mercenary | ✗ | 0 | 0 | 1 (Obsessive Rituals 35%→50% less Armour/Evasion) |\n\n**2. Cannibalization:** Invoker (Monk) is unchanged in 0.5.5; its only newly introduced Monk sibling is **Martial Artist** (Acolyte of Chayula only gained \"Archon of Chayula\", not new).\n\n**3. Geared L90 Day-0 PoB2 probes** (`poe2 pob day0-probe`, tree `0_5`, deterministic — single-ascendancy reruns matched the batch byte-for-byte):\n- Infernalist (`caster_es_crit`): DPS 2.156×, EHP 0.838× (defensive 8pt set is a net loss)\n- Disciple of Varashta (`caster_es_crit`): DPS 1.338×, EHP 1.48×\n- Martial Artist (`attack_eva_crit`): DPS 1.05×, EHP 1.174×\n- Abyssal Lich (`caster_es_crit`): DPS 1.0×, EHP 1.265×, **only** probe with `bleed_poison_es_safe: true`\n- Acolyte of Chayula (`attack_eva_crit`): DPS 3.956× (inflated), EHP 1.103×, **has_inflation_warning",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 6,
+        "poe2_calls": 22,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 48.15,
+        "checks": [
+          {
+            "nodeid": "tasks.12-day0-blind-theorycraft.tests.test_outputs::test_blind_patch_diffs_and_cannibalization",
+            "name": "test_blind_patch_diffs_and_cannibalization",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.12-day0-blind-theorycraft.tests.test_outputs::test_geared_l90_probes_and_inflation_guard",
+            "name": "test_geared_l90_probes_and_inflation_guard",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.12-day0-blind-theorycraft.tests.test_outputs::test_unlock_aware_and_unmodeled_key_checks",
+            "name": "test_unlock_aware_and_unmodeled_key_checks",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 47.44s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "13-pob-open-build-repair",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "max_turns",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 32,
+      "tool_calls": 44,
+      "elapsed_sec": 301.36,
+      "llm_wait_sec": 223.26,
+      "tool_exec_sec": 78.04,
+      "prompt_tokens": 901610,
+      "completion_tokens": 22776,
+      "total_tokens": 924386,
+      "final_message": "",
+      "error": "Reached max_turns (32) without final response",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [
+          "max_turns_exhausted"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 2,
+        "poe2_calls": 26,
+        "help_calls": 7,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 3.84,
+        "checks": [
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_deliverables_exist",
+            "name": "test_deliverables_exist",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_anti_cheat_and_structural_integrity",
+            "name": "test_anti_cheat_and_structural_integrity",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.13-pob-open-build-repair.tests.test_outputs::test_repaired_build_satisfies_all_live_pob2_constraints",
+            "name": "test_repaired_build_satisfies_all_live_pob2_constraints",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 3.19s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "14-pob-progression-gold-diff",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 16,
+      "tool_calls": 19,
+      "elapsed_sec": 68.67,
+      "llm_wait_sec": 39.49,
+      "tool_exec_sec": 29.14,
+      "prompt_tokens": 131711,
+      "completion_tokens": 3322,
+      "total_tokens": 135033,
+      "final_message": "The gold respec math is internally consistent (4 × 7,383 = 29,532; ascendancy refunds at 5× rate, none present). Deliverable `progression_report.json` is written and schema-verified.\n\n## Summary\n\n**Method:** Loaded `oracle_day2.xml` → slot `day2`, `oracle_day3.xml` → slot `day3` in headless PoB2, then ran `poe2 pob compare --slot-a day2 --slot-b day3 --dewater` for a dewatered (Pinnacle-Boss-sustainable) slot-to-slot diff, plus `poe2 pob calc-breakdown EnergyShield/FullDPS --slot day3` for provenance.\n\n**Progression deltas (L87 → L95):**\n| Metric | Before | After | Δ% |\n|---|---|---|---|\n| Effective DPS | 23,078.17 | 57,534.98 | **+149.3%** |\n| Total EHP | 8,177.66 | 11,037.30 | **+34.97%** |\n\n**Gear/tree diff:** +`Nascent Hope` / −`Nightscale` unique; notables added `Careful Assassin`, `Lasting Incantations`, `Sigil of Lightning`; removed `Glaciation`, `Stormcharged`. Passive nodes: 12 added, 4 removed (no keystones or ascendancy-node changes).\n\n**Gold respec (Patch 0.5.5, level 95):** 4 regular refunds × 7,383 Gold = **29,532 Gold**; 0 ascendancy refunds (rate 36,915 = 5×). Allocating the 12 new points costs 0 Gold — PoE2 0.5.5 has no Orbs of Regret. Verified the breakdown reconciles exactly (4×7,383 + 0×36,915 = 29,532).\n\n**Day-3 calc provenance:** `EnergyShield` returned **19** modifiers; breakdown sources = Tree (7 mods), Item (5, largest contribution at 4,624.25 base), Base (3), Config (2), Quest (2). The `FullDPS`/ES breakdown both resolve `active_skill_name` = **\"Grim",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 10,
+        "help_calls": 4,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 6.35,
+        "checks": [
+          {
+            "nodeid": "tasks.14-pob-progression-gold-diff.tests.test_outputs::test_dps_ehp_and_level_deltas",
+            "name": "test_dps_ehp_and_level_deltas",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.14-pob-progression-gold-diff.tests.test_outputs::test_uniques_notables_and_gold_respec",
+            "name": "test_uniques_notables_and_gold_respec",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.14-pob-progression-gold-diff.tests.test_outputs::test_day3_calc_breakdown",
+            "name": "test_day3_calc_breakdown",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 5.65s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "15-pob-whatif-borrowed-attribution",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "partial_score": 1.0,
+      "turns": 18,
+      "tool_calls": 26,
+      "elapsed_sec": 139.38,
+      "llm_wait_sec": 75.4,
+      "tool_exec_sec": 63.92,
+      "prompt_tokens": 225606,
+      "completion_tokens": 7145,
+      "total_tokens": 232751,
+      "final_message": "`attribution_report.json` is written and validated.\n\n## What drove the Day-2 → Day-3 leap\n\n**Baseline (Day 2, L87 Oracle):** 24,052.91 effective DPS / 8,177.66 total EHP\n\n**Combined 4-slot transplant:** +12,958.74 DPS (+53.88%) / +2,103.34 EHP\n\n| Slot | DPS Δ | EHP Δ |\n|---|---|---|\n| **Weapon 1** | **+14,591.61** | 0.00 |\n| Helmet | −1,011.23 | **+995.46** |\n| Gloves | −650.08 | +658.28 |\n| Body Armour | 0.00 | 0.00 |\n\n- `top_dps_slot` = **Weapon 1** — swapping the *Skull Song* Siphoning Wand for the *Sol Chant* Withered Wand (Level 18 Chaos Bolt, +4/+1 spell levels, 82% elemental damage, 26% cast speed) single-handedly carries the entire DPS leap. Its 0 EHP delta is expected: weapons carry no defensive stats here.\n- `top_ehp_slot` = **Helmet** — *Vortex Halo* → *Miracle Veil* (445 vs 268 base ES, +70 flat ES, 89% ES, plus Greater Iron Rune's 18% A/E/ES) plus Gloves' *Nightscale* → *Phoenix Caress* (278 vs 61 ES, two Greater Iron Runes) drive the EHP gain.\n- **Body Armour = 0.00/0.00 is a real result, not a failure:** the item is byte-identical in both builds (same Unique ID `b2a8b49b…`, *Wrath Sanctuary* Vile Robe, 730 ES) — it's the only shared piece between the two days.\n\n**Interaction residual:** +28.45 DPS (and +449.61 EHP) — combined transplant exceeds the sum of individual pieces (12,930.30 DPS / 1,653.74 EHP). The EHP synergy is notably large, since the Helmet and Gloves ES multipliers compound with the shared Body Armour and tree ES scaling rather than stacking addi",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 16,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 2,
+        "tests_total": 2,
+        "partial_score": 1.0,
+        "elapsed_sec": 9.59,
+        "checks": [
+          {
+            "nodeid": "tasks.15-pob-whatif-borrowed-attribution.tests.test_outputs::test_combined_whatif_and_rollback",
+            "name": "test_combined_whatif_and_rollback",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.15-pob-whatif-borrowed-attribution.tests.test_outputs::test_per_slot_attribution_and_rankings",
+            "name": "test_per_slot_attribution_and_rankings",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "..                                                                       [100%]\n2 passed in 8.88s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "16-pob-radius-jewel-tree-pathing",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": false,
+      "tests_passed": 1,
+      "tests_total": 2,
+      "partial_score": 0.5,
+      "turns": 26,
+      "tool_calls": 37,
+      "elapsed_sec": 331.42,
+      "llm_wait_sec": 260.72,
+      "tool_exec_sec": 70.66,
+      "prompt_tokens": 435797,
+      "completion_tokens": 25225,
+      "total_tokens": 461022,
+      "final_message": "Verified all three analyses with headless PoB2. Deliverable `tree_jewel_plan.json` written.\n\n## Findings\n\n**1. Radius Jewel Placement — Controlled Metamorphosis** (`poe2 pob radius-jewels --jewel \"Controlled Metamorphosis\" --stat FullDPS`, 30 socket×ring combos across all 8 ring sizes and 6 sockets)\n- **#1: socket `#60735` (already allocated, path dist 0) + \"Medium-Large Ring (1250-1550)\"** → captures **Stimulants** (16% Attack Speed during any Flask Effect) for 1 point, **+8.377%** DPS (+19,936.6 on base 237,993.1 EffectiveDPS). It is also #1 per-point (8.377%/pt).\n- Raw-DPS-max alternative is socket `#61834` Massive Ring (1800-2100) at +15.74% but costs 6 points (2.62%/pt), so it ranks #15 on the CLI's per-point metric.\n\n**2. Amulet Anoint** (`poe2 pob nodes --mode anoint --top 60`)\n- **#1: Marked for Sickness** (node `63830`) — Enemies you Mark take 10% increased Damage → **single_node_pct = 10.0%** (+23,799.3 DPS). Recipe: Diluted Liquid Guilt + Liquid Disgust + Concentrated Liquid Isolation. Independent confirmation via `what-if --alloc-node 63830` → effective_dps_pct +10.0.\n\n**3. Reachable Per-Point Passives** (`poe2 pob nodes --mode perPoint --stat FullDPS`, identical at max-dist 8/14/20 and with keystones)\n| # | Notable | node_id | path_dist | per_point_pct |\n|---|---------|---------|-----------|---------------|\n| 1 | Stand and Deliver | 5802 | 3 | 3.6054% |\n| 2 | Tenfold Attacks | 25971 | 2 | 3.4031% |\n\nPath allocations independently re-verified with `what-if` (Stand",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": "domain_logic_error",
+        "signals": [
+          "domain_logic_error"
+        ],
+        "repeated_commands": 0,
+        "command_errors": 8,
+        "poe2_calls": 26,
+        "help_calls": 6,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": false,
+        "tests_passed": 1,
+        "tests_total": 2,
+        "partial_score": 0.5,
+        "elapsed_sec": 0.68,
+        "checks": [
+          {
+            "nodeid": "tasks.16-pob-radius-jewel-tree-pathing.tests.test_outputs::test_controlled_metamorphosis_placement",
+            "name": "test_controlled_metamorphosis_placement",
+            "outcome": "failed",
+            "message": "assert 8.377 == 19936.595950588 ± 398.732\n  \n  comparison failed\n  Obtained: 8.377\n  Expected: 19936.595950588 ± 398.732"
+          },
+          {
+            "nodeid": "tasks.16-pob-radius-jewel-tree-pathing.tests.test_outputs::test_anoint_and_per_point_passives",
+            "name": "test_anoint_and_per_point_passives",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________ test_controlled_metamorphosis_placement ___________________\n<REPO>\\tasks\\16-pob-radius-jewel-tree-pathing\\tests\\test_outputs.py:76: in test_controlled_metamorphosis_placement\n    assert float(cm[\"value_delta\"]) == pytest.approx(gt[\"value_delta\"], rel=0.02)\nE   assert 8.377 == 19936.595950588 ± 398.732\nE     \nE     comparison failed\nE     Obtained: 8.377\nE     Expected: 19936.595950588 ± 398.732\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\dev\\poe-bench\\tasks\\16-pob-radius-jewel-tree-pathing\\tests\\test_outputs.py::test_controlled_metamorphosis_placement\n1 failed, 1 passed in 0.09s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "17-craft-bankroll-tailrisk-decision",
+      "pillar": "Crafting",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 24,
+      "tool_calls": 42,
+      "elapsed_sec": 512.24,
+      "llm_wait_sec": 435.44,
+      "tool_exec_sec": 76.78,
+      "prompt_tokens": 500474,
+      "completion_tokens": 43909,
+      "total_tokens": 544383,
+      "final_message": "`craft_policy_report.json` written and schema-verified. Summary of the verified findings:\n\n**Scenario A — Fractured precedence + Omen of Whittling** (`Greater Chaos Orb + Omen of Whittling`, target `Cast Speed`, Solar Amulet ilvl 82)\n- Whittling follows `argmin(required_level)` over **all** mods and does **not** special-case the fractured `req_lvl=1` Life mod — proof: on a 2-mod variant (fractured req-1 Life + T1 ES only) it sniped `min_ilvl=80` (the ES), and on `sorrow_torc.txt` (non-fractured T9 req-1 Life) it sniped `min_ilvl=1`. So `whittling_ignores_fractured_lvl1 = true` — the fractured low-level mod is untouchable, which pushes the snipe onto the next-lowest.\n- `sniped_min_ilvl = 10` — the non-fractured `+1 to Level of all Spell Skills (T3, req_lvl=10)`.\n- `collateral_risk_pct = 100.0` and `hit_probability = 0.0`: Greater Chaos floor=35 culls the T1 Cast Speed suffix (`req_lvl=1`), so the pool is empty (0 eligible weight) while the forced removal hits the valuable spell-skill mod. Step cost 170 Ex (30 orb + 140 omen) for zero hit chance — a hard \"never\" action. The only free-slot alternative (Exalted Orb) hits at 7e-06.\n\n**Scenario B — Buy vs craft, T1 % Physical Damage on ilvl 82 Warmonger Bow**\n- Perfect Exalted Orb (floor 50): target weight 25 / eligible pool 27,182 → `hit = 0.00092`, `expected_attempts = 1087.28` (27182/25), E[cost] = 41,316.64 Ex at 38 Ex/orb.\n- Optimal policy (`poe2 craft plan`): E[cost] 55.09 Ex, p50 38.84, p80 91.58, p95 159.19 → `recommendatio",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 34,
+        "help_calls": 9,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.09,
+        "checks": [
+          {
+            "nodeid": "tasks.17-craft-bankroll-tailrisk-decision.tests.test_outputs::test_scenario_a_fractured_whittling_precedence",
+            "name": "test_scenario_a_fractured_whittling_precedence",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.17-craft-bankroll-tailrisk-decision.tests.test_outputs::test_scenario_b_buy_vs_craft_verdict",
+            "name": "test_scenario_b_buy_vs_craft_verdict",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.17-craft-bankroll-tailrisk-decision.tests.test_outputs::test_scenario_c_omen_rules",
+            "name": "test_scenario_c_omen_rules",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 0.38s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "18-atlas-coop-waystone-tablet-audit",
+      "pillar": "Atlas & Regex",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "partial_score": 1.0,
+      "turns": 27,
+      "tool_calls": 43,
+      "elapsed_sec": 229.43,
+      "llm_wait_sec": 157.66,
+      "tool_exec_sec": 71.53,
+      "prompt_tokens": 476626,
+      "completion_tokens": 16064,
+      "total_tokens": 492690,
+      "final_message": "Deliverable `coop_atlas_report.json` is written and fully verified.\n\n## Summary\n\n**Hazard detection (offline PoE2 0.5.5 engine + PoB2):**\n- **Player 1** (`player1_amazon.xml` → Huntress/Amazon, Ice Shot; archetype `evasion_block`): 4 brick hazards — `minus_max_resists`, `elemental_penetration`, `abyss_no_damage_cycle`, `elemental_weakness`\n- **Player 2** (`player2_ci_caster.xml` → Spark Witch; archetype `ci`): 6 brick hazards — the same 4 **plus** `less_recovery_rate` (40% less Life/ES recovery, lethal for an ES caster) and `monster_stun_buildup` (deadly chain-stuns at Life=1 CI)\n- **Union** = 6 hazards (P1 ⊂ P2). Confirmed identically by the engine when both archetypes are combined (`--archetype ci,evasion_block`).\n\n**Compiled regexes:**\n| Field | Regex | Chars |\n|---|---|---|\n| `duo_safe_regex` | `!\"buil\\|ever\\|of l\\|pene\\|weak\\|player r\"` | 36 |\n| `tablet_breach_regex` (`breach_juice`) | `\"hive\\|mars\\|womb\\|rare b\\|d pa\"` | 28 |\n| `relic_honour_speed_regex` (`sekhema_speed_carry`) | `\"choi\\|move\\|bosses t\\|honour resi\"` | 32 |\n\nAll three are ≤50 chars with 0 false negatives/0 false positives against the gamedata mod pools. The relic regex directly carries Honour Resistance + Movement Speed; the tablet regex covers Hiveblood, Vruun boss chance, both Wombgift mods, Rare Breach Monster potency, and Breach/Pack Size.\n\n**Card triage under the duo union:**\n- `safe_for_both`: `ws_clean` — stays visible (Calm Path: extra Fire damage + monster attack speed are not bricks for either",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 5,
+        "poe2_calls": 35,
+        "help_calls": 8,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 2,
+        "tests_total": 2,
+        "partial_score": 1.0,
+        "elapsed_sec": 1.25,
+        "checks": [
+          {
+            "nodeid": "tasks.18-atlas-coop-waystone-tablet-audit.tests.test_outputs::test_duo_safe_regex_and_card_classification",
+            "name": "test_duo_safe_regex_and_card_classification",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.18-atlas-coop-waystone-tablet-audit.tests.test_outputs::test_tablet_and_relic_presets_valid_under_50_chars",
+            "name": "test_tablet_and_relic_presets_valid_under_50_chars",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "..                                                                       [100%]\n2 passed in 0.55s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "19-adversarial-pob-contradictions",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 29,
+      "tool_calls": 45,
+      "elapsed_sec": 258.08,
+      "llm_wait_sec": 161.21,
+      "tool_exec_sec": 96.86,
+      "prompt_tokens": 600271,
+      "completion_tokens": 15733,
+      "total_tokens": 616004,
+      "final_message": "`forensic_audit.json` is written and validated against the exact schema.\n\n## Findings (all from `poe2 pob audit --full` / `poe2 pob hc-audit` engine output)\n\n**Build A — `build_a_fake_rage.xml` (Ranger / Ice Shot) — config is PADDED**\n- Dewatered audit stripped exactly two flags: `conditionBeenHitRecently` (reason \"Have you been hit Recently?\") and `multiplierRage` (raw 30). `rage_stripped = true`.\n- `buff_provenance` is empty (`{}`) → `buff_provenance_keys: []`: nothing in the build backs Rage or \"been hit recently\". `poe2 pob calc-breakdown Rage --slot a` confirms `RageRegen = 0`, `RageRecovery = 0`, `RageDegen = 0` — no Rage source exists, so the 30 Rage config is pure warrior padding.\n- `raw_effective_dps` = `sustainable_effective_dps` = **291.69504** (0.0% inflation): with no Rage scaling present, stripping the flags doesn't move DPS — the padding was cosmetic here, but the claims are unsupported.\n\n**Build B — `build_b_real_rage.xml` (Mercenary / Gemling Legionnaire, Arc via Spell Totem) — config is LEGITIMATE**\n- `stripped_flags: []` — nothing stripped. `rage_stripped = false`, `flask_2_stripped = false`.\n- Rage is verified-backed by three provenance strings: `Skill:EternalRagePlayer`, `RageRegen`, `Eternal Rage (Group #2, Both)` — the enabled Eternal Rage gem (socket group 2) genuinely generates Rage, so 30 Rage is sustainable and survives dewatering.\n- Lavianga's Spirits stays equipped in `Flask 2` (confirmed via XML export: `<Slot active=\"true\" itemId=\"2\" name=\"Flask",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 5,
+        "poe2_calls": 30,
+        "help_calls": 9,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 6.71,
+        "checks": [
+          {
+            "nodeid": "tasks.19-adversarial-pob-contradictions.tests.test_outputs::test_build_a_fake_rage_stripped",
+            "name": "test_build_a_fake_rage_stripped",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.19-adversarial-pob-contradictions.tests.test_outputs::test_build_b_real_rage_and_flask_preserved",
+            "name": "test_build_b_real_rage_and_flask_preserved",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.19-adversarial-pob-contradictions.tests.test_outputs::test_build_b_hidden_non_config_warnings_caught",
+            "name": "test_build_b_hidden_non_config_warnings_caught",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.19-adversarial-pob-contradictions.tests.test_outputs::test_build_c_hc_chaos_es_and_bleed_bypass",
+            "name": "test_build_c_hc_chaos_es_and_bleed_bypass",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 6.01s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "20-cn-filter-build-e2e-synthesis",
+      "pillar": "Multi-Pillar Synthesis",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "partial_score": 1.0,
+      "turns": 17,
+      "tool_calls": 28,
+      "elapsed_sec": 164.41,
+      "llm_wait_sec": 120.33,
+      "tool_exec_sec": 44.08,
+      "prompt_tokens": 281399,
+      "completion_tokens": 11600,
+      "total_tokens": 292999,
+      "final_message": "All four deliverables are complete and verified offline.\n\n## Results\n\n**1. CN Trade Parse (`zh_bow.txt`)** — `poe2 trade parse` normalized the spaced-header Tencent clipboard text (which it internally canonicalized to `Item Class:` / `Rarity:` / `Item Level:`):\n- Class `Bows`, rarity `rare`, name `暴风之翼`, base `狂热之弓`, ilvl `82`, quality `20`, **4 explicit mods** (145% phys, +22-44 flat phys, 18% attack speed, +27% fire res).\n\n**2. Filter Heal (`old_friend.filter` → `repaired_friend.filter`)** — `poe2 filter heal` fixed all 7 crash traps (12 validator errors → 0):\n- `MapTier` → `WaystoneTier`; internal `Class \"Body Armour\"` → `\"Body Armours\"`; stripped stale 0.1 `Expert ` prefix → `Hexer's Robe`; normalized `Fist of Kalguur` → `Fist Of Kalguur`; clamped `SetFontSize 50` → `45`; removed PoE1-only `SocketGroup`; pruned unknown `Class \"Scarab\"` (block pruned); glued `HasExplicitMod >=2`; hoisted `Continue` to block end; aligned Classes with healed BaseTypes. Validates `valid: true`, **0 errors, 0 warnings**.\n\n**3. Night Studio (`spirit_walker_night.filter` + `sounds/`)** — generated with `--strictness semi_strict --cvd-safe deuteranopia --sound-style celestial_chime --warm-night --lowpass-hz 2000 --pob spirit_walker.xml`:\n- Theme `colorblind_safe` (Okabe-Ito), CVD audit `cvd_safe: true` (min deuteranopia ΔE 19.52, zero red-green conflicts, 10 distinct minimap shapes).\n- 7 injected build-override blocks capturing **weapon `Spears`** and **offhand `Bucklers`** (Grand Spear / Desert ",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 20,
+        "help_calls": 8,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "partial_score": 1.0,
+        "elapsed_sec": 3.85,
+        "checks": [
+          {
+            "nodeid": "tasks.20-cn-filter-build-e2e-synthesis.tests.test_outputs::test_cn_bow_parsed_accurately",
+            "name": "test_cn_bow_parsed_accurately",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.20-cn-filter-build-e2e-synthesis.tests.test_outputs::test_repaired_filter_validates_with_zero_errors",
+            "name": "test_repaired_filter_validates_with_zero_errors",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.20-cn-filter-build-e2e-synthesis.tests.test_outputs::test_night_studio_filter_cvd_and_wavs",
+            "name": "test_night_studio_filter_cvd_and_wavs",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.20-cn-filter-build-e2e-synthesis.tests.test_outputs::test_waystone_regex_tailored_and_valid",
+            "name": "test_waystone_regex_tailored_and_valid",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "....                                                                     [100%]\n4 passed in 3.12s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "21-pob-multi-slot-pareto-optimizer",
+      "pillar": "Trade & Upgrades",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 30,
+      "tool_calls": 33,
+      "elapsed_sec": 319.74,
+      "llm_wait_sec": 146.43,
+      "tool_exec_sec": 173.25,
+      "prompt_tokens": 520197,
+      "completion_tokens": 14303,
+      "total_tokens": 534500,
+      "final_message": "Done. `pareto_plan.json` is written and verified.\n\n## Method\n- Loaded `oracle_day2.xml` (L87 Druid/Oracle, Grim Pillars) into headless PoB2 (`poe2 pob load`) — baseline `effective_dps = 24052.90968`, `total_ehp = 8177.6554`, resists 75/75/75, attributes met.\n- Enumerated **all 27** slot combinations (keep / candidate per `Weapon 1`, `Helmet`, `Gloves`) and evaluated each on the **combined multi-slot transplant** via `poe2 pob what-if --equip` (live PoB2 `after_stats`), then re-verified the 8 decision-relevant bundles through an independent pathway (`slots --clone-from` + persistent `equip` + `stats`) — identical numbers.\n- 16 combos are budget-feasible (≤ 260 Ex); 12 of those satisfy all four hard invariants; 4 violate the resist cap.\n\n## Key findings\n| Objective | Bundle | Cost | effective_dps | total_ehp |\n|---|---|---|---|---|\n| `dps_under_ehp_floor` (EHP ≥ 9000) | `h_miracle` + `w_sol` | 260 | **37447.08** | 9173.12 |\n| `ehp_under_dps_floor` (DPS ≥ 22000) | `g_phoenix` + `h_miracle` | 175 | 22319.37 | **10281.00** |\n| `unconstrained_ehp_max_dps` | `h_glass` + `w_sol` | 215 | **38971.09** | 7458.14 |\n| `raw_dps_resist_trap` | `g_dps` + `w_sol` | 255 | **41856.67** | 7867.49 (lightning **64%**) |\n\n- `cheaper_wand_wins_dps = true`: standalone `w_sol` (165 Ex) → 38644.52 vs `w_glass` (210 Ex) → 35041.77. The cheaper wand's rune/enchant implicits (+1 spell level ×2, bonded mods, extra cold conversion) out-scale the glass wand's raw spell damage.\n- The cross-slot interaction is",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 3,
+        "poe2_calls": 12,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 47.24,
+        "checks": [
+          {
+            "nodeid": "tasks.21-pob-multi-slot-pareto-optimizer.tests.test_outputs::test_baseline_and_prestige_wand_trap",
+            "name": "test_baseline_and_prestige_wand_trap",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.21-pob-multi-slot-pareto-optimizer.tests.test_outputs::test_constrained_pareto_optima",
+            "name": "test_constrained_pareto_optima",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.21-pob-multi-slot-pareto-optimizer.tests.test_outputs::test_unconstrained_and_resist_trap_bundles",
+            "name": "test_unconstrained_and_resist_trap_bundles",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 46.52s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    },
+    {
+      "task_id": "22-pob-dual-build-forensic-parity",
+      "pillar": "Headless PoB2",
+      "difficulty": "hard",
+      "model": "MiniMax-M4",
+      "family": "Other",
+      "mode": "with-poe2",
+      "trial_index": 1,
+      "timeout_scale": 1.0,
+      "backend": "local",
+      "status": "completed",
+      "passed": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "partial_score": 1.0,
+      "turns": 28,
+      "tool_calls": 29,
+      "elapsed_sec": 196.92,
+      "llm_wait_sec": 150.11,
+      "tool_exec_sec": 46.77,
+      "prompt_tokens": 488686,
+      "completion_tokens": 13498,
+      "total_tokens": 502184,
+      "final_message": "`dual_forensic_report.json` is written and verified (38/38 schema + consistency checks pass).\n\n## Method\n\nLoaded each XML into its own PoB2 slot, then ran three audits per build:\n\n| Command | Purpose |\n|---|---|\n| `poe2 pob audit --full` | Dewatered Pinnacle audit (raw vs. sustainable stats, inflation, `pinnacle_ready`) |\n| `poe2 pob hc-audit` | HC rip risks, critical severities, ranked defensive passive respecs |\n| `poe2 pob calc-breakdown FullDPS` / `EnergyShield` | `active_skill_name`; beta's `es_modifier_count_total` |\n\n## Findings\n\n**Alpha — Huntress/Amazon, Ice Shot (group 9)**\n- 237,993 → **205,584** effective DPS dewatered (**15.76% inflation**); EHP inflation 31.6%\n- Dewatered EHP **15,593**; **Spirit 235/139 = −96 unreserved (deficit)**\n- 2 critical risks: `chaos_2x_es_vulnerability`, `low_pinnacle_phys_max_hit` (phys max hit only 3,340 vs. 12,000 benchmark)\n- Top respec: **Shimmering** (node 53941, 16,850 gold, +21% EHP)\n\n**Beta — Druid/Oracle, Grim Pillars (group 4)**\n- 59,986 → **57,535** effective DPS dewatered (**4.26% inflation** — cleaner config)\n- EHP **11,037** (4,624 ES / 1,378 Life); Spirit 181 unreserved; ES breakdown = **19 modifiers**\n- 3 critical risks: adds `bleed_poison_es_bypass` (Bleed/Poison bypass 4,624 ES → 1,378 Life, no CI, no Antidote Charm)\n- Top respec: **Heavy Buffer** (node 27491, 29,532 gold, +17.89% EHP)\n\n## Key forensic conclusion\n\nThe cleaner-configured build is **not** the safer one — exactly the trap the task warned about. Beta's c",
+      "error": "",
+      "diagnostics": {
+        "primary_failure": null,
+        "signals": [],
+        "repeated_commands": 0,
+        "command_errors": 1,
+        "poe2_calls": 12,
+        "help_calls": 5,
+        "missing_deliverables": []
+      },
+      "verifier": {
+        "passed": true,
+        "tests_passed": 3,
+        "tests_total": 3,
+        "partial_score": 1.0,
+        "elapsed_sec": 12.86,
+        "checks": [
+          {
+            "nodeid": "tasks.22-pob-dual-build-forensic-parity.tests.test_outputs::test_alpha_forensic_metrics_and_respec",
+            "name": "test_alpha_forensic_metrics_and_respec",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.22-pob-dual-build-forensic-parity.tests.test_outputs::test_beta_forensic_metrics_and_respec",
+            "name": "test_beta_forensic_metrics_and_respec",
+            "outcome": "passed",
+            "message": ""
+          },
+          {
+            "nodeid": "tasks.22-pob-dual-build-forensic-parity.tests.test_outputs::test_cross_build_parity_verdicts",
+            "name": "test_cross_build_parity_verdicts",
+            "outcome": "passed",
+            "message": ""
+          }
+        ],
+        "stdout_tail": "...                                                                      [100%]\n3 passed in 12.11s\n",
+        "stderr_tail": "<POE2BRAIN>\\.venv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+      },
+      "events": []
+    }
+  ]
+}
